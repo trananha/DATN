@@ -1,13 +1,20 @@
 import './App.css';
+import Home from './views/Home';
 
+
+
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import routeConstants from "./utils/routeConstants";
 
 
 
 function App() {
   return (
-    <div>
-     THIS IS CINEMA PROJECT
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path={routeConstants.HOME_ROUTE} element={<Home/>}/>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
