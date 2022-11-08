@@ -1,0 +1,12 @@
+@import "variables";
+@import "common";
+@import "declare-fonts";
+
+
+body {
+    font-family: $fontDosis--Regular;
+    color: $color--white;
+    font-size: 16px;
+    background: linear-gradient(225deg, $color--background__50, $color--background-2);
+    background-attachment: fixed;
+}

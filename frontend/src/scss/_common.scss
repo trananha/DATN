@@ -1,0 +1,39 @@
+@import "variables";
+* {
+    border: none;
+    outline: none;
+    text-decoration: none;
+    font-family: $fontDosis--Regular;
+}
+
+@mixin font14-20 {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+}
+
+@mixin font14-22 {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+}
+
+@mixin font16-24 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+}
+
+@mixin font18-28 {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+@mixin font24-38 {
+    font-size: 24px;
+    line-height: 38px;
+    font-weight: 700;
+}
+
+
