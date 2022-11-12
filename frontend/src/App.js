@@ -13,6 +13,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path={routeConstants.HOME_ROUTE} element={<Home/>}/>
+        <Route path={routeConstants.ACCOUNT_ROUTE} element={<Home/>}/>
+        <Route path={routeConstants.WISHLIST_ROUTE} element={<Home/>}/>
+        <Route path={routeConstants.BOOKINGHISTORY} element={<Home/>}/>
+
       </Routes>
     </BrowserRouter>
   );

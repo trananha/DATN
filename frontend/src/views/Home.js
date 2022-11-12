@@ -1,9 +1,12 @@
 import React, {memo} from "react";
-import Header from "../components/Header";
-
+import HomeComponent from "../components/HomeComponent";
+import Layout from "./Layout";
 function Home() {
     return (
-        <Header/>
+        <Layout
+            active="0"
+            content={<HomeComponent/>}
+        />
     )
 }
 
