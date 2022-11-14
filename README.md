@@ -17,3 +17,16 @@ Make migrations to apply the models that have changed:
 
 Run the server:
 **py manage.py runserver**
+
+
+# DATN- Frontend
+
+## Run frontend 
+Go to frontend folder:
+**cd frontend**
+
+Install AntDesign:
+**npm install antd**
+
+Run React project by command:
+**npm start**

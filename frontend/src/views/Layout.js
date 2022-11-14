@@ -9,7 +9,7 @@ function Layout(props) {
                 <Header/>
             </div>
             
-            <div className="main-content">
+            <div className="main-page">
                 <Navbar
                     active={props.active}
                 />
