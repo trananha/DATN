@@ -1,7 +1,5 @@
 @import "variables";
 * {
-    border: none;
-    outline: none;
     text-decoration: none;
     font-family: $fontDosis--Regular;
 }
@@ -36,4 +34,9 @@
     font-weight: 700;
 }
 
+@mixin font32-48 {
+    font-size: 32px;
+    line-height: 48px;
+    font-weight: 700;
+}
 

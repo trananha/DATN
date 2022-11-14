@@ -1,0 +1,27 @@
+@import "../variables";
+@import "../common";
+.navbar {
+    color: $color--primary;
+    width: 250px;
+
+    .nav-item {
+        display: block;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+
+        border-bottom: 1px solid $color--text;
+        span {
+            color: $color--primary;
+            margin-left: 12px;
+            font-size: 18px;
+        }
+    }
+    .nav-item.active, .nav-item:hover {
+        background-color: $color--background-2;
+    }
+    .nav-item.active {
+        border-left: 6px solid $color--text;
+    }
+}
