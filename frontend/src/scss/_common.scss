@@ -40,3 +40,20 @@
     font-weight: 700;
 }
 
+.ant-btn-primary {
+    border: none;
+    background: linear-gradient($color--white, $color--primary);
+    color: $color--black;
+    transition: all 0.3s;
+}
+.ant-btn-primary:hover {
+    background: $color--black;
+    color: $color--primary;
+}
+.ant-btn-default {
+    border: 1px solid $color--primary;
+}
+.ant-btn-default:hover {
+    color: $color--black;
+    border-color: $color--primary;
+}

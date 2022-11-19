@@ -1,9 +1,14 @@
+.header-layout {
+    
+}
 .main-page {
     display: flex;
+    padding-top: 140px;
     .main-content {
         display: flex;
         margin: 0 30px;
         flex: 1;
         position: relative;
+        margin-left: 300px;
     }
 }

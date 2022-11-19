@@ -3,6 +3,7 @@
 .navbar {
     color: $color--primary;
     width: 250px;
+    position: fixed;
 
     .nav-item {
         display: block;

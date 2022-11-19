@@ -10,7 +10,11 @@
     justify-content: space-between;
     align-items: center;
     padding: 0 40px;
-
+    position: fixed;
+    z-index: 5;
+    right: 0;
+    left: 0;
+    background:rgba($color--black, 0.6);
     .logo {
         display: flex;
         align-items: center;
@@ -78,10 +82,6 @@
         }
         .ant-dropdown-menu-item:last-child {
             border-bottom: none;
-            .ant-dropdown-menu-title-content {
-                display: flex;
-                justify-content: right;
-            }
             .logout-button {
                 border: none;
                 color: $color--black;

@@ -5,9 +5,7 @@ function Layout(props) {
     console.log(props)
     return (
         <div className="main-layout">
-            <div className="header-layout">
-                <Header/>
-            </div>
+            <Header className="header-layout"/>
             
             <div className="main-page">
                 <Navbar

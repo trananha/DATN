@@ -5,6 +5,7 @@
     right: 0;
     .ant-tabs-tab-btn {
         font-size: 20px;
+        color: $color--white;
     }
     .ant-tabs-tab-active .ant-tabs-tab-btn,
     .ant-tabs-tab-btn:hover {
@@ -23,7 +24,8 @@
             border-radius: 4px;
             overflow: hidden;
             transition: all 0.3s;
-            min-width: 200px;
+            min-width: 250px;
+            max-width: 300px;
             position: relative;
             img {
                 width: 100%;
