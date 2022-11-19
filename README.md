@@ -11,8 +11,10 @@ Activate the virtual environment using command:
 Install Django with command:
 **py -m pip install Django**
 
-Make migrations to apply the models that have changed:
+Go to project folder:
 **cd backend/cinema**
+
+Make migrations to apply the models that have changed:
 **py manage.py makemigrations**
 
 Run the server:
