@@ -57,7 +57,7 @@ function Header() {
         },
     ]
     return (
-        <div className="header-main">
+        <div className="box-shadow header-main ">
             <div className="logo">
                 <img src="/hcmut.png" alt="logo"/>
                 <h1 className="title">BKU CINEMA</h1>

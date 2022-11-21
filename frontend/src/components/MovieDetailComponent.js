@@ -1,0 +1,76 @@
+import {React, memo} from "react";
+
+
+
+const fakeTags = [
+    'Hành động',
+    'Mecha',
+    'Viễn tưởng',
+    'Tình cảm',
+    'Hoạt hình',
+    'Anime',
+    'Chiến tranh',
+]
+
+function MovieDetailComponent() {
+    return (
+        <div className="main-content movie-detail">
+            <div className="main-info">
+                <img src="/example.jpg" className="box-shadow"/>
+                <div className="desc">
+                    <div className="title box-shadow">
+                        <span>EIGHTY SIX</span>
+                        <button className="btn">ĐẶT VÉ</button>
+                    </div>
+                    <div className="sub-info">
+                        <div className="detail box-shadow">
+                            <h1>Thông tin chung</h1>
+                            <div className="desc-item">
+                                Ngày công chiếu: <span className="value">22/10/2012</span>
+                            </div>
+                            <div className="desc-item">
+                                Quốc gia: <span className="value">Nhật Bản</span>
+                            </div>
+                            <div className="desc-item">
+                                Hình thức: <span className="value">Lồng tiếng, Thuyết minh, Phụ đề</span>
+                            </div>
+                            <div className="desc-item">
+                                Hãng sản suất: <span className="value">A1-Pictures</span>
+                            </div>
+                            <div className="desc-item">
+                                Đánh giá: <span className="value">9.92 / 10 (1122)</span>
+                            </div>
+                            <div className="desc-item">
+                                Diễn viên: <span className="value">Vladilena Milize, Shinei Nouzen, Anju Emma</span>
+                            </div>
+                            <div className="desc-item">
+                                Đạo diễn: <span className="value">Ishii Toshimasa</span>
+                            </div>
+                            <div className="desc-item">
+                                Thời lượng: <span className="value">110 phút</span>
+                            </div>
+                        </div>
+                        <div className="story box-shadow">
+                            <h1>Nội dung phim</h1>
+                            Cộng hòa San Magnolia đã bị tấn công bởi người hàng xóm láng giềng. 
+                            Đó là một đế chế. 
+                            Ngoài 85 quận của Cộng hòa còn có "quận 86 không tồn tại", nơi mà những nam nữ thanh niên ưu tú tiếp tục chiến đấu. 
+                            Sheen chỉ đạo chiến đấu những chiến sĩ trẻ đánh bom liều chết, còn Lena là quản lý của một biệt đội "người chăm sóc" từ hậu phương xa xôi. 
+                            Câu chuyện này là về cuộc chiến tranh bi thảm giữa hai nhân vật chính trên.
+                        </div>
+                    </div>
+                    <div className="tags">
+                        {
+                            fakeTags.map((item) => <button>{item}</button>)
+                        }
+                    </div>
+                    <div className="booking-number btn box-shadow">
+                        12 242 người đã đặt vé
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default memo(MovieDetailComponent);

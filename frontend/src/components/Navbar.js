@@ -40,7 +40,7 @@ const menuLogin = [
 function Navbar(...props) {
     console.log(props)
     return (
-        <div className="navbar">
+        <div className=" box-shadow navbar">
             {
                 menuLogin.map((item, index) => {
                     return (

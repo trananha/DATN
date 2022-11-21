@@ -57,3 +57,24 @@
     color: $color--black;
     border-color: $color--primary;
 }
+.ant-input-affix-wrapper:hover {
+    color: $color--primary;
+}
+
+
+.box-shadow {
+    box-shadow: 0 8px 30px rgba(#000, 0.2);
+}
+.btn {
+    border-radius: 4px;
+    background-color: $color--primary;
+    color: $color--white;
+    border: none;
+    transition: all 0.3s;
+    padding: 8px 16px;
+    min-width: 100px;
+}
+.btn:hover {
+    color: $color--primary;
+    background-color: rgba($color--primary, 0.5);
+}

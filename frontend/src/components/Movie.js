@@ -1,18 +1,21 @@
 import {React, memo} from "react";
-
+import { Link } from "react-router-dom";
+import routeConstants from "../utils/routeConstants"
 function Movie() {
     return (
-        <div className="movie-item">
-            <img src="/example.jpg" alt="movie"/>
-            <div className="movie-info">
-                <h1>EIGHTY SIX</h1>
-                <h4>Ngày công chiếu: 22/10/2022</h4>
-                <div className="action">
-                    <button>Quan tâm</button>
-                    <button className="booking-button">Đặt vé</button>
+        <Link to={routeConstants.MOVIEDETAIL_ROUTE}>
+            <div className="movie-item box-shadow">
+                <img src="/example.jpg" alt="movie"/>
+                <div className="movie-info">
+                    <h1>EIGHTY SIX</h1>
+                    <div className="action">
+                        <button>Quan tâm</button>
+                        <button className="booking-button">Đặt vé</button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </Link>
+        
     )
 }
 
