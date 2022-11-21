@@ -16,7 +16,7 @@ class Movie(models.Model):
         null=True,
     )
 
-    year = models.DateField(
+    publish_date = models.DateField(
         auto_now=False,
         auto_now_add=True,
         null=False,
@@ -24,7 +24,7 @@ class Movie(models.Model):
     )
 
     duration = models.IntegerField(
-        default=180,
+        default=120,
         null=False,
         blank=False,
     )
@@ -40,13 +40,30 @@ class Movie(models.Model):
         blank=True,
     )
 
+class MovieCategory(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='moviecategory_fk_movie',
+        db_column='movie_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
     category = models.ForeignKey(
         to=Category,
-        on_delete=models.SET_NULL,
+        on_delete=models.CASCADE,
         to_field='id',
-        related_name='movie_fk_category',
+        related_name='moviecategory_fk_category',
         db_column='category_id',
         db_constraint=False,
         null=True,
         blank=True,
     )
+
+    class Meta: 
+        unique_together = (
+            ('movie', 'category',),
+        )
