@@ -1,8 +1,8 @@
 import React, {memo} from "react";
-import routeConstants from "../../utils/routeConstants";
+import routeConstants from "../utils/routeConstants"
 import {NavLink} from "react-router-dom";
 import { HomeOutlined, CalendarOutlined, VideoCameraOutlined, BankOutlined, MoneyCollectOutlined, ContactsOutlined } from "@ant-design/icons";
-const menu = [
+const menuLogin = [
     {
         name: 'Trang chủ',
         link: routeConstants.HOME_ROUTE,
@@ -36,14 +36,14 @@ const menu = [
 
 ]
 
+
 function Navbar(...props) {
     console.log(props)
     return (
-        <div className="navbar">
+        <div className=" box-shadow navbar">
             {
-                menu.map((item, index) => {
+                menuLogin.map((item, index) => {
                     return (
-
                     <NavLink
                         to={item.link}
                         key={index}
@@ -54,6 +54,8 @@ function Navbar(...props) {
                     </NavLink>
                     )
                 })
+
+              
             }
         </div>
     )

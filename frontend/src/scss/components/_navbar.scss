@@ -1,8 +1,11 @@
 @import "../variables";
 @import "../common";
 .navbar {
-    color: $color--primary;
+    color: $color--white;
+    background-color: $color--primary;
     width: 250px;
+    position: fixed;
+    border-radius: 12px;
 
     .nav-item {
         display: block;
@@ -10,18 +13,17 @@
         display: flex;
         align-items: center;
         transition: all 0.3s;
-
         border-bottom: 1px solid $color--text;
+        color: $color--white;
         span {
-            color: $color--primary;
             margin-left: 12px;
             font-size: 18px;
         }
     }
     .nav-item.active, .nav-item:hover {
-        background-color: $color--background-2;
+        background-color: $color--highlight;
     }
     .nav-item.active {
-        border-left: 6px solid $color--text;
+        border-left: 6px solid $color--gray;
     }
 }

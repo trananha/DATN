@@ -5,12 +5,16 @@
     border-radius: 40px;
     border: 1px solid $color--white;
     width: auto;
-    margin: 40px;
+    margin: 10px 40px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 40px;
-
+    position: fixed;
+    z-index: 5;
+    right: 0;
+    left: 0;
+    background: $color--white;
     .logo {
         display: flex;
         align-items: center;
@@ -20,7 +24,7 @@
             margin-right: 10px;
         }
         .title {
-            color: $color--white;
+            color: $color--black;
             margin: auto;
             @include font32-48;
         }
@@ -32,7 +36,7 @@
             margin-right: 10px;
             border-radius: 4px;
            .ant-input-affix-wrapper, input, button {
-                background-color: $color--background;
+                background-color: $color--primary;
             }
             input {
                 color: $color--white;
@@ -47,18 +51,15 @@
         .ant-dropdown-trigger {
             display: flex;
             align-items: center;
+            color: $color--primary;
             
         }
         .ant-dropdown-menu-item {
             height: 50px;
             font-size: 16px;
         }
-        .user-icon {
-            color: $color--background;
-        }
         .noti-icon {
             margin-left: 10px;
-
         }
     }
 }
@@ -73,15 +74,11 @@
             height: 50px;
             font-size: 16px;
             color: $color--white;
-            border-bottom: 1px solid $color--text;
+            border-bottom: 1px solid $color--gray;
             transition: all 0.3s;
         }
         .ant-dropdown-menu-item:last-child {
             border-bottom: none;
-            .ant-dropdown-menu-title-content {
-                display: flex;
-                justify-content: right;
-            }
             .logout-button {
                 border: none;
                 color: $color--black;
