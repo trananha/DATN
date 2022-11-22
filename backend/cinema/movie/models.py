@@ -1,9 +1,18 @@
+import uuid
 from django.db import models
 
 from category.models import Category
+from actor.models import Actor
 
 
 class Movie(models.Model):
+    uid = models.UUIDField(
+        default=uuid.uuid4,
+        unique=True,
+        editable=False,
+        primary_key=True,
+    )
+
     name = models.CharField(
         max_length=255,
         blank=False,
@@ -19,8 +28,15 @@ class Movie(models.Model):
     publish_date = models.DateField(
         auto_now=False,
         auto_now_add=True,
+        editable=True,
         null=False,
         blank=False,
+    )
+
+    studio = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
     )
 
     duration = models.IntegerField(
@@ -44,9 +60,9 @@ class MovieCategory(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        to_field='id',
+        to_field='uid',
         related_name='moviecategory_fk_movie',
-        db_column='movie_id',
+        db_column='movie_uid',
         db_constraint=False,
         null=True,
         blank=True,
@@ -63,7 +79,35 @@ class MovieCategory(models.Model):
         blank=True,
     )
 
-    class Meta: 
+    class Meta:
         unique_together = (
             ('movie', 'category',),
+        )
+
+class MovieActor(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='uid',
+        related_name='movieactor_fk_movie',
+        db_column='movie_uid',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    actor = models.ForeignKey(
+        to=Actor,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='movieactor_fk_actor',
+        db_column='actor_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        unique_together = (
+            ('movie', 'actor',),
         )
