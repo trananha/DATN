@@ -14,8 +14,11 @@ Install Django with command:
 Go to project folder:
 **cd backend/cinema**
 
-Make migrations to apply the models that have changed:
-**py manage.py makemigrations**
+Install Django with command:
+**pip install -r requirements.txt**
+
+Migrate to apply the models that have changed:
+**py manage.py migrate**
 
 Run the server:
 **py manage.py runserver**
