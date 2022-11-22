@@ -56,6 +56,20 @@ class Movie(models.Model):
         blank=True,
     )
 
+    class Meta:
+        unique_together = (
+            'name',
+        )
+
+    @staticmethod
+    def get_by_uid(name: str):
+        try:
+            return Movie.objects.get(
+                name=name,
+            )
+        except Movie.DoesNotExist:
+            return None
+
 class MovieCategory(models.Model):
     movie = models.ForeignKey(
         to=Movie,

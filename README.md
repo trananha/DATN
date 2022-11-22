@@ -5,11 +5,8 @@
 Create a virtual environment outside of repository folder with command:
 **py -m venv venv**
 
-Activate the virtual environment using command:
+After the venv has been created, activate the virtual environment using command:
 **.\venv\Scripts\Activate.ps1**
-
-Install Django with command:
-**py -m pip install Django**
 
 Go to project folder:
 **cd backend/cinema**
