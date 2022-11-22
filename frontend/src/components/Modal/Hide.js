@@ -1,0 +1,22 @@
+import React, {memo, useState } from "react";
+import { Modal } from 'antd';
+
+function HideModal(props) {
+    return (
+        <Modal
+            centered
+            className="hide-modal"
+            open={props.isModalVisible}
+            onCancel={props.onClose}
+            width={480}
+            okText="ẨN PHIM"
+            cancelText="HỦY"
+            onOk={props.onClose}
+        >
+           <span className="warning">Bạn chắc chắn muốn ẩn phim?</span>
+           <span className="note">Khi ẩn phim, bạn sẽ không nhìn thấy phim này trong danh sách đề xuất</span>
+        </Modal>
+    )
+}
+
+export default memo(HideModal);

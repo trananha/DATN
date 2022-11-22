@@ -5,6 +5,17 @@
             height: 500px;
             border-radius: 4px;
         }
+        .action {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            button {
+                margin: 4px;
+            }
+            .hide-movie {
+                background-color: rgba($color--primary, 0.5);
+            }
+        }
         .desc {
             display: flex;
             flex-direction: column;
@@ -14,13 +25,14 @@
                 margin-top: 24px;
             }
             .title {
-                font-weight: 700;
-                font-family:$fontDosis--Bold;
+                font-weight: 600;
                 font-size: 20px;
                 display: flex;
                 justify-content: space-between;
+                align-items: center;
                 button {
                     font-size: 16px;
+                    margin: 4px;
                 }
             }
             .detail {
@@ -35,10 +47,12 @@
             }
             .story {
                 margin-left: 16px;
+                text-align: justify;
+                font-size: 14px;
             }
 
             .title, .detail, .story {
-                padding: 8px;
+                padding: 16px;
                 border-radius: 8px;
                 background-color: $color--white;
             }
@@ -47,7 +61,7 @@
                 font-weight: 600;
             }
             .tags {
-                margin-top: 24px;
+                margin-top: 20px;
                 button {
                     border: none;
                     outline: none;
@@ -56,14 +70,47 @@
                     background-color: $color--secondary;
                     color: $color--black;
                     margin-left: 8px;
+                    margin-top: 4px;
+                }
+                button:first-child {
+                    margin-left: 0;
                 }
             }
             .booking-number {
-                align-items: flex-end;
+                justify-self: flex-end;
                 width: 50%;
                 margin-top: 24px;
+                background-color: $color--white;
+                padding: 8px 16px;
+                border-radius: 4px;
             }
         }
         
+    }
+}
+
+
+.rate-modal {
+    .ant-modal-body {
+        display: flex;
+        justify-content: center;
+        padding-top: 34px;
+    }
+}
+.hide-modal {
+    .ant-modal-body {
+        display: flex;
+        flex-direction: column;
+        .warning {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .note {
+            font-size: 14px;
+        }
+        span {
+            text-align: center;
+        }
     }
 }

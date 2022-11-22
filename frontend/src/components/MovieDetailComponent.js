@@ -1,6 +1,6 @@
-import {React, memo} from "react";
-
-
+import {React, memo, useState, useCallback} from "react";
+import RateModal from "./Modal/Rate";
+import HideModal from "./Modal/Hide";
 
 const fakeTags = [
     'Hành động',
@@ -13,14 +13,62 @@ const fakeTags = [
 ]
 
 function MovieDetailComponent() {
+    const [isRateModalVisible, setIsRateModalVisible] = useState(false);
+    const handleRateClose = useCallback(() => {
+        setIsRateModalVisible(false);
+    }, [])
+
+    const [isHideModalVisible, setHideModalVisible] = useState(false);
+    const handleHideClose = useCallback(() => {
+        setHideModalVisible(false);
+    }, [])
+
+
     return (
         <div className="main-content movie-detail">
             <div className="main-info">
-                <img src="/example.jpg" className="box-shadow"/>
+                <div className="poster">
+                    <img src="/example.jpg" className="box-shadow"/>
+                    <div className="action">
+                        <button 
+                            className="btn box-shadow"
+                            
+                        >
+                            QUAN TÂM
+                        </button>
+                        <button 
+                            className="hide-movie btn box-shadow"
+                            onClick={() => setHideModalVisible(true)}
+                        >
+                            ẨN PHIM
+                        </button>
+                        <HideModal
+                            onClose={handleHideClose}
+                            isModalVisible={isHideModalVisible}
+                        />
+                        
+                    </div>
+                </div>
+                
                 <div className="desc">
                     <div className="title box-shadow">
                         <span>EIGHTY SIX</span>
-                        <button className="btn">ĐẶT VÉ</button>
+                        <div>
+                            <button className="btn">ĐẶT VÉ</button>
+                            <button 
+                                className="btn rate-btn"
+                                onClick={() => setIsRateModalVisible(true)}
+                            >
+                                ĐÁNH GIÁ
+                            </button>
+                        </div>
+                        
+                        <RateModal
+                            onClose={handleRateClose}
+                            isModalVisible={isRateModalVisible}
+                        />
+
+                        
                     </div>
                     <div className="sub-info">
                         <div className="detail box-shadow">
@@ -61,12 +109,17 @@ function MovieDetailComponent() {
                     </div>
                     <div className="tags">
                         {
-                            fakeTags.map((item) => <button>{item}</button>)
+                            fakeTags.map((item, key) => <button key={key}>{item}</button>)
                         }
                     </div>
-                    <div className="booking-number btn box-shadow">
-                        12 242 người đã đặt vé
+                    <div className="action-2">
+                        <div className="booking-number box-shadow">
+                            12 242 người đã đặt vé
+                        </div>
+                        
+
                     </div>
+                    
                 </div>
             </div>
         </div>
