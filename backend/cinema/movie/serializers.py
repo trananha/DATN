@@ -11,7 +11,7 @@ class MovieSerializer(serializers.ModelSerializer):
             'uid', 'name', 'country',
             'publish_date', 'studio',
             'duration', 'description',
-            'director',
+            'director', 'rating',
         )
 
         read_only_field = (

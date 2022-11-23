@@ -4,6 +4,7 @@ from django.forms import ValidationError
 from rest_framework.decorators import api_view
 
 from utils.api_decorator import json_response
+from utils.messages import UID_REQUIRED
 
 from .models import Movie
 from .serializers import MovieSerializer
@@ -29,7 +30,7 @@ def edit_date_movie(request):
 
     if (movie_uid is None):
         raise ValidationError(
-            message="UID is required"
+            message=UID_REQUIRED
         )
 
     try:
