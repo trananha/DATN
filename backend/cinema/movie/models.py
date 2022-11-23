@@ -51,6 +51,12 @@ class Movie(models.Model):
         null=True,
     )
 
+    rating = models.FloatField(
+        default=0.00,
+        null=False,
+        blank=False,
+    )
+
     description = models.TextField(
         null=True,
         blank=True,
