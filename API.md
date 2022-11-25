@@ -14,18 +14,18 @@
 
 - body (Json):
 
-* "movie_uid": string - required
+** "movie_uid": string - required
 
-* "publish_day": integer - optional
+** "publish_day": integer - optional
 
-* "publish_month": integer - optional
+** "publish_month": integer - optional
 
-* "publish_year": integer - optional
+** "publish_year": integer - optional
 
-## 1.3. Get dateil of a movie
+## 1.3. Get detail of a movie
 
 - url: http://host/movies/detail/
 
 - method: GET
 
-* "movie_uid": string - required
+** "movie_uid": string - required
