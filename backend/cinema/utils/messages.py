@@ -1,3 +1,7 @@
+# UID field
+UID_REQUIRED = 'UID is required'
+
+# Field must be valid
 FIELD_MUST_BE_VALID_URL = 'Field {name} must be a valid url'
 FIELD_MUST_BE_VALID_EMAIL = 'Field {name} must be a valid email'
 

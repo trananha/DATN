@@ -1,5 +1,8 @@
 import os
 
+DEFAULT_ITEMS_PER_PAGE = 5
+DOMAIN = 'http://localhost:3000'
+
 # Excel data column formats
 DATA_STANDARD_COLUMN = [
     'ID', 'Field', 'Data Format', 'Input Format', 'Code', 'Value',

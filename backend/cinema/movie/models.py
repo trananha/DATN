@@ -51,10 +51,30 @@ class Movie(models.Model):
         null=True,
     )
 
+    rating = models.FloatField(
+        default=0.00,
+        null=False,
+        blank=False,
+    )
+
     description = models.TextField(
         null=True,
         blank=True,
     )
+
+    class Meta:
+        unique_together = (
+            'name',
+        )
+
+    @staticmethod
+    def get_by_uid(name: str):
+        try:
+            return Movie.objects.get(
+                name=name,
+            )
+        except Movie.DoesNotExist:
+            return None
 
 class MovieCategory(models.Model):
     movie = models.ForeignKey(
