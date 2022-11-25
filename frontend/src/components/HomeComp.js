@@ -1,21 +1,14 @@
-import {React, memo} from "react"
+import {React, memo, useEffect} from "react"
 import { Tabs } from 'antd';
 import Movie from "./Movie";
+
+
 
 const items = [
     {
         label: `PHIM ĐANG CHIẾU`,
         key: '1',
-        children: (
-            <div className="movie-wrapper">
-                <Movie/>
-                <Movie/>
-                <Movie/>
-                <Movie/>
-                <Movie/>
-                <Movie/>
-            </div>
-        ),
+        children: <Movie/>,
     },
     {
         label: `PHIM SẮP CHIẾU`,
@@ -30,7 +23,11 @@ const items = [
 
 ]
 
-function HomeComponent() {
+function HomeComp() {
+
+    useEffect(() => {
+
+    }, [])
     return (
         <div className="main-content home-component">
             <Tabs 
@@ -41,4 +38,4 @@ function HomeComponent() {
         </div>
     )
 }
-export default memo(HomeComponent);
+export default memo(HomeComp);

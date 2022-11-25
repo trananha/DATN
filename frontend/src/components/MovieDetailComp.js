@@ -12,7 +12,7 @@ const fakeTags = [
     'Chiến tranh',
 ]
 
-function MovieDetailComponent() {
+function MovieDetailComp() {
     const [isRateModalVisible, setIsRateModalVisible] = useState(false);
     const handleRateClose = useCallback(() => {
         setIsRateModalVisible(false);
@@ -126,4 +126,4 @@ function MovieDetailComponent() {
     )
 }
 
-export default memo(MovieDetailComponent);
+export default memo(MovieDetailComp);

@@ -1,9 +1,17 @@
 import React, {memo, useState } from "react";
-import { Modal, Rate } from 'antd';
+import { Modal, Rate, notification } from 'antd';
 
 function RateModal(props) {
     const [valueRate, setValueRate] = useState(0);
     const desc = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+
+    const handleRate = () => {
+        props.onClose();
+        notification.success({
+            message: 'Bạn đã đánh giá phim thành công!',
+        });
+    }
+
     return (
         <Modal
             centered
@@ -13,7 +21,7 @@ function RateModal(props) {
             width={480}
             okText="ĐÁNH GIÁ"
             cancelText="HỦY"
-            onOk={props.onClose}
+            onOk={handleRate}
         >
             <span>
                 <Rate 

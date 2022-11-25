@@ -78,3 +78,24 @@
     color: $color--primary;
     background-color: rgba($color--primary, 0.5);
 }
+
+
+.ant-input-affix-wrapper {
+    border: 1px solid rgba($color--primary, 0.5)
+}
+.ant-input-affix-wrapper-focused {
+    box-shadow: 0 0 0 2px rgba($color--primary, 0.2);
+}
+
+.ant-input-affix-wrapper:focus {
+    box-shadow: 0 0 0 2px rgba($color--primary, 0.2);
+}
+
+
+.name-title {
+    color: $color--primary;
+    text-transform: uppercase;
+    border-bottom: 1px solid $color--primary;
+    font-weight: 600;
+    font-size: 28px;
+}

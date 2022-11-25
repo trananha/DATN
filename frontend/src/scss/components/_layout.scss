@@ -6,8 +6,9 @@
     padding-top: 120px;
     .main-content {
         display: flex;
-        margin: 0 30px;
+        flex-direction: column;
         flex: 1;
+        margin: 0 30px;
         position: relative;
         margin-left: 300px;
     }

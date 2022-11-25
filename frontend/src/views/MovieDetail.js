@@ -1,13 +1,12 @@
 import React, {memo} from "react";
-import MovieDetailComponent from "../components/MovieDetailComponent";
+import MovieDetailComp from "../components/MovieDetailComp";
 import Layout from "./Layout";
-function Home() {
+function MovieDetail() {
     return (
         <Layout
-            active="0"
-            content={<MovieDetailComponent/>}
+            content={<MovieDetailComp/>}
         />
     )
 }
 
-export default memo(Home);
+export default memo(MovieDetail);

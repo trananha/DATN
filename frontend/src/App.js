@@ -1,6 +1,7 @@
 import './App.css';
 import Home from './views/Home';
 import MovieDetail from './views/MovieDetail';
+import ListBranches from './views/ListBranches';
 
 
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -17,7 +18,7 @@ function App() {
         <Route path={routeConstants.WISHLIST_ROUTE} element={<Home/>}/>
         <Route path={routeConstants.BOOKINGHISTORY} element={<Home/>}/>
         <Route path={routeConstants.MOVIEDETAIL_ROUTE} element={<MovieDetail/>}/>
-        
+        <Route path={routeConstants.BRANCH_ROUTE} element={<ListBranches/>}/>
 
       </Routes>
     </BrowserRouter>
