@@ -21,8 +21,8 @@ class Movie(models.Model):
 
     country = models.CharField(
         max_length=255,
-        blank=True,
-        null=True,
+        blank=False,
+        null=False,
     )
 
     publish_date = models.DateField(
