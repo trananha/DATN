@@ -30,6 +30,7 @@ ALLOWED_HOSTS = [
     '127.0.0.1',  # Localhost
     '192.168.0.104',   # home wifi
     '192.168.22.157',  # Samsung phone wifi
+    '10.229.37.184',
 ]
 
 # Application definition
