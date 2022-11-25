@@ -1,6 +1,7 @@
 import {React, memo, useState, useEffect} from "react";
 import { Link } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
+import { getAllMovies } from "../services/GetAllMoviesService";
 
 function MovieItem(props) {
     return (
@@ -35,13 +36,7 @@ function Movie(props) {
     ]
     const [countShow, setCountShow] = useState(8);
     useEffect( () =>{
-        async function fetchData(){
-            fetch('')
-                .then(response => response.json)
-                .then (res => console.log(res));
-
-        }
-        fetchData();
+        getAllMovies();
     }, [])
     
     return (

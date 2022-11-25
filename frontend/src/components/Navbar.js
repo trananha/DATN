@@ -38,7 +38,6 @@ const menuLogin = [
 
 
 function Navbar(...props) {
-    console.log(props)
     return (
         <div className=" box-shadow navbar">
             {
