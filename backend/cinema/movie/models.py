@@ -1,5 +1,6 @@
 import uuid
 from django.db import models
+from django.contrib.auth.models import User
 
 from category.models import Category
 from actor.models import Actor
@@ -61,6 +62,10 @@ class Movie(models.Model):
         null=True,
         blank=True,
     )
+
+    def save(self, *args, **kwargs):
+        self.rating = round(self.rating, 2)
+        super(Movie, self).save(*args, **kwargs)
 
     class Meta:
         unique_together = (
@@ -130,4 +135,32 @@ class MovieActor(models.Model):
     class Meta:
         unique_together = (
             ('movie', 'actor',),
+        )
+
+class MovieRecommend(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='uid',
+        related_name='movierecommend_fk_movie',
+        db_column='movie_uid',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='movierecommend_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        unique_together = (
+            ('movie', 'user',),
         )
