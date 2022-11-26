@@ -16,7 +16,7 @@ def get_showing_movies(request):
     movies = Movie.objects.all()
 
     data = MovieSerializer(
-        movies,
+        instance=movies,
         many=True,
     ).data
 
@@ -46,7 +46,7 @@ def edit_date_movie(request):
     movie.save()
 
     data = MovieSerializer(
-        movie,
+        instance=movie,
         many=False,
     ).data
     return data
@@ -62,6 +62,6 @@ def get_detail_movie(request):
     )
 
     return MovieSerializer(
-        movie,
+        instance=movie,
         many=False,
     ).data
