@@ -14,59 +14,6 @@ from .models import UserActivation, UserDeviceToken, ResetPassword
 from .serializers import UserDeviceTokenSerialier
 
 
-# @api_view(['PUT'])
-# @json_response
-# def activate(request):
-#     password = request.POST.get('password', None)
-
-#     validate_password(password=password)
-
-#     try:
-#         token = UserActivation.objects.get(token=request.query_params['token'])
-#     except:
-#         raise ValidationError(INVALID_TOKEN)
-    
-#     if (not token.active):
-#         raise ValidationError(NOT_ACTIVE)
-
-#     user = token.author
-#     UserActivation.objects.filter(author=user).update(active=False)
-#     expr = token.created_at + timedelta(minutes=5)   
-
-#     if (expr < datetime.now()):
-#         raise ValidationError(EXPIRED_TOKEN)
-
-#     token.active = False
-#     token.updated_at = datetime.now()
-#     token.save()
-
-#     user.set_password(password)
-#     user.active = True
-#     user.save()
-
-#     return True
-
-
-# @api_view(['POST'])
-# @json_response
-# def resend_email(request):
-#     email = request.POST.get('email', None)
-
-#     validate_email(email=email)
-
-#     user = User.get_user(email=email)
-
-#     if (user.active):
-#         raise ValidationError(ACCOUNT_ACTIVE)
-    
-#     send_email(
-#         user=user, 
-#         type_email=Type.ACTIVATE,
-#     )
-
-#     return True
-
-
 @api_view(['POST'])
 @json_response
 def log_in(request):
@@ -100,58 +47,6 @@ def log_in(request):
         instance=device_token,
         many=False
     ).data
-
-
-@api_view(['POST'])
-@json_response
-def forgot_password(request):
-    email = request.POST.get('email', None)
-
-    validate_email(email=email)
-
-    user = User.get_user(email=email)
-    
-    # if (not user.active):
-    #     raise ValidationError(ACCOUNT_NOT_ACTIVE)
-
-    # send_email(
-    #     user=user, 
-    #     type_email=Type.RESET_PASSWORD,
-    # )
-    
-    return True
-
-
-@api_view(['PUT'])
-@json_response
-def reset_password(request):
-    password = request.POST.get('password', None)
-
-    validate_password(password=password)
-    try:
-        token = ResetPassword.objects.get(token=request.query_params['token'])
-    except:
-        raise ValidationError(INVALID_TOKEN)
-    
-    if (not token.active):
-        raise ValidationError(NOT_ACTIVE)
-    
-    user = token.author
-
-    ResetPassword.objects.filter(author=user).update(active=False)
-
-    expr = token.created_at + timedelta(minutes=5)
-    if ( expr < datetime.now()):
-        raise ValidationError(EXPIRED_TOKEN)
-    
-    token.active = False
-    token.updated_at = datetime.now()
-    token.save()
-
-    user.set_password(password)
-    user.save()
-
-    return True
 
 
 @api_view(['PUT'])
