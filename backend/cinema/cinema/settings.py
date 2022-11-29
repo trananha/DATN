@@ -32,7 +32,6 @@ ALLOWED_HOSTS = [
     '192.168.0.104',   # home wifi
     '192.168.22.157',  # Samsung phone wifi
     '10.229.37.184',  # HCMUT01 wifi H6
-    'cinema-datn.herokuapp.com',
 ]
 
 # Application definition
