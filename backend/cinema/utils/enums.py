@@ -2,8 +2,23 @@ from enum import unique
 
 from django.db import models
 
-# Enums for Attachment application
 
+@unique
+class Gender(models.TextChoices):
+    MALE = 'MALE'
+    FEMALE = 'FEMALE'
+    OTHER = 'OTHER'
+
+@unique
+class Status(models.TextChoices):
+    AVAILABLE='AVAILABLE'
+    LOCKED = 'LOCKED'
+    REMOVED = 'REMOVED'
+
+@unique
+class Attachment_type(models.TextChoices):
+    AVATAR = 'AVATAR'
+    POSTER = 'MOVIE_POSTER'
 
 @unique
 class AttachmentStorageType(models.TextChoices):
@@ -206,3 +221,9 @@ class ResponseType(models.TextChoices):
     IMAGE = 'IMAGE'
     FILE = 'FILE'
     FILES = 'FILES'
+
+@unique
+class Type(models.TextChoices):
+    ACTIVATE= 'ACTIVATE' 
+    RESET_PASSWORD= 'RESET_PASSWORD' 
+    FOLLOWER_POST= 'FOLLOWER_POST'

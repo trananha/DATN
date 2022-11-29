@@ -13,3 +13,38 @@ OVER_PAGE_SIZE_MAX = 'Page size must not be greater than '
 FIELD_MUST_BE_ITERABLE = 'Field {name} must be iterable'
 EXCEPT_DATA_AN_ITERABLE_VALUE = 'Except data is an iterable value'
 EXCEPT_DATA_AN_OBJECT = 'Except data is an object'
+
+NOT_FOUND_USER = 'Not found user'
+
+# Token
+INVALID_TOKEN = 'Token is invalid'
+EXPIRED_TOKEN = 'Token is expired'
+NOT_ACTIVE = 'Not active'
+
+PLEASE_LOGIN = 'Please login again'
+
+# Password
+WRONG_PASSWORD = 'Wrong password'
+NOT_SAME_PASSWORD = 'Password again is not same as new password'
+
+# Empty field
+EMPTY_PASSWORD_FIELDS = 'Password must not be empty'
+EMPTY_EMAIL_FIELDS = 'Email must not be empty'
+EMPTY_FULLNAME_FIELDS = 'Full name must not be empty'
+EMPTY_NICKNAME_FIELDS = 'Nick name must not be empty'
+EMPTY_PHONENUMBER_FIELDS = 'Phone number must not be empty'
+
+# Field exceed max length
+MAX_LENGTH_PHONE_NUMBER = 'Phone number is only maximum 16 chars'
+MAX_LENGTH_FULLNAME = 'Full name is only maximum 255 chars'
+MAX_LENGTH_NICK_NAME = 'NICK name is only maximum 255 chars'
+MAX_LENGTH_EMAIL = 'Email is only maximum 255 chars'
+
+# Invalid field
+INVALID_EMAIL = 'Invalid format email'
+INVALID_PASSWORD = 'Password must not all number'
+INVALID_LENGTH_PASSWORD = 'Password is only maximum 255 chars and minimum 8 chars'
+
+# Account
+ACCOUNT_ACTIVE = 'This account is actived'
+ACCOUNT_NOT_ACTIVE = 'This account is not actived'
