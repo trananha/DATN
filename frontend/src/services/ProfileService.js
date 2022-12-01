@@ -1,0 +1,29 @@
+import { API_URL, getResponse } from './utils';
+
+export const login = async (data) => {
+    const url = API_URL + '/oauths/log_in';
+    const formData = new FormData();
+
+    let res
+    for (const value in data) {
+        formData.append(value, data[value]);
+    }
+    await fetch(url, {
+        method: 'POST',
+        body: formData
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}

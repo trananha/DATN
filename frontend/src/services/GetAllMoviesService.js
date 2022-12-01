@@ -1,9 +1,22 @@
-import { API_URL } from "./utils";
+import { API_URL, getResponse } from "./utils";
 
 export const getAllMovies = async () => {
-    // const url = API_URL + '';
-    // await fetch(url)
-    //     .then(res => res.json)
-    //     .then(res => console.log(res));
-    console.log('test')
+    const url = API_URL + 'movies/all/';
+    console.log(url)
+    let result;
+    await fetch(url, {
+        mode: 'no-cors'
+    }
+    )
+        .then(res => {
+            console.log(res);
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
 }

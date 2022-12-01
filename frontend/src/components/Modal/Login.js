@@ -1,8 +1,15 @@
-import React, {memo } from "react";
+import React, {memo, useContext } from "react";
 import { Modal, Input } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { useNavigate } from "react-router-dom";
+import { UserContext } from "../UserProvider";
 
 function Login(props) {
+    const navigate = useNavigate();
+    const { SignIn } = useContext(UserContext);
+    const handleLogin = () => {
+
+    }
     return (
         <Modal
             centered
@@ -12,6 +19,7 @@ function Login(props) {
             width={400}
             okText="ĐĂNG NHẬP"
             cancelText="HỦY"
+            onOk={handleLogin}
         >
             <img src="/hcmut.png" alt="logo" />
             <h1>ĐĂNG NHẬP</h1>
