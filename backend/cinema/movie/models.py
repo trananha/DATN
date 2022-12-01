@@ -1,6 +1,6 @@
 import uuid
 from django.db import models
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
 
 from category.models import Category
 from actor.models import Actor
@@ -149,18 +149,18 @@ class MovieRecommend(models.Model):
         blank=True,
     )
 
-    user = models.ForeignKey(
-        to=User,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='movierecommend_fk_user',
-        db_column='user_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
+    # user = models.ForeignKey(
+    #     to=User,
+    #     on_delete=models.CASCADE,
+    #     to_field='id',
+    #     related_name='movierecommend_fk_user',
+    #     db_column='user_id',
+    #     db_constraint=False,
+    #     null=True,
+    #     blank=True,
+    # )
 
-    class Meta:
-        unique_together = (
-            ('movie', 'user',),
-        )
+    # class Meta:
+    #     unique_together = (
+    #         ('movie', 'user',),
+    #     )
