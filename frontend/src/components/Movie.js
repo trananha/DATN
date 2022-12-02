@@ -7,7 +7,7 @@ import { notification } from 'antd'
 function MovieItem(props) {
     return (
         <NavLink 
-            to={routeConstants.MOVIEDETAIL_ROUTE + "?uid=abc"} 
+            to={routeConstants.MOVIEDETAIL_ROUTE + `?uid=${props.uid}`} 
             className="movie-item box-shadow"
         >
             <div>
@@ -51,6 +51,7 @@ function Movie(props) {
                     <MovieItem 
                         key={key} 
                         name={item.name}
+                        uid={item.uid}
                     />
                    
                     )   

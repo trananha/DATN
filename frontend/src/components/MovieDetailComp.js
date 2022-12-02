@@ -1,7 +1,9 @@
-import {React, memo, useState, useCallback} from "react";
+import {React, memo, useState, useCallback, useEffect} from "react";
 import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
+import { getDetailMovie } from "../services/GetMoviesService";
+import { notification } from "antd";
 
 const fakeTags = [
     'Hành động',
@@ -15,8 +17,7 @@ const fakeTags = [
 
 function MovieDetailComp() {
     const movieID = useLocation().search;
-    const uid = new URLSearchParams(movieID).get("id");
-
+    const uid = new URLSearchParams(movieID).get("uid");
 
     const [isRateModalVisible, setIsRateModalVisible] = useState(false);
     const handleRateClose = useCallback(() => {
@@ -28,6 +29,17 @@ function MovieDetailComp() {
         setHideModalVisible(false);
     }, [])
 
+
+    useEffect(() => {
+        console.log(uid)
+        getDetailMovie(uid)
+            .then(result => {
+                if (result.isSuccess) console.log(result);
+                else notification.error({
+                    message: 'Lấy thông tin phim thất bại'
+                })
+            })
+    }, [])
 
     return (
         <div className="main-content movie-detail">

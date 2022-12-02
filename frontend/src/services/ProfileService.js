@@ -8,12 +8,9 @@ export const login = async (data) => {
     for (const value in data) {
         formData.append(value, data[value]);
     }
+    
     await fetch(url, {
         method: 'POST',
-        header: {
-            'Content-Type': 'application/json',
-            'Vary': 'Accept'
-        },
         mode: 'cors',
         body: formData
     })

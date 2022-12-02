@@ -12,18 +12,18 @@ const UserProvider = ({children}) => {
         auth: false,
     })
     const {token, setToken} = useToken();
-    useEffect(() => {
-        if (token) {
-            getProfile(token)
-                .then(data => {
-                    setUser({
-                        data: data.data,
-                        token: token,
-                        auth: true,
-                    })
-                })
-        }
-    }, [token])
+    // useEffect(() => {
+    //     if (token) {
+    //         getProfile(token)
+    //             .then(data => {
+    //                 setUser({
+    //                     data: data.data,
+    //                     token: token,
+    //                     auth: true,
+    //                 })
+    //             })
+    //     }
+    // }, [token])
     const signIn = data => {
         let result = login(data);
         result.then(data => {

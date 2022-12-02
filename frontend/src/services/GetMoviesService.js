@@ -22,12 +22,18 @@ export const getAllMovies = async () => {
 export const getDetailMovie = async (uid) => {
     const url = API_URL + 'movies/detail/';
     let result;
-    const formData = new FormData();
-    formData.append('uid', uid);
+    // const formData = new FormData();
+    // formData.append('movie_uid', uid);
+    const data = JSON.stringify({
+        movie_uid: uid
+    })
     await fetch(url, {
         mode: 'cors',
-        method: 'GET',
-        body: formData
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: data
     })
         .then(res => res.json())
         .then(res => {
