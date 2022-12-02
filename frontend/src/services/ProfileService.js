@@ -1,7 +1,7 @@
 import { API_URL, getResponse } from './utils';
 
 export const login = async (data) => {
-    const url = API_URL + '/oauths/log_in';
+    const url = API_URL + 'oauths/log_in/';
     const formData = new FormData();
 
     let res
@@ -10,6 +10,11 @@ export const login = async (data) => {
     }
     await fetch(url, {
         method: 'POST',
+        header: {
+            'Content-Type': 'application/json',
+            'Vary': 'Accept'
+        },
+        mode: 'cors',
         body: formData
     })
         .then(res => (res).json())

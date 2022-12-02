@@ -1,15 +1,32 @@
 import React, {memo, useState } from "react";
 import { Modal, Rate, notification } from 'antd';
-
+import { rate } from "../../services/RateService";
 function RateModal(props) {
-    const [valueRate, setValueRate] = useState(0);
+    const [score, setScore] = useState(0);
     const desc = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
     const handleRate = () => {
-        props.onClose();
-        notification.success({
-            message: 'Bạn đã đánh giá phim thành công!',
-        });
+        console.log(score);
+        if (score !== 0) {
+            rate(score).then(data => {
+                if (data.isSuccess) {
+                    notification.success({
+                        message: 'Bạn đã đánh giá phim thành công!',
+                    });
+                    props.onClose();
+                }
+                else {
+                    notification.error({
+                        message: 'Đánh giá phim không thành công'
+                    })
+                }
+            })
+        }
+        else notification.warning({
+            message: 'Bạn chưa chọn điểm đánh giá phim'
+        })
+        
+        
     }
 
     return (
@@ -26,12 +43,12 @@ function RateModal(props) {
             <span>
                 <Rate 
                     tooltips={desc} 
-                    onChange={setValueRate} 
-                    value={valueRate}
+                    onChange={setScore} 
+                    value={score}
                     count={10}
                      
                 />
-                {valueRate ? <span className="ant-rate-text">{desc[valueRate - 1]}</span> : ''}
+                {score ? <span className="ant-rate-text">{desc[score - 1]}</span> : ''}
             </span>
         </Modal>
     )

@@ -12,7 +12,6 @@ const UserProvider = ({children}) => {
         auth: false,
     })
     const {token, setToken} = useToken();
-    console.log(token);
     useEffect(() => {
         if (token) {
             getProfile(token)

@@ -1,6 +1,7 @@
 import {React, memo, useState, useCallback} from "react";
 import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
+import { useLocation } from "react-router-dom";
 
 const fakeTags = [
     'Hành động',
@@ -13,6 +14,10 @@ const fakeTags = [
 ]
 
 function MovieDetailComp() {
+    const movieID = useLocation().search;
+    const uid = new URLSearchParams(movieID).get("id");
+
+
     const [isRateModalVisible, setIsRateModalVisible] = useState(false);
     const handleRateClose = useCallback(() => {
         setIsRateModalVisible(false);
@@ -28,7 +33,7 @@ function MovieDetailComp() {
         <div className="main-content movie-detail">
             <div className="main-info">
                 <div className="poster">
-                    <img src="/example.jpg" className="box-shadow"/>
+                    <img src="/example.jpg" alt="pic" className="box-shadow"/>
                     <div className="action">
                         <button 
                             className="btn box-shadow"

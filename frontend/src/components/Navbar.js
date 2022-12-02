@@ -1,7 +1,8 @@
 import React, {memo} from "react";
 import routeConstants from "../utils/routeConstants"
 import {NavLink} from "react-router-dom";
-import { HomeOutlined, CalendarOutlined, VideoCameraOutlined, BankOutlined, MoneyCollectOutlined, ContactsOutlined } from "@ant-design/icons";
+import { HomeOutlined, CalendarOutlined, VideoCameraOutlined, BankOutlined, MoneyCollectOutlined, ContactsOutlined,
+UserOutlined } from "@ant-design/icons";
 const menuLogin = [
     {
         name: 'Trang chủ',
@@ -32,6 +33,11 @@ const menuLogin = [
         name: 'Liên hệ',
         link: routeConstants.CONTACT_ROUTE,
         icon: <ContactsOutlined/>
+    },
+    {
+        name: 'Tài khoản',
+        link: routeConstants.ACCOUNT_ROUTE,
+        icon: <UserOutlined/>
     }
 
 ]

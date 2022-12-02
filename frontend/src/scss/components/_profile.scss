@@ -1,0 +1,48 @@
+.profile-wrapper {
+    display: flex;
+    justify-content: space-between;
+    .avatar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+        }
+        button {
+            margin: 20px;
+            
+        }
+        h1 {
+            font-weight: 600;
+            font-size: 40px;
+            letter-spacing: 1px;
+        }
+    }
+    .data {
+        .data-item {
+            background-color: $color--secondary;
+            margin: 12px;
+            padding: 12px;
+            border-radius: 4px;
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    .info {
+        width: 450px;
+        .desc {
+
+            padding: 16px;
+            border-radius: 8px;
+            background-color: $color--white;
+            color: $color--gray;
+            .value {
+                color: $color--black;
+            }
+        }
+    }
+}

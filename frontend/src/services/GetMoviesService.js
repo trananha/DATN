@@ -1,0 +1,40 @@
+import { API_URL, getResponse } from "./utils";
+
+export const getAllMovies = async () => {
+    const url = API_URL + 'movies/all/';
+    let result;
+    await fetch(url, {
+        mode: 'cors'
+    }
+    )
+        .then(res => {
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
+}
+
+export const getDetailMovie = async (uid) => {
+    const url = API_URL + 'movies/detail/';
+    let result;
+    const formData = new FormData();
+    formData.append('uid', uid);
+    await fetch(url, {
+        mode: 'cors',
+        method: 'GET',
+        body: formData
+    })
+        .then(res => res.json())
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result;
+}

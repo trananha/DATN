@@ -4,8 +4,8 @@ export default function useToken() {
     const getToken = () => {
         const tokenString = localStorage.getItem("token");
         return tokenString;
-        //const userToken = JSON.parse(tokenString);
-        //return userToken;
+        // const userToken = JSON.parse(tokenString);
+        // return userToken;
     };
     const [token, setToken] = useState(getToken());
 

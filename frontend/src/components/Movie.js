@@ -1,12 +1,15 @@
 import {React, memo, useState, useEffect} from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
-import { getAllMovies } from "../services/GetAllMoviesService";
+import { getAllMovies } from "../services/GetMoviesService";
 import { notification } from 'antd'
 
 function MovieItem(props) {
     return (
-        <Link to={routeConstants.MOVIEDETAIL_ROUTE} className="movie-item box-shadow">
+        <NavLink 
+            to={routeConstants.MOVIEDETAIL_ROUTE + "?uid=abc"} 
+            className="movie-item box-shadow"
+        >
             <div>
                 <img src="/example.jpg" alt="movie"/>
                 <div className="movie-info">
@@ -17,7 +20,7 @@ function MovieItem(props) {
                     </div>
                 </div>
             </div>
-        </Link>
+        </NavLink>
     )
 }
 
@@ -25,16 +28,7 @@ function Movie(props) {
     const fakeData= [
         {
             name: 'Tom and Jerry',
-        },
-        {
-            name: 'Conan Movie 26',
-        },
-        {
-            name: 'Despicable Me',
-        },
-        {
-            name: 'Doraemon',
-        },
+        }
     ]
     const [data, setData] = useState(fakeData);
     //const [countShow, setCountShow] = useState(8);
@@ -53,11 +47,12 @@ function Movie(props) {
         <div>
             <div className="movie-wrapper">
                 {
-                    data.map((item, key) => 
-                        <MovieItem 
-                            key={key} 
-                            name={item.name}
-                        />
+                    data.map((item, key) =>
+                    <MovieItem 
+                        key={key} 
+                        name={item.name}
+                    />
+                   
                     )   
                 }
             </div>
