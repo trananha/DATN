@@ -27,12 +27,7 @@ SECRET_KEY = 'django-insecure-&^yn5u2kv04bzpbse9!biuwxzx11ki8tv*o$96oq!x0nd02c8+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    '127.0.0.1',  # Localhost
-    '192.168.0.104',   # home wifi
-    '192.168.22.157',  # Samsung phone wifi
-    '10.229.37.184',  # HCMUT01 wifi H6
-]
+ALLOWED_HOSTS = ['*']
 
 # Application definition
 INSTALLED_APPS = [
@@ -178,13 +173,18 @@ SIMPLE_JWT = {
     'TOKEN_TYPE_CLAIM': 'token_type',
 }
 
-# # Email
-# EMAIL_USE_TLS = True
-# EMAIL_HOST = 'smtp.gmail.com'
-# EMAIL_PORT = 587
-# EMAIL_HOST_USER = '@gmail.com'
-# EMAIL_HOST_PASSWORD = 'dqtawgtfozgsahom'
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:3000',
+    'http://192.168.56.1:3000',
+]
 
-# # Media
-# MEDIA_URL = 'media/'
-# MEDIA_ROOT = 'static/'
+# Password
+PASSWORD_HASHERS = (
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.BCryptPasswordHasher',
+    'django.contrib.auth.hashers.SHA1PasswordHasher',
+    'django.contrib.auth.hashers.MD5PasswordHasher',
+    'django.contrib.auth.hashers.CryptPasswordHasher',
+)

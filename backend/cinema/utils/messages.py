@@ -48,3 +48,6 @@ INVALID_LENGTH_PASSWORD = 'Password is only maximum 255 chars and minimum 8 char
 # Account
 ACCOUNT_ACTIVE = 'This account is actived'
 ACCOUNT_NOT_ACTIVE = 'This account is not actived'
+
+# Movie
+MOVIE_NOT_EXIST = 'This movie does not exist'
