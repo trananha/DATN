@@ -1,6 +1,6 @@
 import uuid
 from django.db import models
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
 
 from movie.models import Movie
 
@@ -50,13 +50,13 @@ class Ticket(models.Model):
         blank=True,
     )
 
-    user = models.ForeignKey(
-        to=User,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='ticket_fk_user',
-        db_column='user_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
+    # user = models.ForeignKey(
+    #     to=User,
+    #     on_delete=models.CASCADE,
+    #     to_field='id',
+    #     related_name='ticket_fk_user',
+    #     db_column='user_id',
+    #     db_constraint=False,
+    #     null=True,
+    #     blank=True,
+    # )
