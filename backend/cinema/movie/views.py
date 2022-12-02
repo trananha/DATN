@@ -4,10 +4,10 @@ from django.forms import ValidationError
 from rest_framework.decorators import api_view
 
 from utils.api_decorator import json_response
-from utils.messages import UID_REQUIRED
+from utils.messages import UID_REQUIRED, MOVIE_NOT_EXIST
 
-from .models import Movie
-from .serializers import MovieSerializer
+from .models import Movie, MovieRating
+from .serializers import MovieSerializer, MovieRatingSerializer
 
 
 @api_view(['GET'])
@@ -33,10 +33,7 @@ def edit_date_movie(request):
             message=UID_REQUIRED
         )
 
-    try:
-        movie = Movie.objects.get(uid=movie_uid)
-    except Movie.DoesNotExist:
-        return None
+    movie = Movie.get_by_uid(uid=movie_uid)
 
     day = data.pop('publish_day', datetime.datetime.now().day)
     month = data.pop('publish_month', datetime.datetime.now().month)
@@ -51,17 +48,57 @@ def edit_date_movie(request):
     ).data
     return data
 
-@api_view(['GET'])
+@api_view(['POST'])
 @json_response
 def get_detail_movie(request):
     data = request.data.copy()
     movie_uid = data.pop("movie_uid", None)
 
-    movie = Movie.objects.get(
-        uid=movie_uid,
-    )
+    movie = Movie.get_by_uid(uid=movie_uid)
 
     return MovieSerializer(
         instance=movie,
+        many=False,
+    ).data
+
+@api_view(['POST'])
+@json_response
+def rate_movie(request):
+    user = request.user
+    
+    if user.is_anonymous:
+        return None
+        # raise ValidationError('This user is not signed in')
+
+    data = request.data.copy()
+    point = data.get('point', 1)
+    movie_uid = data.get('movie_uid', None)
+
+    movie = Movie.get_by_uid(uid=movie_uid)
+
+    rating = MovieRating.objects.create(
+        movie=movie,
+        user=user,
+        point=point,
+    )
+
+    num_of_rating = movie.num_rating
+    num_of_rating = num_of_rating+1
+
+    rating_point = movie.rating
+
+    if (num_of_rating > 1):
+        rating_point = rating_point+point
+        rating_point = rating_point/2
+    elif (num_of_rating == 1):
+        rating = rating_point
+
+    movie.rating = rating_point
+    movie.num_rating = num_of_rating
+
+    movie.save()
+
+    return MovieRatingSerializer(
+        instance=rating,
         many=False,
     ).data
