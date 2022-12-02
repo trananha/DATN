@@ -1,14 +1,19 @@
 import React, {memo, useState } from "react";
 import { Modal, Rate, notification } from 'antd';
-import { rate } from "../../services/RateService";
+import { rate } from "../../services/ActionMovieService";
 function RateModal(props) {
-    const [score, setScore] = useState(0);
+    const [point, setPoint] = useState(0);
     const desc = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
+
     const handleRate = () => {
-        console.log(score);
-        if (score !== 0) {
-            rate(score).then(data => {
+        const data = {
+            movie_uid: props.uid,
+            point: point
+        }
+        if (point !== 0) {
+            rate(data).then(data => {
+                console.log(data)
                 if (data.isSuccess) {
                     notification.success({
                         message: 'Bạn đã đánh giá phim thành công!',
@@ -43,12 +48,12 @@ function RateModal(props) {
             <span>
                 <Rate 
                     tooltips={desc} 
-                    onChange={setScore} 
-                    value={score}
+                    onChange={setPoint} 
+                    value={point}
                     count={10}
                      
                 />
-                {score ? <span className="ant-rate-text">{desc[score - 1]}</span> : ''}
+                {point ? <span className="ant-rate-text">{desc[point - 1]}</span> : ''}
             </span>
         </Modal>
     )

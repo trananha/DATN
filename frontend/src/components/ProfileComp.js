@@ -7,7 +7,7 @@ function ProfileComp(props) {
             <div className="profile-wrapper">
                 <div className="avatar box-shadow">
                     <img src="/avatar.jpg" alt="avatar"/>
-                    <button className="btn box-shadow">Thay đổi ảnh</button>
+                    <button className="btn">Thay đổi ảnh</button>
                     <h1>{props.name || "Lilly Sophie"}</h1>
                 </div>
                 <div className="data">

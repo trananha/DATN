@@ -3,15 +3,19 @@ import { API_URL, getResponse } from './utils';
 export const rate = async (data) => {
     const url = API_URL + 'oauths/log_in/';
     const token = localStorage.getItem("token");
+    const formData = new FormData();
+    for (const value in data) {
+        formData.append(value, data[value]);
+    }
     let res
     await fetch(url, {
         method: 'POST',
-        header: {
+        headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer' + token,
         },
         mode: 'cors',
-        body: JSON.stringify(data)
+        body: formData
     })
         .then(res => (res).json())
         .then(
