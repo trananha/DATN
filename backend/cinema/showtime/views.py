@@ -22,10 +22,7 @@ def get_showtime_of_a_movie(request):
             message=UID_REQUIRED
         )
 
-    try:
-        movie = Movie.objects.get(uid=movie_uid)
-    except Movie.DoesNotExist:
-        return None
+    movie = Movie.get_by_uid(uid=movie_uid)
 
     showtime = Showtime.objects.filter(
         movie=movie,

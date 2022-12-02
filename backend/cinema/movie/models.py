@@ -1,7 +1,9 @@
 import uuid
+from rest_framework.exceptions import ValidationError
 from django.db import models
-# from django.contrib.auth.models import User
 
+from utils.messages import MOVIE_NOT_EXIST
+from user_account.models import User
 from category.models import Category
 from actor.models import Actor
 
@@ -16,6 +18,7 @@ class Movie(models.Model):
 
     name = models.CharField(
         max_length=255,
+        unique=True,
         blank=False,
         null=False,
     )
@@ -58,6 +61,12 @@ class Movie(models.Model):
         blank=False,
     )
 
+    num_rating = models.IntegerField(
+        default=0,
+        null=False,
+        blank=False,
+    )
+
     description = models.TextField(
         null=True,
         blank=True,
@@ -67,19 +76,14 @@ class Movie(models.Model):
         self.rating = round(self.rating, 2)
         super(Movie, self).save(*args, **kwargs)
 
-    class Meta:
-        unique_together = (
-            'name',
-        )
-
     @staticmethod
-    def get_by_uid(name: str):
+    def get_by_uid(uid):
         try:
             return Movie.objects.get(
-                name=name,
+                uid=uid,
             )
         except Movie.DoesNotExist:
-            return None
+            raise ValidationError(MOVIE_NOT_EXIST)
 
 class MovieCategory(models.Model):
     movie = models.ForeignKey(
@@ -149,18 +153,55 @@ class MovieRecommend(models.Model):
         blank=True,
     )
 
-    # user = models.ForeignKey(
-    #     to=User,
-    #     on_delete=models.CASCADE,
-    #     to_field='id',
-    #     related_name='movierecommend_fk_user',
-    #     db_column='user_id',
-    #     db_constraint=False,
-    #     null=True,
-    #     blank=True,
-    # )
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='movierecommend_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
 
-    # class Meta:
-    #     unique_together = (
-    #         ('movie', 'user',),
-    #     )
+    class Meta:
+        unique_together = (
+            ('movie', 'user',),
+        )
+
+class MovieRating(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='uid',
+        related_name='movierating_fk_movie',
+        db_column='movie_uid',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='movierating_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    point = models.IntegerField(
+        null=False,
+        blank=False,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    class Meta:
+        unique_together = (
+            ('movie', 'user',),
+        )
