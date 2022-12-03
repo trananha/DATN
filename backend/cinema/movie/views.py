@@ -22,6 +22,7 @@ def get_showing_movies(request):
 
     return data
 
+
 @api_view(['POST'])
 @json_response
 def edit_date_movie(request):
@@ -48,6 +49,7 @@ def edit_date_movie(request):
     ).data
     return data
 
+
 @api_view(['POST'])
 @json_response
 def get_detail_movie(request):
@@ -61,14 +63,11 @@ def get_detail_movie(request):
         many=False,
     ).data
 
+
 @api_view(['POST'])
 @json_response
 def rate_movie(request):
     user = request.user
-    
-    if user.is_anonymous:
-        return None
-        # raise ValidationError('This user is not signed in')
 
     data = request.data.copy()
     point = data.get('point', 1)
@@ -102,3 +101,9 @@ def rate_movie(request):
         instance=rating,
         many=False,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def get_recommended_movies(request):
+    ...

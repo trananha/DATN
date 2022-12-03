@@ -85,6 +85,10 @@ class Movie(models.Model):
         except Movie.DoesNotExist:
             raise ValidationError(MOVIE_NOT_EXIST)
 
+    def __str__(self):
+        return f'{self.name} - {self.uid}'
+
+
 class MovieCategory(models.Model):
     movie = models.ForeignKey(
         to=Movie,
@@ -112,6 +116,10 @@ class MovieCategory(models.Model):
         unique_together = (
             ('movie', 'category',),
         )
+
+    def __str__(self):
+        return f'{self.movie} + {self.category}'
+
 
 class MovieActor(models.Model):
     movie = models.ForeignKey(
@@ -141,6 +149,7 @@ class MovieActor(models.Model):
             ('movie', 'actor',),
         )
 
+
 class MovieRecommend(models.Model):
     movie = models.ForeignKey(
         to=Movie,
@@ -169,6 +178,7 @@ class MovieRecommend(models.Model):
             ('movie', 'user',),
         )
 
+
 class MovieRating(models.Model):
     movie = models.ForeignKey(
         to=Movie,
@@ -177,8 +187,8 @@ class MovieRating(models.Model):
         related_name='movierating_fk_movie',
         db_column='movie_uid',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     user = models.ForeignKey(
@@ -193,6 +203,7 @@ class MovieRating(models.Model):
     )
 
     point = models.IntegerField(
+        default=0,
         null=False,
         blank=False,
     )
@@ -205,3 +216,6 @@ class MovieRating(models.Model):
         unique_together = (
             ('movie', 'user',),
         )
+
+    def __str__(self):
+        return f'{self.user} -> ({self.point}) {self.movie.name}'

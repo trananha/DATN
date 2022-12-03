@@ -25,7 +25,7 @@ def create_attachment(request):
         display_name=file.name,
         file_path=fs.url(fname), 
         **data,
-        user=user,   
+        user=user,
     )
 
     data = AttachmentSerializer(

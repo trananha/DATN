@@ -24,8 +24,6 @@ class MovieSerializer(serializers.ModelSerializer):
         )
 
 class MovieRatingSerializer(serializers.ModelSerializer):
-    movie = MovieSerializer()
-
     class Meta:
         model = MovieRating
 
