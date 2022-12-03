@@ -1,7 +1,7 @@
 import { API_URL, getResponse } from './utils';
 
 export const rate = async (data) => {
-    const url = API_URL + 'oauths/log_in/';
+    const url = API_URL + 'movies/rate/';
     const token = localStorage.getItem("token");
     const formData = new FormData();
     for (const value in data) {

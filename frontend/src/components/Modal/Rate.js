@@ -3,7 +3,7 @@ import { Modal, Rate, notification } from 'antd';
 import { rate } from "../../services/ActionMovieService";
 function RateModal(props) {
     const [point, setPoint] = useState(0);
-    const desc = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+    const desc = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 
     const handleRate = () => {
