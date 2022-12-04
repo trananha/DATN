@@ -4,7 +4,7 @@ import MainLayout from "./Layout";
 function Home() {
     return (
         <MainLayout
-            active="0"
+            active="1"
             content={<HomeComp/>}
         />
     )
