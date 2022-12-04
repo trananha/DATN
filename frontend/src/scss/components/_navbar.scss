@@ -1,20 +1,13 @@
 @import "../variables";
 @import "../common";
 .navbar {
-    color: $color--white;
-    background-color: $color--primary;
-    width: 250px;
-    position: fixed;
-    border-radius: 12px;
-    overflow: hidden;
-
     .nav-item {
         display: block;
         height: 60px;
         display: flex;
         align-items: center;
         transition: all 0.3s;
-        border-bottom: 1px solid $color--text;
+        //border-bottom: 1px solid $color--text;
         color: $color--white;
         span {
             margin-left: 12px;

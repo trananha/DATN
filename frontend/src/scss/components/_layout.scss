@@ -1,15 +1,37 @@
-.header-layout {
-    
+.main-layout {
+    display: flex;
 }
 .main-page {
-    display: flex;
-    padding-top: 120px;
-    .main-content {
+    .logo {
         display: flex;
-        flex-direction: column;
-        flex: 1;
-        margin: 0 30px;
-        position: relative;
-        margin-left: 300px;
+        align-items: center;
+        justify-content: center;
+        img {
+            width: 58px;
+            height: 59px;
+            margin: 8px;
+        }
+        .title {
+            color: $color--white;
+            margin: auto;
+            font-size: 24px;
+        }
+    }
+    .ant-layout {
+        background-color: white;
+        
+    }
+    .ant-layout-sider {
+        background: $color--primary;
+        .ant-menu.ant-menu-dark {
+            background: inherit
+        }
+        .ant-menu-dark .ant-menu-inline.ant-menu-sub{
+            background: $color--highlight;
+        }
+    }
+    .main-content {
+        margin: 100px 24px 0;
+        
     }
 }

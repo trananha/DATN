@@ -12,7 +12,7 @@ export const rate = async (data) => {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer' + token,
+            Authorization: 'Bearer ' + token,
         },
         mode: 'cors',
         body: formData

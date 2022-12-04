@@ -4,7 +4,7 @@ import Layout from "./Layout";
 function MovieDetail() {
     return (
         <Layout
-            active="3"
+            active="7"
             content={<ListBranchesComp/>}
         />
     )

@@ -1,20 +1,48 @@
-import React, {memo} from "react";
-import Header from "../components/Header";
-import Navbar from "../components/Navbar"
-function Layout(props) {
-    return (
-        <div className="main-layout">
-            <Header className="header-layout"/>
-            
-            <div className="main-page">
-                <Navbar
-                    active={props.active}
-                />
-                {props.content}
-            </div>
-            
-        </div>
-    )
-}
+import React, { memo, useState } from 'react';
+import { Layout } from 'antd';
+import Navbar from '../components/Navbar';
+import Header from '../components/Header'
+const { Content, Sider } = Layout;
 
-export default memo(Layout);
+
+
+
+const MainLayout = (props) => {
+
+
+    return (
+        <Layout
+            className={"main-page"} 
+            hasSider>
+            
+            <Sider
+                style={{
+                    overflow: 'auto',
+                    height: '100vh',
+                    position: 'fixed',
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                }}
+                >
+                <div className="logo">
+                    <img src="/hcmut.png" alt="logo"/>
+                    {/* <h1 className="title">BKU CINEMA</h1> */}
+                </div>
+                <Navbar active={props.active}/>
+            </Sider>
+            
+            <Layout
+                style={{
+                    marginLeft: 200,
+                }}
+            >
+                <Header/>
+                {props.content}
+
+            </Layout>
+        </Layout>
+    );
+   
+};
+export default memo(MainLayout);

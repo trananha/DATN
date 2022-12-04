@@ -5,6 +5,7 @@ function MovieDetail() {
     return (
         <Layout
             content={<MovieDetailComp/>}
+            active="0"
         />
     )
 }
