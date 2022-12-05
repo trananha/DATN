@@ -58,17 +58,14 @@ function Header() {
     ]
     return (
         <div className="box-shadow header-main ">
-            <div className="logo">
-                <img src="/hcmut.png" alt="logo"/>
-                <h1 className="title">BKU CINEMA</h1>
-            </div>
+            <Search 
+                className="search-panel"
+                placeholder="Tìm kiếm..." 
+                suffix={<span/>}
+            />
             <div className="action">
-                <Search 
-                    className="search-panel"
-                    placeholder="Tìm kiếm..." 
-                    suffix={<span/>}
-                />
-
+                
+                <span>Lilly Sophie</span>
                 <Dropdown 
                     menu={{ items, onClick }}
                     arrow

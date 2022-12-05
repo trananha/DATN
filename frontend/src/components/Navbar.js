@@ -1,68 +1,79 @@
-import React, {memo} from "react";
+import React, {memo, useState} from "react";
 import routeConstants from "../utils/routeConstants"
 import {NavLink} from "react-router-dom";
+import { Menu } from "antd";
 import { HomeOutlined, CalendarOutlined, VideoCameraOutlined, BankOutlined, MoneyCollectOutlined, ContactsOutlined,
 UserOutlined } from "@ant-design/icons";
-const menuLogin = [
+const menu = [
     {
-        name: 'Trang chủ',
-        link: routeConstants.HOME_ROUTE,
-        icon: <HomeOutlined/>
+        label: (
+            <NavLink to={routeConstants.HOME_ROUTE}>Trang chủ</NavLink>
+        ),
+        icon: <HomeOutlined/>,
+        key: '1',
     },
     {
-        name: 'Lịch chiếu hôm nay',
-        link: routeConstants.TODAY_ROUTE,
-        icon: <CalendarOutlined/>
+        label: <NavLink to={routeConstants.TODAY_ROUTE}>Lịch chiếu hôm nay</NavLink>,
+        icon: <CalendarOutlined/>,
+        key: '2'
     },
     {
-        name: 'Phim',
-        link: routeConstants.MOVIE_ROUTE,
-        icon: <VideoCameraOutlined/>
+        label: 'Phim',
+        icon: <VideoCameraOutlined/>,
+        key: '3',
+        children: [
+            {
+                label: 'Phim đang chiếu',
+                icon: <VideoCameraOutlined/>,
+                key: '4'
+            },
+            {
+                label: 'Phim sắp chiếu',
+                icon: <VideoCameraOutlined/>,
+                key: '5',
+            },
+            {
+                label: 'Đề xuất cho bạn',
+                icon: <VideoCameraOutlined/>,
+                key: '6',
+            }
+        ]
     },
     {
-        name: 'Rạp chiếu',
-        link: routeConstants.BRANCH_ROUTE,
+        label: <NavLink to={routeConstants.BRANCH_ROUTE}>Rạp chiếu</NavLink>,
         icon: <BankOutlined/>,
+        key: '7',
     },
     {
-        name: 'Ưu đãi',
-        link: routeConstants.PROMOTION_ROUTE,
+        label: <NavLink to={routeConstants.PROMOTION_ROUTE}>Ưu đãi</NavLink>,
         icon: <MoneyCollectOutlined/>,
+        key: '8',
     },
     {
-        name: 'Liên hệ',
-        link: routeConstants.CONTACT_ROUTE,
-        icon: <ContactsOutlined/>
+        label: <NavLink to={routeConstants.CONTACT_ROUTE}>Liên hệ</NavLink>,
+        icon: <ContactsOutlined/>,
+        key: '9',
     },
     {
-        name: 'Tài khoản',
-        link: routeConstants.ACCOUNT_ROUTE,
-        icon: <UserOutlined/>
+        label: <NavLink to={routeConstants.ACCOUNT_ROUTE}>Tài khoản</NavLink>,
+        icon: <UserOutlined/>,
+        key: '10',
     }
 
 ]
 
 
-function Navbar(...props) {
+function Navbar(props) {
+    console.log(props.active)
     return (
-        <div className=" box-shadow navbar">
-            {
-                menuLogin.map((item, index) => {
-                    return (
-                    <NavLink
-                        to={item.link}
-                        key={index}
-                        className={`nav-item ${props.active === index? 'active': ''}`}
-                    >
-                        {item.icon}
-                        <span>{item.name}</span>
-                    </NavLink>
-                    )
-                })
-
-              
-            }
-        </div>
+        <Menu
+            className="navbar"
+            mode="inline"
+            theme="dark"
+            defaultSelectedKeys={['1']}
+            items={menu}
+            selectedKeys={[props.active]}
+        />
     )
 }
 

@@ -2,7 +2,7 @@ import React, {memo} from "react";
 
 function ProfileComp(props) {
     return (
-        <div className="main-content profile-wrapper">
+        <div className="main-content">
             <div className="name-title">THÔNG TIN TÀI KHOẢN</div>
             <div className="profile-wrapper">
                 <div className="avatar box-shadow">
@@ -62,6 +62,12 @@ function ProfileComp(props) {
                         <button className="box-shadow btn">Sửa thông tin</button>
                     </div>
                 </div>
+            </div>
+
+
+            <div className="table">
+                
+
             </div>
             
         </div>

@@ -1,4 +1,4 @@
-import {React, memo, useEffect} from "react"
+import {React, memo} from "react"
 import { Tabs } from 'antd';
 import Movie from "./Movie";
 
@@ -25,9 +25,6 @@ const items = [
 
 function HomeComp() {
 
-    useEffect(() => {
-
-    }, [])
     return (
         <div className="main-content home-component">
             <Tabs 

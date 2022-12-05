@@ -2,6 +2,7 @@ import { API_URL, getResponse } from "./utils";
 
 export const getAllMovies = async () => {
     const url = API_URL + 'movies/all/';
+    console.log(url);
     let result;
     await fetch(url, {
         mode: 'cors'

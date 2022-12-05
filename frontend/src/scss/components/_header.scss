@@ -2,10 +2,9 @@
 @import "../common";
 .header-main {
     height: 80px;
-    border-radius: 40px;
     border: 1px solid $color--white;
+    margin-left: 200px;
     width: auto;
-    margin: 10px 40px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -15,39 +14,26 @@
     right: 0;
     left: 0;
     background: $color--white;
-    .logo {
-        display: flex;
-        align-items: center;
-        img {
-            width: 58px;
-            height: 59px;
-            margin-right: 10px;
+    .search-panel {
+        border-radius: 4px;
+        width: 30%;
+       .ant-input-affix-wrapper, input, button {
+            background-color: $color--primary;
         }
-        .title {
-            color: $color--black;
-            margin: auto;
-            @include font32-48;
+        input {
+            color: $color--white;
         }
+        button {
+            span {
+                color: $color--white;
+            }
+        }
+        
     }
     .action {
         display: flex;
         align-items: center;
-        .search-panel {
-            margin-right: 10px;
-            border-radius: 4px;
-           .ant-input-affix-wrapper, input, button {
-                background-color: $color--primary;
-            }
-            input {
-                color: $color--white;
-            }
-            button {
-                span {
-                    color: $color--white;
-                }
-            }
-            
-        }
+        
         .ant-dropdown-trigger {
             display: flex;
             align-items: center;
@@ -59,7 +45,7 @@
             font-size: 16px;
         }
         .noti-icon {
-            margin-left: 10px;
+            margin-left: 20px;
         }
     }
 }
