@@ -7,6 +7,8 @@ import Contact from './views/Contact';
 
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import routeConstants from "./utils/routeConstants";
+import Movies from './views/Movies';
+import Wishlist from './views/Wishlist';
 
 
 
@@ -17,11 +19,12 @@ function App() {
       <Routes>
         <Route path={routeConstants.HOME_ROUTE} element={<Home/>}/>
         <Route path={routeConstants.ACCOUNT_ROUTE} element={<Profile/>}/>
-        <Route path={routeConstants.WISHLIST_ROUTE} element={<Home/>}/>
-        <Route path={routeConstants.BOOKINGHISTORY} element={<Home/>}/>
+        <Route path={routeConstants.WISHLIST_ROUTE} element={<Wishlist/>}/>
+        <Route path={routeConstants.BOOKINGHISTORY} element={<Wishlist/>}/>
         <Route path={routeConstants.MOVIEDETAIL_ROUTE} element={<MovieDetail/>}/>
         <Route path={routeConstants.BRANCH_ROUTE} element={<ListBranches/>}/>
         <Route path={routeConstants.CONTACT_ROUTE} element={<Contact/>}/>
+        <Route path={routeConstants.MOVIE_ROUTE} element={<Movies/>}/>
 
       </Routes>
     </BrowserRouter>

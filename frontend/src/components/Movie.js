@@ -15,8 +15,8 @@ function MovieItem(props) {
                 <div className="movie-info">
                     <h1>{props.name}</h1>
                     <div className="action">
-                        <button>Quan tâm</button>
-                        <button className="booking-button">Đặt vé</button>
+                        <button className="btn">Quan tâm</button>
+                        <button className="booking-button btn">Đặt vé</button>
                     </div>
                 </div>
             </div>
