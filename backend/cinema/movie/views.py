@@ -70,8 +70,10 @@ def rate_movie(request):
     user = request.user
 
     data = request.data.copy()
-    point = data.get('point', 1)
+    str_point = data.get('point', 1)
     movie_uid = data.get('movie_uid', None)
+
+    point = int(str_point)
 
     movie = Movie.get_by_uid(uid=movie_uid)
 

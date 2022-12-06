@@ -16,9 +16,9 @@ class Showtime(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        to_field='uid',
+        to_field='id',
         related_name='showtime_fk_movie',
-        db_column='movie_uid',
+        db_column='movie_id',
         db_constraint=False,
         null=True,
         blank=True,

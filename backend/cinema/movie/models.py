@@ -1,6 +1,7 @@
 import uuid
 from rest_framework.exceptions import ValidationError
 from django.db import models
+from django.db.models.signals import post_save
 
 from utils.messages import MOVIE_NOT_EXIST
 from user_account.models import User
@@ -9,13 +10,6 @@ from actor.models import Actor
 
 
 class Movie(models.Model):
-    uid = models.UUIDField(
-        default=uuid.uuid4,
-        unique=True,
-        editable=False,
-        primary_key=True,
-    )
-
     name = models.CharField(
         max_length=255,
         unique=True,
@@ -86,16 +80,16 @@ class Movie(models.Model):
             raise ValidationError(MOVIE_NOT_EXIST)
 
     def __str__(self):
-        return f'{self.name} - {self.uid}'
+        return f'{self.name}'
 
 
 class MovieCategory(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        to_field='uid',
+        to_field='id',
         related_name='moviecategory_fk_movie',
-        db_column='movie_uid',
+        db_column='movie_id',
         db_constraint=False,
         null=True,
         blank=True,
@@ -125,9 +119,9 @@ class MovieActor(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        to_field='uid',
+        to_field='id',
         related_name='movieactor_fk_movie',
-        db_column='movie_uid',
+        db_column='movie_id',
         db_constraint=False,
         null=True,
         blank=True,
@@ -154,9 +148,9 @@ class MovieRecommend(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        to_field='uid',
+        to_field='id',
         related_name='movierecommend_fk_movie',
-        db_column='movie_uid',
+        db_column='movie_id',
         db_constraint=False,
         null=True,
         blank=True,
@@ -183,9 +177,9 @@ class MovieRating(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        to_field='uid',
+        to_field='id',
         related_name='movierating_fk_movie',
-        db_column='movie_uid',
+        db_column='movie_id',
         db_constraint=False,
         null=False,
         blank=False,
