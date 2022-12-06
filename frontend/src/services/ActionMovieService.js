@@ -2,7 +2,7 @@ import { API_URL, getResponse } from './utils';
 
 export const rate = async (data) => {
     const url = API_URL + 'movies/rate/';
-    const token = localStorage.getItem("token");
+    const token = JSON.parse(localStorage.getItem("token"));
     const formData = new FormData();
     for (const value in data) {
         formData.append(value, data[value]);
@@ -11,8 +11,8 @@ export const rate = async (data) => {
     await fetch(url, {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + token,
+            //'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token,
         },
         mode: 'cors',
         body: formData

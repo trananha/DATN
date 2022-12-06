@@ -1,37 +1,33 @@
 import {React, memo} from "react"
-import { Tabs } from 'antd';
-import Movie from "./Movie";
+import { Carousel } from 'antd';
 
 
-
-const items = [
-    {
-        label: `PHIM ĐANG CHIẾU`,
-        key: '1',
-        children: <Movie/>,
-    },
-    {
-        label: `PHIM SẮP CHIẾU`,
-        key: '2',
-        children: `Content of Tab Pane 2`,
-    },
-    {
-        label: `ĐỀ XUẤT CHO BẠN`,
-        key: '3',
-        children: `Content of Tab Pane 3`,
-    },
-
-]
+const contentStyle = {
+    height: '160px',
+    color: '#fff',
+    lineHeight: '200px',
+    textAlign: 'center',
+    background: '#364d79',
+  };
 
 function HomeComp() {
 
     return (
         <div className="main-content home-component">
-            <Tabs 
-                defaultActiveKey="1"
-                className="movie-container"
-                items={items}
-            />
+            <Carousel autoplay>
+                <div>
+                    <h3 style={contentStyle}>1</h3>
+                </div>
+                <div>
+                    <h3 style={contentStyle}>2</h3>
+                </div>
+                <div>
+                    <h3 style={contentStyle}>3</h3>
+                </div>
+                <div>
+                    <h3 style={contentStyle}>4</h3>
+                </div>
+            </Carousel>
         </div>
     )
 }

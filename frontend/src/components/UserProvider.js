@@ -11,6 +11,7 @@ const UserProvider = ({children}) => {
         token: "",
         auth: false,
     })
+    const [nameUser, setNameUser] = useState('No data');
     const {token, setToken} = useToken();
     // useEffect(() => {
     //     if (token) {
@@ -34,12 +35,13 @@ const UserProvider = ({children}) => {
                     token: token,
                     auth: true
                 })
+                setNameUser(data.data.author.full_name)
             }
         })
         return result;
     }
     return (
-        <UserContext.Provider value={{user, signIn}}>
+        <UserContext.Provider value={{user, nameUser, signIn}}>
             {children}
         </UserContext.Provider>
     )

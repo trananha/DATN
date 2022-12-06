@@ -23,7 +23,7 @@ const menu = [
         key: '3',
         children: [
             {
-                label: 'Phim đang chiếu',
+                label: <NavLink to={routeConstants.MOVIE_ROUTE}>Phim đang chiếu</NavLink>,
                 icon: <VideoCameraOutlined/>,
                 key: '4'
             },
@@ -58,7 +58,8 @@ const menu = [
         label: <NavLink to={routeConstants.ACCOUNT_ROUTE}>Tài khoản</NavLink>,
         icon: <UserOutlined/>,
         key: '10',
-    }
+    },
+
 
 ]
 

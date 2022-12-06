@@ -7,28 +7,35 @@ import {
 
 
 } from '@ant-design/icons'
-import { Button, Checkbox, Form, Input } from 'antd'
+import { Button, Form, Input } from 'antd'
 
 
 function ContactComp() {
     const socials = [
         {
             name: 'Twitter',
+            key: 'twitter',
             icon: <TwitterSquareFilled/>,
         },
         {
             name: 'Instagram',
+            key: 'instagram',
             icon: <InstagramFilled/>,
         },
         {
             name: 'Facebook',
+            key: 'facebook',
             icon: <FacebookFilled/>,
         },
         {
             name: 'Gmail',
+            key: 'gmail',
             icon: <MailFilled/>,
         },
     ]
+
+
+
     return (
         <div className="main-content ">
             <div className="name-title">Liên hệ</div>
@@ -64,6 +71,8 @@ function ContactComp() {
                     >
                         <Input/>
                     </Form.Item>
+            
+                    
                     <Form.Item
                         label="Nội dung"
                         name="content"

@@ -83,7 +83,6 @@
     color: $color--primary;
     text-transform: uppercase;
     border-bottom: 1px solid $color--primary;
-    font-weight: 600;
     font-size: 28px;
 }
 
@@ -100,4 +99,11 @@
     box-shadow: 0 0 0 2px rgba($color--primary, 0.2);
 }
 
+
+a {
+    color: $color--primary;
+}
+a:hover {
+    color: $color--gray;
+}
 

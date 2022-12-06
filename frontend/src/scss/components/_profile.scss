@@ -1,77 +1,44 @@
 .profile-wrapper {
-    display: flex;
-
     margin-top: 24px;
-    .avatar {
+
+    .main-info {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        border-radius: 4px;
-        padding: 16px;
-        img {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-        }
-        button {
-            margin: 20px;
-            
-        }
-        h1 {
-            font-weight: 600;
-            font-size: 40px;
-            letter-spacing: 1px;
-        }
-    }
-    .data {
-        margin: 0 8%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        .data-item {
-            background-color: $color--secondary;
-            margin-bottom: 12px;
-            padding: 12px;
-            border-radius: 4px;
-            width: 200px;
+        .avatar {
             display: flex;
             flex-direction: column;
             align-items: center;
-            color: $color--white;
-            h1 {
-                color: $color--white;
-            }
-        }
-    }
-    .info {
-        flex: 1;
-        .desc {
             padding: 16px;
-            border-radius: 8px;
-            background-color: $color--white;
-            color: $color--gray;
-            .value {
+            background-color: $color--primary;
+            img {
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+            }
+            button {
+                margin: 20px;
+                background-color: $color--white;
                 color: $color--black;
             }
-            .info-detail {
-                display: flex;
-                div {
-                    flex: 1;
-                    .desc-item {
-                        margin: 8px 0;
-                        font-size: 16px;
-                        span {
-                            display: block;
-                        }
-                    }
+            h1 {
+                font-size: 32px;
+                letter-spacing: 1px;
+                color: $color--white
+            }
+        }
+        .user-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            .action {
+                button {
+                    margin-right: 8px;
                 }
             }
         }
-        .action {
-            margin-top: 24px;
-            button {
-                margin-right: 12px;
-            }
-        }
     }
+    .table {
+        display: flex;
+    }
+    
 }

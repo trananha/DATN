@@ -32,7 +32,6 @@ function MovieDetailComp() {
 
 
     useEffect(() => {
-        console.log(uid)
         getDetailMovie(uid)
             .then(result => {
                 if (result.isSuccess) setMovie(result.data);
@@ -40,8 +39,7 @@ function MovieDetailComp() {
                     message: 'Lấy thông tin phim thất bại'
                 })
             })
-    }, [])
-
+    }, [uid])
     return (
         <div className="main-content movie-detail">
             <div className="main-info">
