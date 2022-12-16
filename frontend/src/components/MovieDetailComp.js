@@ -85,8 +85,8 @@ function MovieDetailComp() {
 
                         
                     </div>
-                    <div className="sub-info">
-                        <div className="detail box-shadow">
+                    <div className="sub-info box-shadow">
+                        <div className="detail">
                             <h1>Thông tin chung</h1>
                             <div className="desc-item">
                                 Ngày công chiếu: <span className="value">{movie.publish_date || "No data"}</span>
@@ -113,7 +113,7 @@ function MovieDetailComp() {
                                 Thời lượng: <span className="value">{movie.duration || "No data"}</span>
                             </div>
                         </div>
-                        <div className="story box-shadow">
+                        <div className="story">
                             <h1>Nội dung phim</h1>
                             {movie.description || "No data"}
                         </div>

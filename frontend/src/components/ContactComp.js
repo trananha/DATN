@@ -71,6 +71,20 @@ function ContactComp() {
                     >
                         <Input/>
                     </Form.Item>
+
+                    <Form.Item
+                        label="Chủ đề"
+                        name="title"
+                        rules={[
+                            {
+                                required: true,
+                                message: 'Bạn chưa nhập chủ đề!'
+                            }
+                        ]}
+                    >
+                        <Input/>
+                    </Form.Item>
+            
             
                     
                     <Form.Item

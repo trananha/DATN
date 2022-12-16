@@ -1,6 +1,6 @@
 import React, {memo, useContext, useState } from "react";
 import { Modal, Input, notification } from 'antd';
-import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { LockOutlined, MailOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../UserProvider";
 
@@ -31,6 +31,7 @@ function Login(props) {
                 }
             })
     }
+
     return (
         <Modal
             centered
@@ -46,7 +47,7 @@ function Login(props) {
             <h1>ĐĂNG NHẬP</h1>
 
             <Input
-                prefix={<UserOutlined/>}
+                prefix={<MailOutlined/>}
                 placeholder="Nhập email của bạn"
                 className="input-account"
                 onChange={(e) => setData({
@@ -64,7 +65,6 @@ function Login(props) {
                 })}
             />
             <span>Quên mật khẩu?</span>
-            <span>Chưa có tài khoản? Tạo tài khoản mới</span>
 
         </Modal>
     )

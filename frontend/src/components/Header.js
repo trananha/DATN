@@ -2,7 +2,7 @@ import React, {memo, useCallback, useState, useContext } from "react";
 import { Input, Dropdown} from 'antd';
 import UserIcon from "../assets/icon/UserIcon";
 import NotiIcon from "../assets/icon/NotiIcon";
-import Login from "./Modal/Login";
+import Guest from "./Guest";
 import { UserOutlined, EditOutlined, HistoryOutlined, LogoutOutlined } from '@ant-design/icons';
 import { UserContext } from "./UserProvider";
 import { useNavigate } from "react-router-dom";
@@ -13,7 +13,13 @@ function Header() {
     const [loginModalVisible, setLoginModalVisible] = useState(false);
     const handleCloseLogin = useCallback (() => {
         setLoginModalVisible(false);
-    }, [])
+    }, []);
+
+    const [signupModalVisible, setSignupModalVisible] = useState(false);
+    const handleCloseSignup = useCallback (() => {
+        setSignupModalVisible(false);
+    }, []);
+
     const onClick = ({key}) => {
         if (key === 'account-info') {
             navigate('/account', { replace: true })
@@ -65,16 +71,8 @@ function Header() {
                             <div><UserIcon className="user-icon"/></div>
                         </Dropdown>
                     </div>
-                : <span onClick={() => setLoginModalVisible(true)}>Đăng nhập</span>}
+                : <Guest/>}
             
-
-                
-                
-                <Login
-                    onClose={handleCloseLogin}
-                    isModalVisible={loginModalVisible}
-                />
-
 
                 <Dropdown 
                     menu={{ items }}

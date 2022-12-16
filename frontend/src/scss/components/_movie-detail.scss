@@ -49,15 +49,19 @@
                 margin-left: 16px;
                 text-align: justify;
                 font-size: 14px;
+                background-color: $color--primary;
+                color: $color--white;
             }
 
             .title, .detail, .story {
                 padding: 16px;
-                background-color: $color--white;
             }
             h1 {
                 font-size: 24px;
                 font-weight: 600;
+            }
+            .story h1 {
+                color: $color--white;
             }
             .tags {
                 margin-top: 20px;
