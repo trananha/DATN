@@ -78,6 +78,15 @@ class Movie(models.Model):
         except Movie.DoesNotExist:
             raise ValidationError(MOVIE_NOT_EXIST)
 
+    @staticmethod
+    def get_by_id(id):
+        try:
+            return Movie.objects.get(
+                id=id,
+            )
+        except Movie.DoesNotExist:
+            raise ValidationError(MOVIE_NOT_EXIST)
+
     def __str__(self):
         return f'{self.name}'
 
@@ -212,3 +221,49 @@ class MovieRating(models.Model):
 
     def __str__(self):
         return f'{self.user} -> ({self.point}) {self.movie.name}'
+
+class MovieSave(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='moviesave_fk_movie',
+        db_column='movie_id',
+        db_constraint=False,
+        null=False,
+        blank=False,
+    )
+
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='moviesave_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+class MovieHidden(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='moviehidden_fk_movie',
+        db_column='movie_id',
+        db_constraint=False,
+        null=False,
+        blank=False,
+    )
+
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='moviehidden_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )

@@ -74,7 +74,7 @@ class User(AbstractBaseUser):
         unique=True,
     )
 
-    phone_number = models.CharField(
+    phone = models.CharField(
         max_length=16,
         null=True,
         blank=True,
@@ -98,6 +98,18 @@ class User(AbstractBaseUser):
         blank=True,
         choices=Gender.choices,
         default=Gender.OTHER,
+    )
+
+    birthday = models.DateField(
+        editable=True,
+        null=True,
+        blank=True,
+    )
+
+    address = models.TextField(
+        max_length=255,
+        null=True,
+        blank=True,
     )
 
     avatar = models.ForeignKey(

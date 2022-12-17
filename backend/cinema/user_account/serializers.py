@@ -12,9 +12,12 @@ class UserSerializer(serializers.ModelSerializer):
         fields = (
             'username',
             'email',
-            'phone_number',
+            'phone',
             'full_name',
             'nick_name', 
             'avatar',
+            'gender',
+            'birthday',
+            'address',
         )
         read_only_fields = fields

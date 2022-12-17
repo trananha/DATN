@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from user_account.serializers import UserSerializer
 
-from .models import Movie, MovieRating
+from .models import Movie, MovieRating, MovieSave
 
 
 class MovieSerializer(serializers.ModelSerializer):
@@ -37,4 +37,20 @@ class MovieRatingSerializer(serializers.ModelSerializer):
             'movie',
             'point',
             'created_at',
+        )
+
+class MovieSaveSerializer(serializers.ModelSerializer):
+    movie = MovieSerializer
+
+    class Meta:
+        model = MovieSave
+
+        fields = (
+            'movie',
+            'user',
+        )
+
+        read_only_field = (
+            'movie',
+            'user',
         )

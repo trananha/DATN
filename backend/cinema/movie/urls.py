@@ -8,4 +8,5 @@ urlpatterns = [
     path('edit_date/', views.edit_date_movie),
     path('rate/', views.rate_movie),
     path('create/', views.create_movies),
+    path('save/', views.save_movie),
 ]
