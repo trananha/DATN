@@ -14,14 +14,10 @@ FIELD_MUST_BE_ITERABLE = 'Field {name} must be iterable'
 EXCEPT_DATA_AN_ITERABLE_VALUE = 'Except data is an iterable value'
 EXCEPT_DATA_AN_OBJECT = 'Except data is an object'
 
-NOT_FOUND_USER = 'Not found user'
-
 # Token
 INVALID_TOKEN = 'Token is invalid'
 EXPIRED_TOKEN = 'Token is expired'
 NOT_ACTIVE = 'Not active'
-
-PLEASE_LOGIN = 'Please login again'
 
 # Password
 WRONG_PASSWORD = 'Wrong password'
@@ -45,9 +41,11 @@ INVALID_EMAIL = 'Invalid format email'
 INVALID_PASSWORD = 'Password must not all number'
 INVALID_LENGTH_PASSWORD = 'Password is only maximum 255 chars and minimum 8 chars'
 
-# Account
+# User account
 ACCOUNT_ACTIVE = 'This account is actived'
 ACCOUNT_NOT_ACTIVE = 'This account is not actived'
+NOT_FOUND_USER = 'Not found user'
+PLEASE_LOGIN = 'Please login again'
 
 # Movie
 MOVIE_NOT_EXIST = 'This movie does not exist'

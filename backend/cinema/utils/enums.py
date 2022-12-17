@@ -5,9 +5,9 @@ from django.db import models
 
 @unique
 class Gender(models.TextChoices):
-    MALE = 'MALE'
-    FEMALE = 'FEMALE'
-    OTHER = 'OTHER'
+    MALE = 'Nam'
+    FEMALE = 'Nữ'
+    OTHER = 'Khác'
 
 @unique
 class Status(models.TextChoices):
