@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.linalg import norm
-from scipy import sparse 
+from scipy import sparse
 
 class CF(object):
 
@@ -8,9 +8,9 @@ class CF(object):
         self.Y_data = Y_data[:, [1, 0, 2]]
         self.k = k # number of neighbor points
         self.Ybar_data = None
-        # number of users and items. Remember to add 1 since id starts from 0
-        self.n_users = number_users
-        self.n_items = number_items
+
+        self.n_users = number_users+1
+        self.n_items = number_items+1
 
     def add(self, new_data):
         """
@@ -19,7 +19,7 @@ class CF(object):
         self.Y_data = np.concatenate((self.Y_data, new_data), axis = 0)
 
     def normalize_Y(self):
-        users = self.Y_data[:, 0] # all users - first col of the Y_data
+        users = self.Y_data[:, 1]
         self.Ybar_data = self.Y_data.copy()
         self.mu = np.zeros((self.n_users,))
 
@@ -28,11 +28,11 @@ class CF(object):
             # since indices need to be integers, we need to convert
             ids = np.where(users == n)[0].astype(np.int32)
             # indices of all ratings associated with user n
-            item_ids = self.Y_data[ids, 1] 
+            item_ids = self.Y_data[ids, 0]
             # and the corresponding ratings 
             ratings = self.Y_data[ids, 2]
             # take mean
-            m = np.mean(ratings) 
+            m = np.mean(ratings)
             if np.isnan(m):
                 m = 0 # to avoid empty array and nan value
             # normalize
@@ -46,8 +46,8 @@ class CF(object):
         # nonzeros only, and, of course, their locations.
         self.Ybar = sparse.coo_matrix((self.Ybar_data[:, 2],
             (self.Ybar_data[:, 1], self.Ybar_data[:, 0])),
-            shape=(self.n_items, self.n_users))
-
+            shape=(20, 20))
+            # shape=(self.n_items, self.n_users))
         self.Ybar = self.Ybar.tocsr()
 
     def similarity(self):
@@ -81,7 +81,8 @@ class CF(object):
         # and the corresponding similarity levels
         nearest_s = sim[a]
         # How did each of 'near' users rated item i
-        r = self.Ybar[i, users_rated_i[a]]
+        # .toarray()
+        r = self.Ybar.toarray()[i, users_rated_i[a]]
 
         if normalized:
             # add a small number, for instance, 1e-8, to avoid dividing by 0

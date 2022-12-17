@@ -27,14 +27,14 @@ def get_showing_movies(request):
 @json_response
 def edit_date_movie(request):
     data = request.data.copy()
-    movie_uid = data.pop("movie_uid", None)
+    movie_name = data.pop("movie_name", None)
 
-    if (movie_uid is None):
+    if (movie_name is None):
         raise ValidationError(
             message=UID_REQUIRED
         )
 
-    movie = Movie.get_by_uid(uid=movie_uid)
+    movie = Movie.get_by_name(name=movie_name)
 
     day = data.pop('publish_day', datetime.datetime.now().day)
     month = data.pop('publish_month', datetime.datetime.now().month)
@@ -54,9 +54,9 @@ def edit_date_movie(request):
 @json_response
 def get_detail_movie(request):
     data = request.data.copy()
-    movie_uid = data.pop("movie_uid", None)
+    movie_id = data.pop("movie_id", None)
 
-    movie = Movie.get_by_uid(uid=movie_uid)
+    movie = Movie.objects.get(id=movie_id)
 
     return MovieSerializer(
         instance=movie,
@@ -71,11 +71,11 @@ def rate_movie(request):
 
     data = request.data.copy()
     str_point = data.get('point', 1)
-    movie_uid = data.get('movie_uid', None)
+    movie_id = data.get('movie_id', None)
 
     point = int(str_point)
 
-    movie = Movie.get_by_uid(uid=movie_uid)
+    movie = Movie.objects.get(id=movie_id)
 
     rating = MovieRating.objects.create(
         movie=movie,
@@ -107,5 +107,28 @@ def rate_movie(request):
 
 @api_view(['POST'])
 @json_response
-def get_recommended_movies(request):
-    ...
+def create_movies(request):
+    data = request.data.copy()
+
+    name = data.get('name', None)
+    country = data.get('country', None)
+    director = data.get('director', None)
+    duration = data.get('duration', 120)
+    studio = data.get('studio', None)
+    publish_date = data.get('publish_date', None)
+    description = data.get('description', None)
+
+    movie = Movie.objects.create(
+        name=name,
+        country=country,
+        director=director,
+        duration=duration,
+        studio=studio,
+        publish_date=publish_date,
+        description=description,
+    )
+
+    return MovieSerializer(
+        instance=movie,
+        many=False,
+    ).data

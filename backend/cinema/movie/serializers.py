@@ -10,7 +10,7 @@ class MovieSerializer(serializers.ModelSerializer):
         model = Movie
 
         fields = (
-            'uid', 'name', 'country',
+            'id', 'name', 'country',
             'publish_date', 'studio',
             'duration', 'description',
             'director', 'rating',
@@ -18,7 +18,7 @@ class MovieSerializer(serializers.ModelSerializer):
         )
 
         read_only_field = (
-            'uid', 'name', 'country',
+            'id', 'name', 'country',
             'studio', 'director',
             'duration', 'description',
         )

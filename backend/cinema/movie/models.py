@@ -1,4 +1,3 @@
-import uuid
 from rest_framework.exceptions import ValidationError
 from django.db import models
 from django.db.models.signals import post_save
@@ -71,10 +70,10 @@ class Movie(models.Model):
         super(Movie, self).save(*args, **kwargs)
 
     @staticmethod
-    def get_by_uid(uid):
+    def get_by_name(name):
         try:
             return Movie.objects.get(
-                uid=uid,
+                name=name,
             )
         except Movie.DoesNotExist:
             raise ValidationError(MOVIE_NOT_EXIST)

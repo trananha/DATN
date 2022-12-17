@@ -15,14 +15,14 @@ from .serializers import ShowtimeSerializer
 @json_response
 def get_showtime_of_a_movie(request):
     data = request.data.copy()
-    movie_uid = data.pop("movie_uid", None)
+    movie_id = data.pop("movie_id", None)
 
-    if (movie_uid is None):
+    if (movie_id is None):
         raise ValidationError(
             message=UID_REQUIRED
         )
 
-    movie = Movie.get_by_uid(uid=movie_uid)
+    movie = Movie.objects.get(id=movie_id)
 
     showtime = Showtime.objects.filter(
         movie=movie,
