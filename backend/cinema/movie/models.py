@@ -222,12 +222,12 @@ class MovieRating(models.Model):
     def __str__(self):
         return f'{self.user} -> ({self.point}) {self.movie.name}'
 
-class MovieSave(models.Model):
+class MovieSpecialAttribute(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='moviesave_fk_movie',
+        related_name='moviespecialattribute_fk_movie',
         db_column='movie_id',
         db_constraint=False,
         null=False,
@@ -238,32 +238,21 @@ class MovieSave(models.Model):
         to=User,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='moviesave_fk_user',
+        related_name='moviespecialattribute_fk_user',
         db_column='user_id',
         db_constraint=False,
         null=True,
         blank=True,
     )
 
-class MovieHidden(models.Model):
-    movie = models.ForeignKey(
-        to=Movie,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='moviehidden_fk_movie',
-        db_column='movie_id',
-        db_constraint=False,
+    saved = models.BooleanField(
+        default=False,
         null=False,
         blank=False,
     )
 
-    user = models.ForeignKey(
-        to=User,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='moviehidden_fk_user',
-        db_column='user_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
+    hidden = models.BooleanField(
+        default=False,
+        null=False,
+        blank=False,
     )

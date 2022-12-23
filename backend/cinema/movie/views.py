@@ -9,8 +9,8 @@ from utils.messages import (
     PLEASE_LOGIN,
 )
 
-from .models import Movie, MovieRating, MovieSave, MovieHidden
-from .serializers import MovieSerializer, MovieRatingSerializer, MovieSaveSerializer
+from .models import Movie, MovieRating, MovieSpecialAttribute
+from .serializers import MovieSerializer, MovieRatingSerializer, MovieSpecialAttributeSerializer
 
 
 @api_view(['GET'])
@@ -103,11 +103,12 @@ def get_detail_movie(request):
 
     if user.is_authenticated:
         try:
-            MovieSave.objects.get(
+            MovieSpecialAttribute.objects.get(
                 user=user,
                 movie=movie,
+                saved=True,
             )
-        except MovieSave.DoesNotExist:
+        except MovieSpecialAttribute.DoesNotExist:
             data['saved'] = False
 
             return data
@@ -227,23 +228,31 @@ def save_movie(request):
         movie = Movie.get_by_id(id=movie_id)
 
         try:
-            MovieSave.objects.get(
+            movie_saved = MovieSpecialAttribute.objects.get(
                 user=user,
                 movie=movie,
-            ).delete()
+            )
 
             data = MovieSerializer(
                 instance=movie,
                 many=False,
             ).data
 
-            data['saved'] = False
+            if movie_saved.saved==True:
+                movie_saved.saved = False
+                movie_saved.save()
+                data['saved'] = False
+            else:
+                movie_saved.saved = True
+                movie_saved.save()
+                data['saved'] = True
 
             return data
-        except MovieSave.DoesNotExist:
-            movie_save = MovieSave.objects.create(
+        except MovieSpecialAttribute.DoesNotExist:
+            movie_save = MovieSpecialAttribute.objects.create(
                 user=user,
                 movie=movie,
+                saved=True,
             )
 
             data = MovieSerializer(
