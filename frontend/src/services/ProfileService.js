@@ -59,3 +59,30 @@ export const signup = async (data) => {
         )
     return res;
 }
+
+export const logout = async () => {
+    const url = API_URL + 'oauths/log_out/';
+    const token = JSON.parse(localStorage.getItem("token"));
+    let res
+    await fetch(url, {
+        method: 'PUT',
+        mode: 'cors',
+        headers: {
+            'Authorization': 'Bearer ' + token
+        }
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}

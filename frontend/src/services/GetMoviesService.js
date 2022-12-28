@@ -2,9 +2,14 @@ import { API_URL, getResponse } from "./utils";
 
 export const getAllMovies = async () => {
     const url = API_URL + 'movies/all/';
+    //const token = JSON.parse(localStorage.getItem("token"));
     let result;
     await fetch(url, {
-        mode: 'cors'
+        mode: 'cors',
+        method: 'GET',
+        // headers: {
+        //     'Authorization': 'Bearer ' + token
+        // }
     }
     )
         .then(res => {
@@ -19,21 +24,43 @@ export const getAllMovies = async () => {
     return result; 
 }
 
-export const getDetailMovie = async (uid) => {
+export const getDetailMovie = async (id) => {
     const url = API_URL + 'movies/detail/';
+    const token = JSON.parse(localStorage.getItem("token"))
     let result;
-    // const formData = new FormData();
-    // formData.append('movie_uid', uid);
     const data = JSON.stringify({
-        movie_uid: uid
+        movie_id: id
     })
     await fetch(url, {
         mode: 'cors',
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
         },
         body: data
+    })
+        .then(res => res.json())
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result;
+}
+
+export const getSavedMovies = async () => {
+    const url = API_URL + 'movies/saved/';
+    const token = JSON.parse(localStorage.getItem("token"))
+    let result;
+    await fetch(url, {
+        mode: 'cors',
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        },
     })
         .then(res => res.json())
         .then(res => {

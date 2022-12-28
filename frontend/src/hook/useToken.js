@@ -3,18 +3,19 @@ import { useState } from "react"
 export default function useToken() {
     const getToken = () => {
         const tokenString = localStorage.getItem("token");
-        return tokenString;
-        // const userToken = JSON.parse(tokenString);
-        // return userToken;
+        //return tokenString;
+        if (tokenString) return JSON.parse(tokenString);
+        return '';
     };
     const [token, setToken] = useState(getToken());
 
     const saveToken = userToken => {
         localStorage.setItem('token', JSON.stringify(userToken));
-        setToken(userToken.token);
+        setToken(userToken);
     }
     return {
         setToken: saveToken,
-        token
+        token,
+        getToken
     }
 }

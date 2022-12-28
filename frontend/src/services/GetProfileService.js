@@ -1,13 +1,18 @@
+
 import { API_URL, getResponse} from "./utils";
 
+
 export const getProfile = async (token) => {
-    const url = API_URL + "...";
+    const url = API_URL + "users/info/";
+    console.log(url)
     let result;
     await fetch(url, {
-        method: "GET",
+        method: 'GET',
         headers: {
-            'Authorization': 'Bearer' + token
-        }
+            //'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        },
+        mode: 'cors'
     })
         .then(res => res.json())
         .then(res => {
@@ -17,5 +22,4 @@ export const getProfile = async (token) => {
             result = getResponse(null, error);
         });
     return result; 
-
 }

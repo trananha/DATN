@@ -1,8 +1,11 @@
-import {React, memo} from "react"
+import {React, memo, useEffect, useState, useMemo} from "react"
 import { Space, Table, Tag } from 'antd';
-
+import { getSavedMovies } from "../services/GetMoviesService";
 
 function WishlistComp() {
+    const setKey = text => {
+      return text.id
+    }
     const columns = [
         {
           title: 'Tên phim',
@@ -19,22 +22,25 @@ function WishlistComp() {
           title: 'Tags',
           dataIndex: 'tags',
           key: 'tags',
-          render: (_, { tags }) => (
+          render: (_, {tags}) => {
+            return (
             <>
-              {tags.map((tag) => {
+              {
+              
+              tags.map((tag) => {
                 return (
-                  <Tag color={'#e9b738'} key={tag}>
-                    {tag.toUpperCase()}
+                  <Tag color={'#e9b738'} key={tag.id}>
+                    {tag.name.toUpperCase()}
                   </Tag>
                 );
               })}
             </>
-          ),
+          )},
         },
         {
-          title: 'Tình trạng',
-          key: 'status',
-          dataIndex: 'status',
+          title: 'Quốc gia',
+          key: 'country',
+          dataIndex: 'country',
           
         },
         {
@@ -42,89 +48,33 @@ function WishlistComp() {
           key: 'action',
           render: () => (
             <Space size="middle">
-              <a>Bỏ quan tâm</a>
-              <a>Đặt vé</a>
+              <span>Bỏ quan tâm</span>
+              <span>Đặt vé</span>
             </Space>
           ),
         },
       ];
-      const data = [
-        {
-          key: '1',
-          name: 'Conan Movie 6',
-          publish_date: '22/10/2022',
-          tags: ['hoạt hình', 'trinh thám', 'hành động'],
-          status: 'Đang công chiếu'
-        },
-        {
-          key: '2',
-          name: 'Avatar: The way of Water',
-          publish_date: '22/11/2022',
-          tags: ['hành động'],
-          status: 'Chưa công chiếu'
-        },
-        {
-            key: '3',
-            name: 'Conan Movie 6',
-            publish_date: '22/10/2022',
-            tags: ['hoạt hình', 'trinh thám', 'hành động'],
-            status: 'Đang công chiếu'
-          },
-          {
-            key: '4',
-            name: '49 ngày',
-            publish_date: '22/11/2022',
-            tags: ['tình cảm', 'lãng mạn'],
-            status: 'Không còn công chiếu'
-          },
-          {
-            key: '5',
-            name: 'Conan Movie 6',
-            publish_date: '22/10/2022',
-            tags: ['hoạt hình', 'trinh thám', 'hành động'],
-            status: 'Đang công chiếu'
-          },
-          {
-            key: '6',
-            name: 'Avatar: The way of Water',
-            publish_date: '22/11/2022',
-            tags: ['hành động'],
-            status: 'Chưa công chiếu'
-          },
-          {
-            key: '7',
-            name: 'Conan Movie 6',
-            publish_date: '22/10/2022',
-            tags: ['hoạt hình', 'trinh thám', 'hành động'],
-            status: 'Đang công chiếu'
-          },
-          {
-            key: '8',
-            name: 'Avatar: The way of Water',
-            publish_date: '22/11/2022',
-            tags: ['hành động'],
-            status: 'Chưa công chiếu'
-          },
-          {
-            key: '9',
-            name: 'Conan Movie 6',
-            publish_date: '22/10/2022',
-            tags: ['hoạt hình', 'trinh thám', 'hành động'],
-            status: 'Đang công chiếu'
-          },
-          {
-            key: '10',
-            name: 'Avatar: The way of Water',
-            publish_date: '22/11/2022',
-            tags: ['hành động'],
-            status: 'Chưa công chiếu'
-          },
-      ];
+      const [data, setData] = useState([]);
+      let displayData = [];
+      useEffect(() => {
+        getSavedMovies()
+          .then(result => {
+            setData(result.data)
+          })
+      }, [])
+      
+      useMemo(() => {
+        displayData = data.map((item) => item.movie)
+      }, [data])
 
     return (
         <div className="main-content wishlist-wrapper">
             <div className="name-title">Phim đã quan tâm</div>
-            <Table columns={columns} dataSource={data} />
+            <Table 
+              columns={columns} 
+              dataSource={displayData}
+              rowKey={setKey} 
+            />
         </div>
     )
 }

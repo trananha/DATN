@@ -2,12 +2,18 @@ import {React, memo, useState, useEffect} from "react";
 import { NavLink } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import { getAllMovies } from "../services/GetMoviesService";
-import { notification } from 'antd'
+import { notification } from 'antd';
+import { save } from "../services/ActionMovieService";
 
 function MovieItem(props) {
+    const handleSave = () => {
+        save()
+            .then(result => console.log(result))
+    }
+
     return (
         <NavLink 
-            to={routeConstants.MOVIEDETAIL_ROUTE + `?uid=${props.uid}`} 
+            to={routeConstants.MOVIEDETAIL_ROUTE + `?id=${props.id}`} 
             className="movie-item box-shadow"
         >
             <div>
@@ -15,7 +21,12 @@ function MovieItem(props) {
                 <div className="movie-info">
                     <h1>{props.name}</h1>
                     <div className="action">
-                        <button className="btn">Quan tâm</button>
+                        <button 
+                            className="btn"
+                            onClick={handleSave}
+                        >
+                            {props.isSaved? "Đã quan tâm" : "Quan tâm"}
+                        </button>
                         <button className="booking-button btn">Đặt vé</button>
                     </div>
                 </div>
@@ -35,6 +46,7 @@ function Movie(props) {
     useEffect(() =>{
         getAllMovies()
             .then(result => {
+                console.log(result);
                 if (result.isSuccess) setData(result.data);
                 else notification.error({
                     message: 'Không thể tải được danh sách phim!',
@@ -51,7 +63,8 @@ function Movie(props) {
                     <MovieItem 
                         key={key} 
                         name={item.name}
-                        uid={item.uid}
+                        id={item.id}
+                        isSaved={item.isSaved}
                     />
                    
                     )   

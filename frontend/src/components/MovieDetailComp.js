@@ -4,6 +4,7 @@ import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
 import { notification } from "antd";
+import { save } from "../services/ActionMovieService";
 
 const fakeTags = [
     'Hành động',
@@ -18,7 +19,7 @@ const fakeTags = [
 function MovieDetailComp() {
     const [movie, setMovie] = useState({});
     const movieID = useLocation().search;
-    const uid = new URLSearchParams(movieID).get("uid");
+    const id = new URLSearchParams(movieID).get("id");
 
     const [isRateModalVisible, setIsRateModalVisible] = useState(false);
     const handleRateClose = useCallback(() => {
@@ -31,15 +32,23 @@ function MovieDetailComp() {
     }, [])
 
 
+    const handleSave = () => {
+        save(id)
+            .then(result => {
+                setMovie(result.data);
+            });
+    }
+
+
     useEffect(() => {
-        getDetailMovie(uid)
+        getDetailMovie(id)
             .then(result => {
                 if (result.isSuccess) setMovie(result.data);
                 else notification.error({
                     message: 'Lấy thông tin phim thất bại'
                 })
             })
-    }, [uid])
+    }, [id])
     return (
         <div className="main-content movie-detail">
             <div className="main-info">
@@ -48,8 +57,9 @@ function MovieDetailComp() {
                     <div className="action">
                         <button 
                             className="btn box-shadow"
+                            onClick={handleSave}
                         >
-                            QUAN TÂM
+                            {movie.saved? "Đã quan tâm" : "Quan tâm"}
                         </button>
                         <button 
                             className="hide-movie btn box-shadow"
@@ -80,7 +90,7 @@ function MovieDetailComp() {
                         <RateModal
                             onClose={handleRateClose}
                             isModalVisible={isRateModalVisible}
-                            uid={uid}
+                            id={id}
                         />
 
                         

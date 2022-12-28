@@ -6,26 +6,28 @@ import Guest from "./Guest";
 import { UserOutlined, EditOutlined, HistoryOutlined, LogoutOutlined } from '@ant-design/icons';
 import { UserContext } from "./UserProvider";
 import { useNavigate } from "react-router-dom";
+import { logout } from "../services/ProfileService";
 const { Search } = Input;
 
 function Header() {
     const navigate = useNavigate();
-    const [loginModalVisible, setLoginModalVisible] = useState(false);
-    const handleCloseLogin = useCallback (() => {
-        setLoginModalVisible(false);
-    }, []);
 
-    const [signupModalVisible, setSignupModalVisible] = useState(false);
-    const handleCloseSignup = useCallback (() => {
-        setSignupModalVisible(false);
-    }, []);
+    const handleLogout = () => {
+        logout();
+        localStorage.removeItem('token');
+        navigate('/', { replace: true });
+        window.location.reload();
+
+    }
 
     const onClick = ({key}) => {
         if (key === 'account-info') {
             navigate('/account', { replace: true })
         } else if (key === 'wishlist') {
             navigate('/wishlist', { replace: true })
-        }
+        } else if (key === 'logout') {
+            handleLogout();
+        } 
     }
 
     const { nameUser, user } = useContext(UserContext)

@@ -11,31 +11,37 @@ const UserProvider = ({children}) => {
         token: "",
         auth: false,
     })
-    const [nameUser, setNameUser] = useState('No data');
+    const [nameUser, setNameUser] = useState('');
     const {token, setToken} = useToken();
-    // useEffect(() => {
-    //     if (token) {
-    //         getProfile(token)
-    //             .then(data => {
-    //                 setUser({
-    //                     data: data.data,
-    //                     token: token,
-    //                     auth: true,
-    //                 })
-    //             })
-    //     }
-    // }, [token])
+    useEffect(() => {
+        if (token) {
+            getProfile(token)
+                .then(data => {
+                    setUser({
+                        data: data.data,
+                        token: token,
+                        auth: true,
+                    })
+                    setNameUser(data.data.full_name)
+                })
+                
+        }
+    }, [token])
+
+
+
     const signIn = data => {
         let result = login(data);
         result.then(data => {
             if (data.isSuccess) {
                 setToken(data.data.token);
                 setUser({
-                    data: data.data.auth,
+                    data: data.data,
                     token: token,
                     auth: true
                 })
                 setNameUser(data.data.author.full_name)
+                console.log(user.token)
             }
         })
         return result;

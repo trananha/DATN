@@ -65,7 +65,6 @@ const menu = [
 
 
 function Navbar(props) {
-    console.log(props.active)
     return (
         <Menu
             className="navbar"

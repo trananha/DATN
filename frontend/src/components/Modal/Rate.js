@@ -8,7 +8,7 @@ function RateModal(props) {
 
     const handleRate = () => {
         const data = {
-            movie_uid: props.uid,
+            movie_id: props.id,
             point: point
         }
         if (point !== 0) {

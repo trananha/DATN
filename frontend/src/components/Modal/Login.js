@@ -14,7 +14,6 @@ function Login(props) {
     const handleLogin = () => {
         signIn(data)
             .then(data => {
-                console.log(data);
                 if(data.isSuccess) {
                     navigate('/', { replace: true })
                     notification.success({
