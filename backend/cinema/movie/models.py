@@ -256,3 +256,11 @@ class MovieSpecialAttribute(models.Model):
         null=False,
         blank=False,
     )
+
+    class Meta:
+        unique_together = (
+            ('movie', 'user',),
+        )
+
+    def __str__(self):
+        return f'{self.user} -> {self.movie} - saved: {self.saved} - hidden: {self.hidden}'
