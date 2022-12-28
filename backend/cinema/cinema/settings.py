@@ -32,6 +32,8 @@ ALLOWED_HOSTS = [
     '10.229.37.184', # HCMUT01 wifi
     '10.128.14.120',
     '192.168.11.2',
+    '192.168.155.157',
+    '*',
 ]
 
 # Application definition
