@@ -10,6 +10,7 @@ from utils.messages import (
     NOT_FOUND_USER,
     NOT_SAME_PASSWORD,
     WRONG_PASSWORD,
+    PLEASE_LOGIN,
 )
 # from utils.send_email import send_email
 from utils.validate_input import (validate_email, validate_fullname,
@@ -34,6 +35,19 @@ def get_user_info(request):
     ).data
 
     return data
+
+@api_view()
+@json_response
+def get_current_user_info(request):
+    user = request.user
+
+    if user.is_authenticated:
+        return UserSerializer(
+            instance=user,
+            many=False,
+        ).data
+    else:
+        raise ValidationError(PLEASE_LOGIN)
 
 
 @api_view(['POST'])
