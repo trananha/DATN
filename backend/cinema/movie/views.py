@@ -2,58 +2,55 @@ import datetime
 from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
+from django.db.models import Prefetch
 
 from utils.api_decorator import json_response
 from utils.messages import (
     UID_REQUIRED, MOVIE_NOT_EXIST,
     PLEASE_LOGIN,
 )
+from category.serializers import CategorySerializer
 
-from .models import Movie, MovieRating, MovieSpecialAttribute
+from .models import Movie, MovieRating, MovieSpecialAttribute, MovieCategory
 from .serializers import MovieSerializer, MovieRatingSerializer, MovieSpecialAttributeSerializer
 
 
 @api_view(['GET'])
 @json_response
 def get_showing_movies(request):
-    movies = Movie.objects.all()
-
-    data = MovieSerializer(
-        instance=movies,
-        many=True,
-    ).data
-
-    return data
+    movies = Movie.objects.filter(
+        publish_date__lte=datetime.datetime.now(),
+    )
 
     user = request.user
 
-    movies = Movie.objects.all()
+    data = []
+    for movie in movies:
+        movie_data = MovieSerializer(
+            instance=movie,
+            many=False,
+        ).data
 
-    if user.is_authenticated:
-        data = request.data.copy()
+        movie_data['id'] = str(movie_data['id'])
 
-        movie_id = data.get('movie_id', None)
-        movie = Movie.get_by_id(id=movie_id)
-
-        try:
-            MovieSave.objects.get(
+        if user.is_authenticated and MovieSpecialAttribute.objects.filter(
+            user=user,
+            movie=movie,
+            saved=True,
+        ).exists():
+            movie_saved_hidden = MovieSpecialAttribute.objects.get(
                 user=user,
                 movie=movie,
             )
+            movie_data['saved'] = movie_saved_hidden.saved
+            movie_data['hidden'] = movie_saved_hidden.hidden
+        else:
+            movie_data['saved'] = False
+            movie_data['hidden'] = False
 
-            return None
-        except MovieSave.DoesNotExist:
-            movie_save = MovieSave.objects.create(
-                user=user,
-                movie=movie,
-            )
+        data.append(movie_data)
 
-            return MovieSaveSerializer(
-                instance=movie_save,
-                many=False,
-            ).data
-    else:
-        raise ValidationError(PLEASE_LOGIN)
+    return data
 
 
 @api_view(['POST'])
@@ -88,6 +85,7 @@ def edit_date_movie(request):
 def get_detail_movie(request):
     data = request.data.copy()
     movie_id = data.pop("movie_id", None)
+    movie_id = int(movie_id)
 
     try:
         movie = Movie.objects.get(id=movie_id)
@@ -99,23 +97,39 @@ def get_detail_movie(request):
         many=False,
     ).data
 
+    data['id'] = str(data['id'])
+
+    movie_tags = MovieCategory.objects.filter(
+        movie=movie,
+    )
+
+    data['tags'] = []
+    for movie_tag in movie_tags:
+        tag = movie_tag.category
+
+        data['tags'].append(
+            CategorySerializer(
+                instance=tag,
+                many=False,
+            ).data
+        )
+
     user = request.user
 
-    if user.is_authenticated:
-        try:
-            MovieSpecialAttribute.objects.get(
-                user=user,
-                movie=movie,
-                saved=True,
-            )
-        except MovieSpecialAttribute.DoesNotExist:
-            data['saved'] = False
+    if user.is_authenticated and MovieSpecialAttribute.objects.filter(
+            user=user,
+            movie=movie,
+        ).exists():
+        movie_saved_hidden = MovieSpecialAttribute.objects.get(
+            user=user,
+            movie=movie,
+        )
 
-            return data
-
-        data['saved'] = True
+        data['saved'] = movie_saved_hidden.saved
+        data['hidden'] = movie_saved_hidden.hidden
     else:
         data['saved'] = False
+        data['hidden'] = False
 
     return data
 
@@ -131,6 +145,7 @@ def rate_movie(request):
     point = int(str_point)
 
     movie_id = data.get('movie_id', None)
+    movie_id = int(movie_id)
     movie = Movie.get_by_id(id=movie_id)
 
     try:
@@ -225,6 +240,7 @@ def save_movie(request):
         data = request.data.copy()
 
         movie_id = data.get('movie_id', None)
+        movie_id = int(movie_id)
         movie = Movie.get_by_id(id=movie_id)
 
         try:
@@ -238,14 +254,16 @@ def save_movie(request):
                 many=False,
             ).data
 
-            if movie_saved.saved==True:
+            if movie_saved.saved == True:
                 movie_saved.saved = False
                 movie_saved.save()
                 data['saved'] = False
+                data['hidden'] = movie_saved.hidden
             else:
                 movie_saved.saved = True
                 movie_saved.save()
                 data['saved'] = True
+                data['hidden'] = movie_saved.hidden
 
             return data
         except MovieSpecialAttribute.DoesNotExist:
@@ -261,6 +279,106 @@ def save_movie(request):
             ).data
 
             data['saved'] = True
+            data['hidden'] = False
+
+            return data
+    else:
+        raise ValidationError(PLEASE_LOGIN)
+
+
+@api_view(['GET'])
+@json_response
+def get_saved_movie(request):
+    user = request.user
+
+    movies_saved = MovieSpecialAttribute.objects.filter(
+        user=user,
+        saved=True,
+    )
+
+    data = []
+    for movie_saved in movies_saved:
+        movie_data = MovieSpecialAttributeSerializer(
+            instance=movie_saved,
+            many=False,
+        ).data
+
+        movie = movie_saved.movie
+
+        movie_data['movie'] = MovieSerializer(
+            instance=movie,
+            many=False,
+        ).data
+
+        movie_tags = MovieCategory.objects.filter(
+            movie=movie,
+        )
+
+        movie_data['movie']['tags'] = []
+        for movie_tag in movie_tags:
+            tag = movie_tag.category
+
+            movie_data['movie']['tags'].append(
+                CategorySerializer(
+                    instance=tag,
+                    many=False,
+                ).data
+            )
+
+        data.append(movie_data)
+
+    return data
+
+
+@api_view(['POST'])
+@json_response
+def hide_movie(request):
+    user = request.user
+
+    if user.is_authenticated:
+        data = request.data.copy()
+
+        movie_id = data.get('movie_id', None)
+        movie_id = int(movie_id)
+        movie = Movie.get_by_id(id=movie_id)
+
+        try:
+            movie_hidden = MovieSpecialAttribute.objects.get(
+                user=user,
+                movie=movie,
+            )
+
+            data = MovieSerializer(
+                instance=movie,
+                many=False,
+            ).data
+
+            if movie_hidden.hidden == True:
+                movie_hidden.hidden = False
+                movie_hidden.save()
+                data['hidden'] = False
+                data['saved'] = movie_hidden.saved
+            else:
+                movie_hidden.hidden = True
+                movie_hidden.save()
+                data['saved'] = movie_hidden.saved
+                data['hidden'] = True
+
+            return data
+        except MovieSpecialAttribute.DoesNotExist:
+            movie_save = MovieSpecialAttribute.objects.create(
+                user=user,
+                movie=movie,
+                hidden=True,
+            )
+
+            data = MovieSerializer(
+                instance=movie,
+                many=False,
+            ).data
+
+            data['hidden'] = True
+            data['saved'] = False
 
             return data
     else:

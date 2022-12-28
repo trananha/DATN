@@ -144,5 +144,5 @@ class ResetPassword(models.Model):
             ('author', 'token',),
         )
 
-    def __str__(self) -> str:
-        return self.author.email
+    # def __str__(self) -> str:
+    #     return self.author.email
