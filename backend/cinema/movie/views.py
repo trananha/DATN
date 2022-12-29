@@ -9,6 +9,7 @@ from utils.messages import (
     UID_REQUIRED, MOVIE_NOT_EXIST,
     PLEASE_LOGIN,
 )
+from utils.format_output import *
 from category.serializers import CategorySerializer
 
 from .models import Movie, MovieRating, MovieSpecialAttribute, MovieCategory
@@ -33,6 +34,8 @@ def get_showing_movies(request):
 
         movie_data['id'] = str(movie_data['id'])
 
+        movie_data['publish_date'] = format_date(movie_data['publish_date'])
+
         if user.is_authenticated and MovieSpecialAttribute.objects.filter(
             user=user,
             movie=movie,
@@ -42,6 +45,7 @@ def get_showing_movies(request):
                 user=user,
                 movie=movie,
             )
+
             movie_data['saved'] = movie_saved_hidden.saved
             movie_data['hidden'] = movie_saved_hidden.hidden
         else:
@@ -77,6 +81,7 @@ def edit_date_movie(request):
         instance=movie,
         many=False,
     ).data
+
     return data
 
 
@@ -98,6 +103,8 @@ def get_detail_movie(request):
     ).data
 
     data['id'] = str(data['id'])
+
+    data['publish_date'] = format_date(data['publish_date'])
 
     movie_tags = MovieCategory.objects.filter(
         movie=movie,
@@ -265,9 +272,13 @@ def save_movie(request):
                 data['saved'] = True
                 data['hidden'] = movie_saved.hidden
 
-            return data
+            return MovieSpecialAttributeSerializer(
+                instance=movie_saved,
+                many=False,
+            ).data
+
         except MovieSpecialAttribute.DoesNotExist:
-            movie_save = MovieSpecialAttribute.objects.create(
+            movie_saved = MovieSpecialAttribute.objects.create(
                 user=user,
                 movie=movie,
                 saved=True,
@@ -281,7 +292,10 @@ def save_movie(request):
             data['saved'] = True
             data['hidden'] = False
 
-            return data
+            return MovieSpecialAttributeSerializer(
+                instance=movie_saved,
+                many=False,
+            ).data
     else:
         raise ValidationError(PLEASE_LOGIN)
 
