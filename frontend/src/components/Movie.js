@@ -3,12 +3,14 @@ import { NavLink } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import { getAllMovies } from "../services/GetMoviesService";
 import { notification } from 'antd';
-import { save } from "../services/ActionMovieService";
+import {save } from "../services/ActionMovieService";
 
 function MovieItem(props) {
     const handleSave = () => {
-        save()
-            .then(result => console.log(result))
+        save(props.id)
+            .then(notification.success({
+                message: 'Lưu phim thành công!',
+            }))
     }
 
     return (
@@ -25,9 +27,13 @@ function MovieItem(props) {
                             className="btn"
                             onClick={handleSave}
                         >
-                            {props.isSaved? "Đã quan tâm" : "Quan tâm"}
+                            {props.saved? "Đã quan tâm" : "Quan tâm"}
                         </button>
-                        <button className="booking-button btn">Đặt vé</button>
+                        <button 
+                            className="booking-button btn"
+                        >
+                            Đặt vé
+                        </button>
                     </div>
                 </div>
             </div>
@@ -46,7 +52,6 @@ function Movie(props) {
     useEffect(() =>{
         getAllMovies()
             .then(result => {
-                console.log(result);
                 if (result.isSuccess) setData(result.data);
                 else notification.error({
                     message: 'Không thể tải được danh sách phim!',

@@ -1,0 +1,40 @@
+.comment-wrapper {
+    padding: 16px;
+    margin-top: 16px;
+
+    .name-title {
+        display: flex;
+        align-items: center;
+        .ant-select {
+            text-transform: none;
+            margin-left: 16px;
+            font-size: 16px;
+            .ant-select-item-option-selected {
+                background-color: $color--primary;
+            }
+        }
+    }
+  
+    .ant-avatar, .ant-comment-avatar img {
+        width: 40px;
+        height: 40px;
+    }
+    .ant-comment-content-author-name {
+        font-size: 16px;
+        color: $color--primary;
+    }
+    .ant-comment-content-author-time {
+        font-size: 16px;
+    }
+    .ant-comment-content-detail {
+        font-size: 16px;
+    }
+    .comment-action {
+        margin-left: 2px;
+    }
+
+
+    button {
+        margin-top: 16px;
+    }
+}

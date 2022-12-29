@@ -4,7 +4,8 @@ import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
 import { notification } from "antd";
-import { save } from "../services/ActionMovieService";
+import { save, hide } from "../services/ActionMovieService";
+import CommentComp from "./Comment";
 
 const fakeTags = [
     'Hành động',
@@ -38,11 +39,22 @@ function MovieDetailComp() {
                 setMovie(result.data);
             });
     }
+    const handleHide = () => {
+        if (movie.hidden) {
+            hide(id)
+                .then(result => {
+                    setMovie(result.data)
+                    console.log(movie)
+                })
+        }
+        else setHideModalVisible(true)
+    }
 
 
     useEffect(() => {
         getDetailMovie(id)
             .then(result => {
+                console.log(result)
                 if (result.isSuccess) setMovie(result.data);
                 else notification.error({
                     message: 'Lấy thông tin phim thất bại'
@@ -63,13 +75,15 @@ function MovieDetailComp() {
                         </button>
                         <button 
                             className="hide-movie btn box-shadow"
-                            onClick={() => setHideModalVisible(true)}
+                            onClick={handleHide}
                         >
-                            ẨN PHIM
+                            {movie.hidden? "Đã ẩn phim" : "Ẩn phim"}
                         </button>
                         <HideModal
                             onClose={handleHideClose}
                             isModalVisible={isHideModalVisible}
+                            id={id}
+                            setMovie={setMovie}
                         />
                     </div>
                 </div>
@@ -143,6 +157,9 @@ function MovieDetailComp() {
                     
                 </div>
             </div>
+
+            <CommentComp/>
+
         </div>
     )
 }

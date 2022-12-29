@@ -1,12 +1,19 @@
 import React, {memo} from "react";
 import { Modal, notification } from 'antd';
+import { hide } from "../../services/ActionMovieService";
 
 function HideModal(props) {
     const handleHide = () => {
-        props.onClose();
-        notification.success({
-            message: 'Bạn đã ẩn phim thành công!',
-          });
+        console.log(props.id)
+        hide(props.id)
+            .then(result => {
+                props.onClose();
+                notification.success({
+                    message: 'Bạn đã ẩn phim thành công!',
+                  });
+                props.setMovie(result.data)
+            })
+        
     }
     return (
         <Modal
