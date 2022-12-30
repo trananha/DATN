@@ -39,7 +39,6 @@ def get_showing_movies(request):
         if user.is_authenticated and MovieSpecialAttribute.objects.filter(
             user=user,
             movie=movie,
-            saved=True,
         ).exists():
             movie_saved_hidden = MovieSpecialAttribute.objects.get(
                 user=user,
