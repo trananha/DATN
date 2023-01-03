@@ -3,7 +3,9 @@ from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
+import numpy as np
 
+from utils.filtering import CF
 from utils.api_decorator import json_response
 from utils.messages import (
     UID_REQUIRED, MOVIE_NOT_EXIST,
@@ -394,5 +396,39 @@ def hide_movie(request):
             data['saved'] = False
 
             return data
+    else:
+        raise ValidationError(PLEASE_LOGIN)
+
+@api_view(['GET'])
+@json_response
+def get_recommend_movies(request):
+    user = request.user
+
+    if user.is_authenticated:
+        data = MovieRating.objects.all().values_list(
+            'user_id',
+            'movie_id',
+            'point'
+        )
+
+        list_data = list(data)
+
+        Y_data = np.array(list_data)
+
+        rs = CF(Y_data, k = 2, uuCF = 0)
+        rs.fit()
+
+        movies_id = rs.get_recommend_movies(user_id=user.id)
+
+        movies = []
+        for id in movies_id:
+            movies.append(
+                Movie.objects.get(id=id)
+            )
+
+        return MovieSerializer(
+            instance=movies,
+            many=True,
+        ).data
     else:
         raise ValidationError(PLEASE_LOGIN)
