@@ -125,9 +125,9 @@ def get_detail_movie(request):
     user = request.user
 
     if user.is_authenticated and MovieSpecialAttribute.objects.filter(
-            user=user,
-            movie=movie,
-        ).exists():
+        user=user,
+        movie=movie,
+    ).exists():
         movie_saved_hidden = MovieSpecialAttribute.objects.get(
             user=user,
             movie=movie,
@@ -399,6 +399,7 @@ def hide_movie(request):
     else:
         raise ValidationError(PLEASE_LOGIN)
 
+
 @api_view(['GET'])
 @json_response
 def get_recommend_movies(request):
@@ -415,7 +416,7 @@ def get_recommend_movies(request):
 
         Y_data = np.array(list_data)
 
-        rs = CF(Y_data, k = 2, uuCF = 0)
+        rs = CF(Y_data, k=2, uuCF=0)
         rs.fit()
 
         movies_id = rs.get_recommend_movies(user_id=user.id)
