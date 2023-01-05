@@ -5,7 +5,7 @@ from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 import numpy as np
 
-from utils.filtering import CF
+from utils.filtering import CollaborativeFiltering
 from utils.api_decorator import json_response
 from utils.messages import (
     UID_REQUIRED, MOVIE_NOT_EXIST,
@@ -416,7 +416,7 @@ def get_recommend_movies(request):
 
         Y_data = np.array(list_data)
 
-        rs = CF(Y_data, k=2, uuCF=0)
+        rs = CollaborativeFiltering(Y_data, k=2, uuCF=0)
         rs.fit()
 
         movies_id = rs.get_recommend_movies(user_id=user.id)

@@ -3,7 +3,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from scipy import sparse
 
 
-class CF(object):
+class CollaborativeFiltering(object):
     def __init__(self, Y_data, k, dist_func=cosine_similarity, uuCF=1):
         self.uuCF = uuCF  # user-user (1) or item-item (0)
         self.Y_data = Y_data if uuCF else Y_data[:, [1, 0, 2]]
