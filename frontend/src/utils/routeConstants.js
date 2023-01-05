@@ -9,9 +9,15 @@ const CONTACT_ROUTE = "/contact";
 const ACCOUNT_ROUTE = "/account";
 const WISHLIST_ROUTE = "/wishlist";
 const SEARCH_ROUTE = "/search";
-const ADMIN_ROUTE = "/admin";
+
 const BOOKTICKET_ROUTE = "/bookticket";
-const BOOKINGHISTORY = "history";
+const BOOKINGHISTORY = "/history";
+
+const ADMIN_ROUTE = "/admin";
+const ADMIN_MOVIE_ROUTE = "/admin-movie";
+const ADMIN_BRANCH_ROUTE = "/admin-branch";
+const ADMIN_ROOM_ROUTE = "/admin-room";
+const ADMIN_CONTACT_ROUTE = "/admin-contact";
 
 const routeConstants = {
     HOME_ROUTE,
@@ -28,6 +34,10 @@ const routeConstants = {
     ADMIN_ROUTE,
     BOOKTICKET_ROUTE,
     BOOKINGHISTORY,
+    ADMIN_MOVIE_ROUTE,
+    ADMIN_ROOM_ROUTE,
+    ADMIN_BRANCH_ROUTE,
+    ADMIN_CONTACT_ROUTE
 };
 
 export default routeConstants;

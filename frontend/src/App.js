@@ -9,6 +9,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import routeConstants from "./utils/routeConstants";
 import Movies from './views/Movies';
 import Wishlist from './views/Wishlist';
+import ManageMovie from './views/Admin/ManageMovie';
 
 
 
@@ -26,6 +27,7 @@ function App() {
         <Route path={routeConstants.CONTACT_ROUTE} element={<Contact/>}/>
         <Route path={routeConstants.MOVIE_ROUTE} element={<Movies/>}/>
 
+        <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={<ManageMovie/>}/>
       </Routes>
     </BrowserRouter>
   );

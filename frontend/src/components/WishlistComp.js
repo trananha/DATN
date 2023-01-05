@@ -59,7 +59,7 @@ function WishlistComp() {
       useEffect(() => {
         getSavedMovies()
           .then(result => {
-            setData(result.data)
+            if (result.isSucess) setData(result.data)
           })
       }, [])
       

@@ -6,16 +6,22 @@ import { UserContext } from "./UserProvider";
 function ProfileComp(props) {
     const {user} = useContext(UserContext);
     const token = user.token
+    const [profile, setProfile] = useState({});
 
     const [isChangeProfileModalVisible, setIsChangeProfileModalVisible] = useState(false);
     const handleChangeProfileClose = useCallback(() => {
         setIsChangeProfileModalVisible(false);
     }, [])
 
-    const [data, setData] = useState({});
+    
     useEffect(() => {
-        getProfile(token)
-            .then(result => setData(result.data))
+        if (token) {
+
+            getProfile(token)
+                .then(result => {
+                    if (result.isSuccess) setProfile(result.data)
+                })
+        }
     }, [token])
 
 
@@ -27,19 +33,19 @@ function ProfileComp(props) {
                     <div className="avatar">
                         <img src="/avatar.jpg" alt="avatar"/>
                         <button className="btn">Thay đổi ảnh</button>
-                        <h1>{data.nick_name || "No data"}</h1>
+                        <h1>{profile.nickname || "No data"}</h1>
                     </div>
                     <div className="user-info">
                         <Descriptions 
                             title="Thông tin người dùng"
                         >
-                            <Descriptions.Item label="Tên đầy đủ">{data.full_name || "No data"}</Descriptions.Item>
-                            <Descriptions.Item label="Tên đăng nhập">{data.username || "No data"}</Descriptions.Item>
-                            <Descriptions.Item label="Giới tính">{data.gender || "No data"}</Descriptions.Item>
-                            <Descriptions.Item label="Số điện thoại">{data.phone || "No data"}</Descriptions.Item>
-                            <Descriptions.Item label="Email">{data.email || "No data"}</Descriptions.Item>
-                            <Descriptions.Item label="Ngày sinh">{data.birthday || "No data"}</Descriptions.Item>
-                            <Descriptions.Item label="Địa chỉ">{data.address || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Tên đầy đủ">{profile.full_name || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Tên đăng nhập">{profile.username || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Giới tính">{profile.gender || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Số điện thoại">{profile.phone || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Email">{profile.email || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Ngày sinh">{profile.birthday || "No data"}</Descriptions.Item>
+                            <Descriptions.Item label="Địa chỉ">{profile.address || "No data"}</Descriptions.Item>
                         
                         
                         

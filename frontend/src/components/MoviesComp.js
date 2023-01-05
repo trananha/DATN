@@ -1,6 +1,7 @@
 import {React, memo} from "react"
 import { Tabs } from 'antd';
-import Movie from "./Movie";
+import AllMovie from "./Movie/AllMovies";
+import RecommendMovies from "./Movie/RecommendMovies";
 
 
 
@@ -8,7 +9,7 @@ const items = [
     {
         label: `PHIM ĐANG CHIẾU`,
         key: '1',
-        children: <Movie/>,
+        children: <AllMovie/>,
     },
     {
         label: `PHIM SẮP CHIẾU`,
@@ -18,7 +19,7 @@ const items = [
     {
         label: `ĐỀ XUẤT CHO BẠN`,
         key: '3',
-        children: `Content of Tab Pane 3`,
+        children: <RecommendMovies/>,
     },
 
 ]

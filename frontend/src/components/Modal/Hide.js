@@ -4,7 +4,6 @@ import { hide } from "../../services/ActionMovieService";
 
 function HideModal(props) {
     const handleHide = () => {
-        console.log(props.id)
         hide(props.id)
             .then(result => {
                 props.onClose();

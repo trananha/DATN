@@ -1,0 +1,18 @@
+.showtime-movie-wrapper {
+    padding: 16px;
+    margin-top: 16px;
+    .name-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .filter {
+            display: flex;
+            align-items: center;
+            .ant-select {
+                text-transform: none;
+                font-size: 16px;
+                margin-left: 8px;
+            }
+        }
+    }
+}
