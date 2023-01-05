@@ -19,5 +19,7 @@ class UserSerializer(serializers.ModelSerializer):
             'gender',
             'birthday',
             'address',
+            'is_superuser',
+            'is_admin',
         )
         read_only_fields = fields

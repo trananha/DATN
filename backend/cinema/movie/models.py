@@ -1,6 +1,5 @@
 from rest_framework.exceptions import ValidationError
 from django.db import models
-from django.db.models.signals import post_save
 
 from utils.messages import MOVIE_NOT_EXIST
 from user_account.models import User

@@ -288,10 +288,48 @@ def save_movie(request):
                 data['saved'] = True
                 data['hidden'] = movie_saved.hidden
 
-            return MovieSpecialAttributeSerializer(
-                instance=movie_saved,
+            data = MovieSerializer(
+                instance=movie,
                 many=False,
             ).data
+
+            data['id'] = str(data['id'])
+
+            data['publish_date'] = format_date(data['publish_date'])
+
+            movie_tags = MovieCategory.objects.filter(
+                movie=movie,
+            )
+
+            data['tags'] = []
+            for movie_tag in movie_tags:
+                tag = movie_tag.category
+
+                data['tags'].append(
+                    CategorySerializer(
+                        instance=tag,
+                        many=False,
+                    ).data
+                )
+
+            user = request.user
+
+            if user.is_authenticated and MovieSpecialAttribute.objects.filter(
+                user=user,
+                movie=movie,
+            ).exists():
+                movie_saved_hidden = MovieSpecialAttribute.objects.get(
+                    user=user,
+                    movie=movie,
+                )
+
+                data['saved'] = movie_saved_hidden.saved
+                data['hidden'] = movie_saved_hidden.hidden
+            else:
+                data['saved'] = False
+                data['hidden'] = False
+
+            return data
 
         except MovieSpecialAttribute.DoesNotExist:
             movie_saved = MovieSpecialAttribute.objects.create(
@@ -383,6 +421,25 @@ def hide_movie(request):
                 many=False,
             ).data
 
+            data['id'] = str(data['id'])
+
+            data['publish_date'] = format_date(data['publish_date'])
+
+            movie_tags = MovieCategory.objects.filter(
+                movie=movie,
+            )
+
+            data['tags'] = []
+            for movie_tag in movie_tags:
+                tag = movie_tag.category
+
+                data['tags'].append(
+                    CategorySerializer(
+                        instance=tag,
+                        many=False,
+                    ).data
+                )
+
             if movie_hidden.hidden == True:
                 movie_hidden.hidden = False
                 movie_hidden.save()
@@ -406,6 +463,25 @@ def hide_movie(request):
                 instance=movie,
                 many=False,
             ).data
+
+            data['id'] = str(data['id'])
+
+            data['publish_date'] = format_date(data['publish_date'])
+
+            movie_tags = MovieCategory.objects.filter(
+                movie=movie,
+            )
+
+            data['tags'] = []
+            for movie_tag in movie_tags:
+                tag = movie_tag.category
+
+                data['tags'].append(
+                    CategorySerializer(
+                        instance=tag,
+                        many=False,
+                    ).data
+                )
 
             data['hidden'] = True
             data['saved'] = False
