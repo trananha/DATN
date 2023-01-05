@@ -1,5 +1,5 @@
 # UID field
-UID_REQUIRED = 'UID is required'
+UID_REQUIRED = 'ID is required'
 
 # Field must be valid
 FIELD_MUST_BE_VALID_URL = 'Field {name} must be a valid url'

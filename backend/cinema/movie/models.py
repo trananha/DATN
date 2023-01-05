@@ -24,7 +24,7 @@ class Movie(models.Model):
 
     publish_date = models.DateField(
         auto_now=False,
-        auto_now_add=True,
+        auto_now_add=False,
         editable=True,
         null=False,
         blank=False,

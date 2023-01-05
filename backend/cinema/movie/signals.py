@@ -1,12 +1,10 @@
-from django.db.models.signals import post_save
-from django.dispatch import receiver
-import numpy as np
-from numpy import core
+# from django.db.models.signals import post_save
+# from django.dispatch import receiver
+# import numpy as np
 
-from utils.filtering import CF
-from user_account.models import User
+# from utils.filtering import CF
 
-from .models import MovieRating, Movie
+# from .models import MovieRating
 
 
 # @receiver(post_save, sender=MovieRating)
@@ -19,17 +17,9 @@ from .models import MovieRating, Movie
 
 #     list_data = list(data)
 
-#     _data = [list(element) for element in list_data]
+#     Y_data = np.array(list_data)
 
-#     Y_data = np.array(_data)
-
-#     n_items = Movie.objects.all().count()
-#     n_users = User.objects.filter(
-#         is_superuser=False,
-#         is_admin=False,
-#     ).count()
-
-#     rs = CF(Y_data, k=2, number_items=n_items, number_users=n_users)
+#     rs = CF(Y_data, k=2, uuCF=0)
 #     rs.fit()
 
 #     rs.print_recommendation()

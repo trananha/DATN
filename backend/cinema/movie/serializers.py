@@ -40,6 +40,7 @@ class MovieRatingSerializer(serializers.ModelSerializer):
         )
 
 class MovieSpecialAttributeSerializer(serializers.ModelSerializer):
+    movie = MovieSerializer(many=False, read_only=True)
 
     class Meta:
         model = MovieSpecialAttribute
