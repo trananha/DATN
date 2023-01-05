@@ -38,6 +38,21 @@ def get_showing_movies(request):
 
         movie_data['publish_date'] = format_date(movie_data['publish_date'])
 
+        movie_tags = MovieCategory.objects.filter(
+            movie=movie,
+        )
+
+        movie_data['tags'] = []
+        for movie_tag in movie_tags:
+            tag = movie_tag.category
+
+            movie_data['tags'].append(
+                CategorySerializer(
+                    instance=tag,
+                    many=False,
+                ).data
+            )
+
         if user.is_authenticated and MovieSpecialAttribute.objects.filter(
             user=user,
             movie=movie,
@@ -421,15 +436,34 @@ def get_recommend_movies(request):
 
         movies_id = rs.get_recommend_movies(user_id=user.id)
 
-        movies = []
+        data = []
         for id in movies_id:
-            movies.append(
-                Movie.objects.get(id=id)
+            movie = Movie.objects.get(id=id)
+
+            movie_data = MovieSerializer(
+                instance=movie,
+                many=False,
+            ).data
+
+            movie_data['publish_date'] = format_date(movie_data['publish_date'])
+
+            movie_tags = MovieCategory.objects.filter(
+                movie=movie,
             )
 
-        return MovieSerializer(
-            instance=movies,
-            many=True,
-        ).data
+            movie_data['tags'] = []
+            for movie_tag in movie_tags:
+                tag = movie_tag.category
+
+                movie_data['tags'].append(
+                    CategorySerializer(
+                        instance=tag,
+                        many=False,
+                    ).data
+                )
+
+            data.append(movie_data)
+
+        return data
     else:
         raise ValidationError(PLEASE_LOGIN)
