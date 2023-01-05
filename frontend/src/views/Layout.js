@@ -1,8 +1,9 @@
-import React, { memo, useState } from 'react';
+import React, { memo} from 'react';
 import { Layout } from 'antd';
 import Navbar from '../components/Navbar';
+import NavbarAdmin from '../components/Admin/Navbar';
 import Header from '../components/Header'
-const { Content, Sider } = Layout;
+const { Sider } = Layout;
 
 
 
@@ -27,9 +28,9 @@ const MainLayout = (props) => {
                 >
                 <div className="logo">
                     <img src="/hcmut.png" alt="logo"/>
-                    {/* <h1 className="title">BKU CINEMA</h1> */}
                 </div>
-                <Navbar active={props.active}/>
+                <Navbar active={props.active} isOpenSub={props.isOpenSub}/>
+                {/* <NavbarAdmin active={props.active}/> */}
             </Sider>
             
             <Layout

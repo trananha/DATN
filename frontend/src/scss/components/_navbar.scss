@@ -20,4 +20,8 @@
     .nav-item.active {
         border-left: 6px solid $color--gray;
     }
+    .ant-menu-item-selected {
+        background-color: $color--secondary;
+    }
+    
 }

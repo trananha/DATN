@@ -42,23 +42,23 @@
 
 .ant-btn-primary {
     border: none;
-    background: $color--primary;
+    background: $color--button;
     color: $color--white;
     transition: all 0.3s;
 }
 .ant-btn-primary:hover {
-    background-color: rgba($color--primary, 0.5);
+    background-color: rgba($color--button, 0.5);
     color: $color--white;
 }
 .ant-btn-default {
-    border: 1px solid $color--primary;
+    border: 1px solid $color--button;
 }
 .ant-btn-default:hover {
     color: $color--black;
-    border-color: $color--primary;
+    border-color: $color--button;
 }
 .ant-input-affix-wrapper:hover {
-    color: $color--primary;
+    color: $color--button;
 }
 
 
@@ -67,21 +67,20 @@
 }
 .btn {
     border-radius: 4px;
-    background-color: $color--primary;
+    background-color: $color--button;
     color: $color--white;
     border: none;
     transition: all 0.3s;
     padding: 8px 16px;
-    min-width: 100px;
+    min-width: 90px;
 }
 .btn:hover {
-    color: $color--primary;
-    background-color: rgba($color--primary, 0.5);
+    color: $color--button;
+    background-color: rgba($color--button, 0.5);
 }
 
 .name-title {
     color: $color--primary;
-    text-transform: uppercase;
     border-bottom: 1px solid $color--primary;
     font-size: 28px;
 }
@@ -109,4 +108,7 @@ a:hover {
 
 .cancel-btn {
     margin-left: 8px;
+}
+.ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected {
+    background-color: $color--secondary;
 }

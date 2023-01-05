@@ -20,8 +20,6 @@ function Login(props) {
                         message: 'Đăng nhập thành công!'
                     })
                     props.onClose();
-
-
                 }
                 else {
                     notification.error({

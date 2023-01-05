@@ -5,6 +5,7 @@
     .name-title {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         .ant-select {
             text-transform: none;
             margin-left: 16px;

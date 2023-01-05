@@ -6,6 +6,7 @@ import { getDetailMovie } from "../services/GetMoviesService";
 import { notification } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import CommentComp from "./Comment";
+import ShowtimeMovie from "./Showtimes/ShowtimeMovie";
 
 const fakeTags = [
     'Hành động',
@@ -36,7 +37,9 @@ function MovieDetailComp() {
     const handleSave = () => {
         save(id)
             .then(result => {
+                console.log(result)
                 setMovie(result.data);
+                //console.log(movie);
             });
     }
     const handleHide = () => {
@@ -65,7 +68,7 @@ function MovieDetailComp() {
         <div className="main-content movie-detail">
             <div className="main-info">
                 <div className="poster">
-                    <img src="/example.jpg" alt="pic" className="box-shadow"/>
+                    <img src="/poster.jpg" alt="pic" className="box-shadow"/>
                     <div className="action">
                         <button 
                             className="btn box-shadow"
@@ -157,7 +160,7 @@ function MovieDetailComp() {
                     
                 </div>
             </div>
-
+            <ShowtimeMovie/>
             <CommentComp/>
 
         </div>

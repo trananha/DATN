@@ -73,6 +73,7 @@ function Navbar(props) {
             defaultSelectedKeys={['1']}
             items={menu}
             selectedKeys={[props.active]}
+            defaultOpenKeys={props.isOpenSub? ['3'] : []}
         />
     )
 }

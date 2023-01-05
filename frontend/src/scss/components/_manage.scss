@@ -1,0 +1,15 @@
+.manage {
+    .action {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+    .ant-space-item span {
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .ant-space-item span:hover {
+        opacity: 0.7;
+    }
+}

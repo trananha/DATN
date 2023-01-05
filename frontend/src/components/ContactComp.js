@@ -14,22 +14,22 @@ function ContactComp() {
     const socials = [
         {
             name: 'Twitter',
-            key: 'twitter',
+            key: '1',
             icon: <TwitterSquareFilled/>,
         },
         {
             name: 'Instagram',
-            key: 'instagram',
+            key: '2',
             icon: <InstagramFilled/>,
         },
         {
             name: 'Facebook',
-            key: 'facebook',
+            key: '3',
             icon: <FacebookFilled/>,
         },
         {
             name: 'Gmail',
-            key: 'gmail',
+            key: '4',
             icon: <MailFilled/>,
         },
     ]
@@ -114,12 +114,10 @@ function ContactComp() {
                     <h4>Liên hệ với chúng tôi qua:</h4>
                     <div className="socials">
                         {
-                            socials.map((item, key) => (
-                                <div className={`social-item ${key}`}>
+                            socials.map((item, index) => (
+                                <div key={index} className="social-item">
                                     {item.icon}
                                     <span>{item.name}</span>
-                                    
-
                                 </div>
                             ))
                         }
