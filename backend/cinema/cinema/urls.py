@@ -25,4 +25,5 @@ urlpatterns = [
     path('oauths/', include('oauth.urls')),
     path('movies/', include('movie.urls')),
     path('showtime/', include('showtime.urls')),
+    path('comment/', include('comment.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

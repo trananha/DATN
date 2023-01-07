@@ -49,3 +49,6 @@ PLEASE_LOGIN = 'Please login again'
 
 # Movie
 MOVIE_NOT_EXIST = 'This movie does not exist'
+
+# Comment
+CONTENT_IS_EMPTY = 'The content of this comment is empty'
