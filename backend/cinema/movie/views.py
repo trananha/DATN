@@ -36,8 +36,6 @@ def get_showing_movies(request):
 
         movie_data['id'] = str(movie_data['id'])
 
-        movie_data['publish_date'] = format_date(movie_data['publish_date'])
-
         movie_tags = MovieCategory.objects.filter(
             movie=movie,
         )
@@ -120,8 +118,6 @@ def get_detail_movie(request):
 
     data['id'] = str(data['id'])
 
-    data['publish_date'] = format_date(data['publish_date'])
-
     movie_tags = MovieCategory.objects.filter(
         movie=movie,
     )
@@ -161,6 +157,9 @@ def get_detail_movie(request):
 @json_response
 def rate_movie(request):
     user = request.user
+
+    if not user.is_authenticated:
+        raise ValidationError(PLEASE_LOGIN)
 
     data = request.data.copy()
 
@@ -295,8 +294,6 @@ def save_movie(request):
 
             data['id'] = str(data['id'])
 
-            data['publish_date'] = format_date(data['publish_date'])
-
             movie_tags = MovieCategory.objects.filter(
                 movie=movie,
             )
@@ -423,8 +420,6 @@ def hide_movie(request):
 
             data['id'] = str(data['id'])
 
-            data['publish_date'] = format_date(data['publish_date'])
-
             movie_tags = MovieCategory.objects.filter(
                 movie=movie,
             )
@@ -465,8 +460,6 @@ def hide_movie(request):
             ).data
 
             data['id'] = str(data['id'])
-
-            data['publish_date'] = format_date(data['publish_date'])
 
             movie_tags = MovieCategory.objects.filter(
                 movie=movie,
@@ -520,8 +513,6 @@ def get_recommend_movies(request):
                 instance=movie,
                 many=False,
             ).data
-
-            movie_data['publish_date'] = format_date(movie_data['publish_date'])
 
             movie_tags = MovieCategory.objects.filter(
                 movie=movie,

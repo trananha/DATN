@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'actor',
     'showtime',
     'history',
+    'comment',
 ]
 
 REST_FRAMEWORK = {

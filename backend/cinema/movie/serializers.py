@@ -6,6 +6,10 @@ from .models import Movie, MovieRating, MovieSpecialAttribute
 
 
 class MovieSerializer(serializers.ModelSerializer):
+    publish_date = serializers.DateField(
+        format="%d/%m/%Y",
+    )
+
     class Meta:
         model = Movie
 
