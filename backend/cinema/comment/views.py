@@ -45,7 +45,7 @@ def send_comment(request):
     ).data
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 @json_response
 def get_all_comments(request):
     data = request.data.copy()
