@@ -103,6 +103,7 @@ def edit_date_movie(request):
 @json_response
 def get_detail_movie(request):
     data = request.data.copy()
+
     movie_id = data.pop("movie_id", None)
     movie_id = int(movie_id)
 
@@ -135,20 +136,39 @@ def get_detail_movie(request):
 
     user = request.user
 
-    if user.is_authenticated and MovieSpecialAttribute.objects.filter(
-        user=user,
-        movie=movie,
-    ).exists():
-        movie_saved_hidden = MovieSpecialAttribute.objects.get(
+    if user.is_authenticated:
+        if MovieSpecialAttribute.objects.filter(
             user=user,
             movie=movie,
-        )
+        ).exists():
+            movie_saved_hidden = MovieSpecialAttribute.objects.get(
+                user=user,
+                movie=movie,
+            )
 
-        data['saved'] = movie_saved_hidden.saved
-        data['hidden'] = movie_saved_hidden.hidden
+            data['saved'] = movie_saved_hidden.saved
+            data['hidden'] = movie_saved_hidden.hidden
+        else:
+            data['saved'] = False
+            data['hidden'] = False
+
+        if MovieRating.objects.filter(
+            user=user,
+            movie=movie,
+        ).exists():
+            movie_rating = MovieRating.objects.get(
+                user=user,
+                movie=movie,
+            )
+
+            data['user_rating'] = movie_rating.point
+        else:
+            data['user_rating'] = 0
+
     else:
         data['saved'] = False
         data['hidden'] = False
+        data['user_rating'] = 0
 
     return data
 

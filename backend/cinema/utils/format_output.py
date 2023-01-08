@@ -1,4 +1,3 @@
-
 def format_date(date):
     data = date.split('-')
 

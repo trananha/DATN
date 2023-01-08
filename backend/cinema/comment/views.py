@@ -1,13 +1,14 @@
 from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
+from django.db.models import Prefetch
 
 from utils.api_decorator import json_response
 from utils.messages import *
 from movie.models import Movie
 
-from .models import MovieComment
-from .serializers import MovieCommentSerializer
+from .models import MovieComment, CommentUser
+from .serializers import MovieCommentSerializer, CommentUserSerializer
 
 
 @api_view(['POST'])
@@ -50,6 +51,8 @@ def send_comment(request):
 def get_all_comments(request):
     data = request.data.copy()
 
+    user = request.user
+
     movie_id = data.pop('movie_id', None)
     movie_id = int(movie_id)
 
@@ -62,7 +65,129 @@ def get_all_comments(request):
         movie=movie,
     )
 
-    return MovieCommentSerializer(
-        instance=comments,
-        many=True,
+    data = []
+
+    for comment in comments:
+        comment_data = MovieCommentSerializer(
+            instance=comment,
+            many=False,
+        ).data
+
+        if user.is_authenticated and CommentUser.objects.filter(
+                user=user,
+                comment=comment,
+            ).exists():
+            comment_user = CommentUser.objects.get(
+                user=user,
+                comment=comment,
+            )
+
+            comment_data['like'] = comment_user.like
+            comment_data['dislike'] = comment_user.dislike
+        else:
+            comment_data['like'] = False
+            comment_data['dislike'] = False
+
+        data.append(comment_data)
+
+    return data
+
+
+@api_view(['POST'])
+@json_response
+def like_comment(request):
+    user = request.user
+
+    data = request.data.copy()
+
+    comment_id = data.pop('comment_id', None)
+    comment_id = int(comment_id)
+
+    try:
+        comment = MovieComment.objects.get(id=comment_id)
+    except MovieComment.DoesNotExist:
+        raise ValidationError(COMMENT_NOT_EXIST)
+
+    if not user.is_authenticated:
+        raise ValidationError(PLEASE_LOGIN)
+
+    if CommentUser.objects.filter(
+            user=user,
+            comment=comment,
+        ).exists():
+        comment_user = CommentUser.objects.get(
+            user=user,
+            comment=comment,
+        )
+
+        if comment_user.dislike == False:
+            if comment_user.like == False:
+                comment_user.like = True
+            else:
+                comment_user.like = False
+        else:
+            comment_user.dislike = False
+            comment_user.like = True
+
+        comment_user.save()
+    else:
+        comment_user = CommentUser.objetcs.create(
+            user=user,
+            comment=comment,
+            like=True,
+        )
+
+    return CommentUserSerializer(
+        instance=comment_user,
+        many=False,
+    ).data
+
+
+@api_view(['POST'])
+@json_response
+def dislike_comment(request):
+    user = request.user
+
+    data = request.data.copy()
+
+    comment_id = data.pop('comment_id', None)
+    comment_id = int(comment_id)
+
+    try:
+        comment = MovieComment.objects.get(id=comment_id)
+    except MovieComment.DoesNotExist:
+        raise ValidationError(COMMENT_NOT_EXIST)
+
+    if not user.is_authenticated:
+        raise ValidationError(PLEASE_LOGIN)
+
+    if CommentUser.objects.filter(
+            user=user,
+            comment=comment,
+        ).exists():
+        comment_user = CommentUser.objects.get(
+            user=user,
+            comment=comment,
+        )
+
+        if comment_user.like == False:
+            if comment_user.dislike == False:
+                comment_user.dislike = True
+            else:
+                comment_user.dislike = False
+        else:
+            comment_user.like = False
+            comment_user.dislike = True
+
+        comment_user.save()
+    else:
+        comment_user = CommentUser.objetcs.create(
+            user=user,
+            comment=comment,
+            dislike=True,
+        )
+
+    return CommentUserSerializer(
+        instance=comment_user,
+        many=False,
     ).data
