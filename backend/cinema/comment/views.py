@@ -131,7 +131,7 @@ def like_comment(request):
 
         comment_user.save()
     else:
-        comment_user = CommentUser.objetcs.create(
+        comment_user = CommentUser.objects.create(
             user=user,
             comment=comment,
             like=True,
@@ -181,7 +181,7 @@ def dislike_comment(request):
 
         comment_user.save()
     else:
-        comment_user = CommentUser.objetcs.create(
+        comment_user = CommentUser.objects.create(
             user=user,
             comment=comment,
             dislike=True,
