@@ -52,3 +52,4 @@ MOVIE_NOT_EXIST = 'This movie does not exist'
 
 # Comment
 CONTENT_IS_EMPTY = 'The content of this comment is empty'
+COMMENT_NOT_EXIST = 'Comment does not exist'
