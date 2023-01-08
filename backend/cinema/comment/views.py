@@ -123,14 +123,23 @@ def like_comment(request):
         if comment_user.dislike == False:
             if comment_user.like == False:
                 comment_user.like = True
+                comment.num_like = comment.num_like+1
             else:
                 comment_user.like = False
+                comment.num_like = comment.num_like-1
         else:
             comment_user.dislike = False
+            comment.num_dislike = comment.num_dislike-1
+
             comment_user.like = True
+            comment.num_like = comment.num_like+1
 
         comment_user.save()
+        comment.save()
     else:
+        comment.num_like = comment.num_like+1
+        comment.save()
+
         comment_user = CommentUser.objects.create(
             user=user,
             comment=comment,
@@ -173,14 +182,23 @@ def dislike_comment(request):
         if comment_user.like == False:
             if comment_user.dislike == False:
                 comment_user.dislike = True
+                comment.num_dislike = comment.num_dislike+1
             else:
                 comment_user.dislike = False
+                comment.num_dislike = comment.num_dislike-1
         else:
             comment_user.like = False
+            comment.num_like = comment.num_like-1
+
             comment_user.dislike = True
+            comment.num_dislike = comment.num_dislike+1
 
         comment_user.save()
+        comment.save()
     else:
+        comment.num_dislike = comment.num_dislike+1
+        comment.save()
+
         comment_user = CommentUser.objects.create(
             user=user,
             comment=comment,
