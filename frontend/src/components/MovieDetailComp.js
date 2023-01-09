@@ -19,6 +19,9 @@ const fakeTags = [
 ]
 
 function MovieDetailComp() {
+    const token = JSON.parse(localStorage.getItem("token"));
+
+
     const [movie, setMovie] = useState({});
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id");
@@ -35,29 +38,45 @@ function MovieDetailComp() {
 
 
     const handleSave = () => {
-        save(id)
-            .then(result => {
-                console.log(result)
-                setMovie(result.data);
-                //console.log(movie);
-            });
+        if (token) {
+            save(id)
+                .then(result => {
+                    if (result.isSuccess) setMovie(result.data);
+                });
+        }
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để lưu phim',
+        })
     }
     const handleHide = () => {
-        if (movie.hidden) {
-            hide(id)
-                .then(result => {
-                    setMovie(result.data)
-                    console.log(movie)
-                })
+        if (token) {
+            if (movie.hidden) {
+                hide(id)
+                    .then(result => {
+                        if (result.isSuccess) setMovie(result.data)
+                        else notification.error({
+                            message: 'Bỏ ẩn phim thất bại'
+                        })
+                    })
+            }
+            else setHideModalVisible(true)
         }
-        else setHideModalVisible(true)
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để ẩn phim',
+        })
     }
 
+    const handleRate = () => {
+        if (token) setIsRateModalVisible(true);
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để đánh giá',
+        })
+
+    }
 
     useEffect(() => {
         getDetailMovie(id)
             .then(result => {
-                console.log(result)
                 if (result.isSuccess) setMovie(result.data);
                 else notification.error({
                     message: 'Lấy thông tin phim thất bại'
@@ -91,14 +110,14 @@ function MovieDetailComp() {
                     </div>
                 </div>
                 
-                <div className="desc">
-                    <div className="title box-shadow">
+                <div className="desc box-shadow">
+                    <div className="title">
                         <span>{movie.name || "No data"}</span>
                         <div>
                             <button className="btn">ĐẶT VÉ</button>
                             <button 
                                 className="btn rate-btn"
-                                onClick={() => setIsRateModalVisible(true)}
+                                onClick={handleRate}
                             >
                                 ĐÁNH GIÁ
                             </button>
@@ -112,7 +131,7 @@ function MovieDetailComp() {
 
                         
                     </div>
-                    <div className="sub-info box-shadow">
+                    <div className="sub-info">
                         <div className="detail">
                             <h1>Thông tin chung</h1>
                             <div className="desc-item">
@@ -150,18 +169,12 @@ function MovieDetailComp() {
                             fakeTags.map((item, key) => <button key={key}>{item}</button>)
                         }
                     </div>
-                    <div className="action-2">
-                        <div className="booking-number box-shadow">
-                            12 242 người đã đặt vé
-                        </div>
-                        
 
-                    </div>
                     
                 </div>
             </div>
             <ShowtimeMovie/>
-            <CommentComp/>
+            <CommentComp id={id}/>
 
         </div>
     )

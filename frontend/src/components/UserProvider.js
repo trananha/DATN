@@ -10,6 +10,7 @@ const UserProvider = ({children}) => {
         data: {},
         token: "",
         auth: false,
+        admin: false,
     })
     const [nameUser, setNameUser] = useState('');
     const {token, setToken} = useToken();
@@ -17,18 +18,19 @@ const UserProvider = ({children}) => {
         if (token) {
             getProfile(token)
                 .then(data => {
-                    setUser({
-                        data: data.data,
-                        token: token,
-                        auth: true,
-                    })
-                    setNameUser(data.data.full_name)
+                    if (data.isSuccess) {
+                        setUser({
+                            data: data.data,
+                            token: token,
+                            auth: true,
+                            admin: data.data.is_admin,
+                        })
+                        setNameUser(data.data.full_name)
+                    }
                 })
                 
         }
     }, [token])
-
-
 
     const signIn = data => {
         let result = login(data);
@@ -36,12 +38,12 @@ const UserProvider = ({children}) => {
             if (data.isSuccess) {
                 setToken(data.data.token);
                 setUser({
-                    data: data.data,
+                    data: data.author,
                     token: token,
-                    auth: true
+                    auth: true,
+                    admin: data.author.is_admin
                 })
                 setNameUser(data.data.author.full_name)
-                console.log(user.token)
             }
         })
         return result;

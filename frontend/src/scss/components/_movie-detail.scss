@@ -22,7 +22,9 @@
             margin-left: 24px;
             .sub-info {
                 display: flex;
-                margin-top: 24px;
+                .desc-item {
+                    margin-bottom: 8px;
+                }
             }
             .title {
                 font-weight: 600;
@@ -65,17 +67,15 @@
             }
             .tags {
                 margin-top: 20px;
+                padding: 16px;
                 button {
                     border: none;
                     outline: none;
                     padding: 4px 8px;
                     background-color: $color--secondary;
                     color: $color--black;
-                    margin-left: 8px;
+                    margin-right: 8px;
                     margin-top: 4px;
-                }
-                button:first-child {
-                    margin-left: 0;
                 }
             }
             .booking-number {

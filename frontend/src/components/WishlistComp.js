@@ -1,6 +1,8 @@
 import {React, memo, useEffect, useState, useMemo} from "react"
 import { Space, Table, Tag } from 'antd';
 import { getSavedMovies } from "../services/GetMoviesService";
+import { NavLink } from "react-router-dom";
+import routeConstants from "../utils/routeConstants";
 
 function WishlistComp() {
     const setKey = text => {
@@ -11,7 +13,7 @@ function WishlistComp() {
           title: 'Tên phim',
           dataIndex: 'name',
           key: 'name',
-          render: (text) => <a>{text}</a>,
+          render: (_, {id, name}) => <NavLink to={routeConstants.MOVIEDETAIL_ROUTE + `?id=${id}`}>{name}</NavLink>,
         },
         {
           title: 'Ngày công chiếu',
@@ -59,7 +61,10 @@ function WishlistComp() {
       useEffect(() => {
         getSavedMovies()
           .then(result => {
-            if (result.isSucess) setData(result.data)
+            if (result.isSuccess) {
+              console.log(result)
+              setData(result.data)
+            }
           })
       }, [])
       

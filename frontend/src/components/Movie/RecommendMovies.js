@@ -6,7 +6,7 @@ import { UserContext } from "../UserProvider";
 
 
 function AllMovie() {
-    const {user} = useContext(UserContext)
+    const {user} = useContext(UserContext);
     const fakeData= [
         {
             name: 'Tom and Jerry',
