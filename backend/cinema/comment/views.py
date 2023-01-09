@@ -146,10 +146,15 @@ def like_comment(request):
             like=True,
         )
 
-    return CommentUserSerializer(
-        instance=comment_user,
+    data = MovieCommentSerializer(
+        instance=comment,
         many=False,
     ).data
+
+    data['like'] = comment_user.like
+    data['dislike'] = comment_user.dislike
+
+    return data
 
 
 @api_view(['POST'])
@@ -205,7 +210,12 @@ def dislike_comment(request):
             dislike=True,
         )
 
-    return CommentUserSerializer(
-        instance=comment_user,
+    data = MovieCommentSerializer(
+        instance=comment,
         many=False,
     ).data
+
+    data['like'] = comment_user.like
+    data['dislike'] = comment_user.dislike
+
+    return data
