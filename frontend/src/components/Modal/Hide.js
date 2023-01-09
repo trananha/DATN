@@ -7,10 +7,12 @@ function HideModal(props) {
         hide(props.id)
             .then(result => {
                 props.onClose();
-                notification.success({
-                    message: 'Bạn đã ẩn phim thành công!',
-                  });
-                props.setMovie(result.data)
+                if (result.isSuccess) {
+                    notification.success({
+                        message: 'Bạn đã ẩn phim thành công!',
+                    });
+                    props.setMovie(result.data);
+                }
             })
         
     }
