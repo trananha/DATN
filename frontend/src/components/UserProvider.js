@@ -26,7 +26,7 @@ const UserProvider = ({children}) => {
                             admin: data.data.is_admin,
                         })
                         setNameUser(data.data.full_name)
-                    }
+                    } else localStorage.removeItem('token');
                 })
                 
         }

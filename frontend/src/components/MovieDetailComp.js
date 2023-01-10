@@ -3,7 +3,7 @@ import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
-import { notification } from "antd";
+import { notification, Tag } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import CommentComp from "./Comment";
 import ShowtimeMovie from "./Showtimes/ShowtimeMovie";
@@ -74,14 +74,21 @@ function MovieDetailComp() {
 
     }
 
-    useEffect(() => {
+    const getDetail = useCallback((id) => {
         getDetailMovie(id)
-            .then(result => {
-                if (result.isSuccess) setMovie(result.data);
-                else notification.error({
-                    message: 'Lấy thông tin phim thất bại'
-                })
+        .then(result => {
+            if (result.isSuccess) {
+                setMovie(result.data);
+                console.log(result.data)
+            }
+            else notification.error({
+                message: 'Lấy thông tin phim thất bại'
             })
+        })
+    }, [])
+
+    useEffect(() => {
+        getDetail(id);
     }, [id])
     return (
         <div className="main-content movie-detail">
@@ -127,6 +134,7 @@ function MovieDetailComp() {
                             onClose={handleRateClose}
                             isModalVisible={isRateModalVisible}
                             id={id}
+                            getDetail={getDetail}
                         />
 
                         
@@ -156,8 +164,14 @@ function MovieDetailComp() {
                                 Đạo diễn: <span className="value">{movie.director || "No data"}</span>
                             </div>
                             <div className="desc-item">
-                                Thời lượng: <span className="value">{movie.duration || "No data"}</span>
+                                Thời lượng: <span className="value">{movie.duration || "No data"} phút</span>
                             </div>
+                            {(movie.user_rating && movie.user_rating > 0)? 
+                                <div className="desc-item">
+                                    Điểm đánh giá của bạn: <span className="value">{movie.user_rating || "No data"}</span>
+                                </div>
+                            : <></>
+                            }
                         </div>
                         <div className="story">
                             <h1>Nội dung phim</h1>
@@ -165,8 +179,9 @@ function MovieDetailComp() {
                         </div>
                     </div>
                     <div className="tags">
-                        {
-                            fakeTags.map((item, key) => <button key={key}>{item}</button>)
+                        { movie.tags?
+                            movie.tags.map((item, key) => <Tag color={'#e9b738'} key={key}>{item.name.toUpperCase()}</Tag>)
+                            : <></>
                         }
                     </div>
 

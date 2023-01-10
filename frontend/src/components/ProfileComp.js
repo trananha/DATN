@@ -1,8 +1,9 @@
 import React, {memo, useState, useCallback, useEffect, useContext} from "react";
-import { Descriptions, Table, Button } from "antd";
+import { Descriptions, Table, Button, Avatar } from "antd";
 import ChangeProfile from "./Modal/ChangeProfile";
 import { getProfile } from "../services/GetProfileService";
 import { UserContext } from "./UserProvider";
+import { UserOutlined } from "@ant-design/icons";
 function ProfileComp(props) {
     const {user} = useContext(UserContext);
     const token = user.token
@@ -31,7 +32,7 @@ function ProfileComp(props) {
             <div className="profile-wrapper">
                 <div className="box-shadow main-info">
                     <div className="avatar">
-                        <img src="/avatar.jpg" alt="avatar"/>
+                        <Avatar size={140} icon={<UserOutlined />} />
                         <button className="btn">Thay đổi ảnh</button>
                         <h1>{profile.nickname || "No data"}</h1>
                     </div>

@@ -1,10 +1,11 @@
 import React, {memo, useState, useEffect} from "react";
 import { Comment, Avatar, Select, Input, Button, notification, Form } from "antd";
-import { DislikeFilled, DislikeOutlined, LikeFilled, LikeOutlined } from '@ant-design/icons';
+import { DislikeFilled, DislikeOutlined, LikeFilled, LikeOutlined, UserOutlined } from '@ant-design/icons';
 import { getAllComments, likeComment, sendComment, dislikeComment } from "../services/CommentService";
 const {TextArea} = Input;
 
 function CommentItem({data, getAllComments}) {
+  const [comment, setComment] = useState(data);
   const token = JSON.parse(localStorage.getItem('token'));
   
 
@@ -13,8 +14,7 @@ function CommentItem({data, getAllComments}) {
       likeComment(data.id)
         .then(result => {
           if (result.isSuccess) {
-            console.log(result.data);
-            getAllComments();
+            setComment(result.data);
           }
           else notification.error({
             message: 'Thích bình luận không thành công',
@@ -30,7 +30,7 @@ function CommentItem({data, getAllComments}) {
     if (token) {
       dislikeComment(data.id)
         .then(result => {
-          if (result.isSuccess) getAllComments();
+          if (result.isSuccess) setComment(result.data);
           else notification.error({
             message: 'Không thích bình luận không thành công',
           })
@@ -43,22 +43,22 @@ function CommentItem({data, getAllComments}) {
 
   const actions = [
     <span onClick={handleLike}>
-      {data.like ? <LikeFilled/> : <LikeOutlined/>}
-      <span className="comment-action">{data.num_like || 0}</span>
+      {comment.like ? <LikeFilled/> : <LikeOutlined/>}
+      <span className="comment-action">{comment.num_like || 0}</span>
     </span>
     ,
     <span onClick={handleDislike}>
-      {data.dislike? <DislikeFilled/> : <DislikeOutlined/>}
-      <span className="comment-action">{data.num_dislike || 0}</span>
+      {comment.dislike? <DislikeFilled/> : <DislikeOutlined/>}
+      <span className="comment-action">{comment.num_dislike || 0}</span>
     </span>
   ];
   return (
     <Comment
       actions={actions}
-      author={data.user.nick_name || "No data"}
-      datetime={data.created_at.slice(0, 10) || "No data"}
-      avatar={<Avatar src="/avatar.jpg" alt="avt"/>}
-      content={data.content}
+      author={comment.user.nick_name || "No data"}
+      datetime={comment.created_at.slice(0, 10) || "No data"}
+      avatar={<Avatar icon={<UserOutlined/>} alt="avt"/>}
+      content={comment.content}
     />
   )
 }
@@ -79,7 +79,6 @@ function CommentComp(props) {
     useEffect(() => {
       handleGetComments();
     }, [props.id])
-    console.log("test");
 
 
 
@@ -135,7 +134,7 @@ function CommentComp(props) {
             {
               (token)?  
                 <Comment
-                  avatar={<Avatar src="/avatar.jpg" alt="avt"/>}
+                  avatar={<Avatar icon={<UserOutlined/>} alt="avt"/>}
                   content={
                     <Form
                       onFinish={handleSendComment}

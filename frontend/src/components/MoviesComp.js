@@ -7,15 +7,15 @@ import RecommendMovies from "./Movie/RecommendMovies";
 
 const items = [
     {
-        label: `PHIM ĐANG CHIẾU`,
+        label: `TẤT CẢ PHIM`,
         key: '1',
         children: <AllMovie/>,
     },
-    {
-        label: `PHIM SẮP CHIẾU`,
-        key: '2',
-        children: `Content of Tab Pane 2`,
-    },
+    // {
+    //     label: `PHIM SẮP CHIẾU`,
+    //     key: '2',
+    //     children: `Content of Tab Pane 2`,
+    // },
     {
         label: `ĐỀ XUẤT CHO BẠN`,
         key: '3',

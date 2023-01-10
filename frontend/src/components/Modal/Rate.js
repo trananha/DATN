@@ -14,9 +14,11 @@ function RateModal(props) {
         if (point !== 0) {
             rate(data).then(data => {
                 if (data.isSuccess) {
+                    console.log(data.data)
                     notification.success({
                         message: 'Bạn đã đánh giá phim thành công!',
                     });
+                    props.getDetail(props.id);
                     props.onClose();
                 }
                 else {
