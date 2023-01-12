@@ -26,12 +26,9 @@ const items = [
 
 function MoviesComp() {
     return (
-        <div className="main-content home-component">
-            <Tabs 
-                defaultActiveKey="1"
-                className="movie-container"
-                items={items}
-            />
+        <div className="main-content movie-container">
+            <div className="name-title">TẤT CẢ PHIM</div>
+            <AllMovie/>
         </div>
     )
 }

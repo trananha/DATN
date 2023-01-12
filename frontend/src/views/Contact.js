@@ -4,7 +4,7 @@ import MainLayout from "./Layout";
 function Contact() {
     return (
         <MainLayout
-            active="9"
+            active="8"
             content={<ContactComp/>}
         />
     )

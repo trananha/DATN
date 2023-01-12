@@ -5,7 +5,6 @@ function Movies() {
     return (
         <MainLayout
             active="3"
-            isOpenSub={true}
             content={<MoviesComp/>}
         />
     )

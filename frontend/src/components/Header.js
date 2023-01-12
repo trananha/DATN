@@ -1,9 +1,7 @@
 import React, {memo, useCallback, useState, useContext } from "react";
 import { Input, Dropdown} from 'antd';
-import UserIcon from "../assets/icon/UserIcon";
-import NotiIcon from "../assets/icon/NotiIcon";
 import Guest from "./Guest";
-import { UserOutlined, EditOutlined, HistoryOutlined, LogoutOutlined } from '@ant-design/icons';
+import { UserOutlined, EditOutlined, HistoryOutlined, LogoutOutlined, BellOutlined } from '@ant-design/icons';
 import { UserContext } from "./UserProvider";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../services/ProfileService";
@@ -55,10 +53,12 @@ function Header() {
     ]
     return (
         <div className="box-shadow header-main ">
-            <Search 
+            <Search
                 className="search-panel"
-                placeholder="Tìm kiếm..." 
-                suffix={<span/>}
+                placeholder="Tìm kiếm..."
+                allowClear
+                enterButton="Tìm kiếm"
+                size="large"
             />
             <div className="action">
                 
@@ -70,7 +70,7 @@ function Header() {
                             arrow
                             placement="bottomRight"
                         >
-                            <div><UserIcon className="user-icon"/></div>
+                            <div className="icon"><UserOutlined /></div>
                         </Dropdown>
                     </div>
                 : <Guest/>}
@@ -78,10 +78,9 @@ function Header() {
 
                 <Dropdown 
                     menu={{ items }}
-                    arrow
                     placement="bottomRight"
                 >
-                    <div><NotiIcon className="noti-icon"/></div>
+                    <div className="icon"><BellOutlined/></div>
                 </Dropdown>
 
                 

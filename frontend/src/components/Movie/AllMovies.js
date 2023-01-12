@@ -57,12 +57,13 @@ function AllMovie() {
     
     
     return (
-        <div>
+        <div className="main-content movie-container">
+            <div className="name-title">TẤT CẢ PHIM</div>
             <div className="movie-wrapper">
                 <Row>
                     {
                         data.map((item, key) =>
-                        <Col xl={6} lg={8} sm={12} sx={24} key={key}>
+                        <Col xl={8} sm={12} sx={24} key={key}>
                             <MovieItem 
                                 name={item.name}
                                 country={item.country}

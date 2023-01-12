@@ -18,8 +18,7 @@
         }
     }
     .ant-layout {
-        background-color: white;
-        
+        background: transparent;
     }
     .ant-layout-sider {
         background: $color--primary;
@@ -31,7 +30,7 @@
         }
     }
     .main-content {
-        margin: 100px 24px 0;
+        margin: 80px 24px 0;
         
     }
 }

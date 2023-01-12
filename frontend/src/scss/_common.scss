@@ -40,6 +40,11 @@
     font-weight: 700;
 }
 
+.ant-btn:hover, .ant-btn:focus {
+    color: $color--button;
+    border-color: $color--button;
+}
+
 .ant-btn-primary {
     border: none;
     background: $color--button;
@@ -47,23 +52,28 @@
     transition: all 0.3s;
 }
 .ant-btn-primary:hover {
-    background-color: rgba($color--button, 0.5);
+    background-color: rgba($color--button, 0.8);
     color: $color--white;
 }
-.ant-btn-default {
-    border: 1px solid $color--button;
+.ant-btn-primary:active, .ant-btn-primary:focus {
+    background: $color--button;
 }
-.ant-btn-default:hover {
-    color: $color--black;
-    border-color: $color--button;
-}
-.ant-input-affix-wrapper:hover {
-    color: $color--button;
-}
+
+
+// .ant-btn-default {
+//     border: 1px solid $color--button;
+// }
+// .ant-btn-default:hover {
+//     color: $color--black;
+//     border-color: $color--button;
+// }
+// .ant-input-affix-wrapper:hover {
+//     color: $color--button;
+// }
 
 
 .box-shadow {
-    box-shadow: 0 8px 30px rgba(#000, 0.2);
+    
 }
 .btn {
     border-radius: 4px;
@@ -80,8 +90,8 @@
 }
 
 .name-title {
-    color: $color--primary;
-    border-bottom: 1px solid $color--primary;
+    color: $color--white;
+    border-bottom: 1px solid $color--white;
     font-size: 28px;
 }
 
@@ -110,5 +120,5 @@ a:hover {
     margin-left: 8px;
 }
 .ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected {
-    background-color: $color--secondary;
+    background-color: $color--tag;
 }

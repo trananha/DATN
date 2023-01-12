@@ -2,7 +2,6 @@
 @import "../common";
 .header-main {
     height: 80px;
-    border: 1px solid $color--white;
     margin-left: 200px;
     width: auto;
     display: flex;
@@ -13,21 +12,22 @@
     z-index: 5;
     right: 0;
     left: 0;
-    background: $color--white;
+    background: $color--background;
+    color: $color--white;
     .search-panel {
-        border-radius: 4px;
-        width: 30%;
-       .ant-input-affix-wrapper, input, button {
+        border-radius: 50%;
+        width: 40%;
+       .ant-input-affix-wrapper, input {
             background-color: $color--primary;
         }
         input {
             color: $color--white;
         }
-        button {
-            span {
-                color: $color--white;
-            }
-        }
+    //     button {
+    //         span {
+    //             color: $color--white;
+    //         }
+    //     }
         
     }
     .action {
@@ -40,13 +40,9 @@
         .ant-dropdown-trigger {
             display: flex;
             align-items: center;
-            color: $color--primary;
             
         }
-        .ant-dropdown-menu-item {
-            height: 50px;
-            font-size: 16px;
-        }
+       
         .noti-icon {
             margin-left: 20px;
         }
@@ -54,29 +50,31 @@
             cursor: pointer;
         }
     }
+
+    .icon {
+        background-color: $color--primary;
+        border-radius: 50%;
+        margin-left: 16px;
+        padding: 8px;
+        font-size: 20px;
+    }
 }
 .ant-dropdown {
     .ant-dropdown-menu {
-        padding: 0;
+        background-color: $color--modal;
+        padding: 8px;
         .ant-dropdown-menu-item {
             height: 50px;
             transition: all 0.3s;
-        }
-        .ant-dropdown-menu-item:last-child {
-            border-bottom: none;
-            .logout-button {
-                border: none;
-                color: $color--black;
-                background: linear-gradient($color--white, $color--primary);
-                margin-left: auto;
-                margin-right: 0;
-                font-size: 16px;
+            width: 180px;
+            font-size: 16px;
+            svg {
+                font-size: 18px;
             }
         }
         .ant-dropdown-menu-item:hover {
             background: rgba($color--black, 0.1)
         }
         
-    
-    }
+     }
 }

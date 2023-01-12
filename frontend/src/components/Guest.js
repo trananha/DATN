@@ -40,10 +40,9 @@ function Guest() {
             <div>
                 <Dropdown 
                     menu={{ items, onClick }}
-                    arrow
                     placement="bottomRight"
                 >
-                    <div><UserIcon className="user-icon"/></div>
+                    <div className="icon"><UserOutlined/></div>
                 </Dropdown>
                 
                 <Login

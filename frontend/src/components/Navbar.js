@@ -18,47 +18,42 @@ const menu = [
         key: '2'
     },
     {
-        label: 'Phim',
+        label: <NavLink to={routeConstants.MOVIE_ROUTE}>Phim đang chiếu</NavLink>,
         icon: <VideoCameraOutlined/>,
-        key: '3',
-        children: [
-            {
-                label: <NavLink to={routeConstants.MOVIE_ROUTE}>Phim đang chiếu</NavLink>,
-                icon: <VideoCameraOutlined/>,
-                key: '4'
-            },
-            {
-                label: 'Phim sắp chiếu',
-                icon: <VideoCameraOutlined/>,
-                key: '5',
-            },
-            {
-                label: 'Đề xuất cho bạn',
-                icon: <VideoCameraOutlined/>,
-                key: '6',
-            }
-        ]
+        key: '3'
     },
+    {
+        label: <NavLink to={routeConstants.MOVIE_ROUTE}>Phim sắp chiếu </NavLink>,
+        icon: <VideoCameraOutlined/>,
+        key: '4',
+    },
+    {
+        label: <NavLink to={routeConstants.MOVIE_ROUTE}>Đề xuất cho bạn </NavLink>,
+        icon: <VideoCameraOutlined/>,
+        key: '5',
+    },
+   
     {
         label: <NavLink to={routeConstants.BRANCH_ROUTE}>Rạp chiếu</NavLink>,
         icon: <BankOutlined/>,
-        key: '7',
+        key: '6',
     },
     {
         label: <NavLink to={routeConstants.PROMOTION_ROUTE}>Ưu đãi</NavLink>,
         icon: <MoneyCollectOutlined/>,
-        key: '8',
+        key: '7',
     },
     {
         label: <NavLink to={routeConstants.CONTACT_ROUTE}>Liên hệ</NavLink>,
         icon: <ContactsOutlined/>,
-        key: '9',
+        key: '8',
     },
     {
         label: <NavLink to={routeConstants.ACCOUNT_ROUTE}>Tài khoản</NavLink>,
         icon: <UserOutlined/>,
-        key: '10',
+        key: '9',
     },
+    
 
 
 ]
@@ -73,8 +68,8 @@ function Navbar(props) {
             defaultSelectedKeys={['1']}
             items={menu}
             selectedKeys={[props.active]}
-            defaultOpenKeys={props.isOpenSub? ['3'] : []}
         />
+        
     )
 }
 
