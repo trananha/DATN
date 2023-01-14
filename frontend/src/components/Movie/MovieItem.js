@@ -10,11 +10,18 @@ function MovieItem(props) {
     }
 
     return (
-        <div className="movie-item box-shadow">
-            <img src="/poster.jpg" alt="movie"/>
+        <div className="movie-item">
+            <div className="poster"><img src="/poster.jpg" alt="movie"/></div>
             <div className="movie-info">
-                <h1>{props.name}</h1>
-                <span>Quốc gia: {props.country}</span>
+                <div className="desc">
+
+                    <h1>{props.name}</h1>
+                    <span>Quốc gia: {props.country}</span>
+                    <span>Đạo diễn: {props.director}</span>
+                    <span>Nội dung: Lorem ipsum dolor sit amet, consectetur adipisicing elit.Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    </span>
+                </div>
                 <div className="action">
                     <Button
                         type="primary"
@@ -23,7 +30,7 @@ function MovieItem(props) {
                         Xem chi tiết
                     </Button>
                     <Button
-                        type="primary"
+                        type="secondary"
                         className="booking-button"
                     >
                         Đặt vé

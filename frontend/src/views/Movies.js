@@ -1,11 +1,11 @@
 import React, {memo} from "react";
-import MoviesComp from "../components/MoviesComp";
+import AllMovies from "../components/Movie/AllMovies";
 import MainLayout from "./Layout";
 function Movies() {
     return (
         <MainLayout
             active="3"
-            content={<MoviesComp/>}
+            content={<AllMovies/>}
         />
     )
 }

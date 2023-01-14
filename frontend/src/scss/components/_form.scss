@@ -1,0 +1,53 @@
+.form {
+    .ant-modal-header {
+        background-color: $color--background-trans;
+    }
+    .ant-modal-content {
+        background-color: $color--background-trans;
+    }
+    .ant-form-item {
+        display: flex;
+        flex-direction: column;
+        .ant-input-affix-wrapper, input {
+            background-color: $color--background;
+        }
+        .ant-input-prefix {
+            color: white;
+        }
+        .ant-input-wrapper:hover {
+            background-color: $color--background;
+        }
+        .ant-input-affix-wrapper:hover {
+            background-color: $color--background;
+            border-color: $color--button;
+        }
+        .ant-input-password-icon.anticon {
+            color: white;
+        }
+        input {
+            color: $color--white;
+            margin-left: 8px;
+        }
+        label {
+            color: $color--white;
+        }
+
+        .ant-input:hover {
+            border-color: $color--background;
+        }
+
+
+
+        .ant-input-affix-wrapper-status-error.ant-input-affix-wrapper, 
+        .ant-input-affix-wrapper-status-error.ant-input-affix-wrapper:hover {
+            background-color: $color--background;
+        }
+    }
+    .ant-modal-close-x {
+        color: white;
+    }
+    .ant-modal-footer {
+        border-top: 1px solid $color--white;
+        
+    }
+}

@@ -12,7 +12,7 @@
     z-index: 5;
     right: 0;
     left: 0;
-    background: $color--background;
+    background: $color--background-trans;
     color: $color--white;
     .search-panel {
         border-radius: 50%;
@@ -61,13 +61,15 @@
 }
 .ant-dropdown {
     .ant-dropdown-menu {
-        background-color: $color--modal;
+        background-color: $color--secondary;
         padding: 8px;
         .ant-dropdown-menu-item {
             height: 50px;
             transition: all 0.3s;
             width: 180px;
             font-size: 16px;
+            
+            color:$color--white;
             svg {
                 font-size: 18px;
             }

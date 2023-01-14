@@ -1,6 +1,14 @@
 .main-layout {
     display: flex;
 }
+.ant-layout {
+    background: url("../background-dark.jpg") top center / cover no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    .ant-layout {
+        background: transparent;
+    }
+}
 .main-page {
     .logo {
         display: flex;
@@ -18,10 +26,12 @@
         }
     }
     .ant-layout {
-        background: transparent;
+        
     }
+    
+
     .ant-layout-sider {
-        background: $color--primary;
+        background: transparent;
         .ant-menu.ant-menu-dark {
             background: inherit
         }

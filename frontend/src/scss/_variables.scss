@@ -24,12 +24,23 @@ $color--highlight: #143A51;
 
 
 $color--antd: #1890ff;
-$color--primary: #003c81;
-$color--secondary: #0280BD;
-$color--button: #8e6dc0;
-$color--tag: #cb85cb; 
-$color--modal: #7eafc8;
-$color--background: #012b5b;
+
+$color--primary: #4c525d;
+$color--background: #221f2d;
+// $color--secondary: #f58f7c;
+// $color--button: #d37186;
+
+
+// $color--primary: #3c3c49;
+// $color--background: #221f2d;
+$color--secondary: #f58f7c;
+$color--button: #b94535;
+
+$color--primary-trans: rgba($color--primary, 0.8);
+$color--background-trans: rgba($color--background, 0.8);
+$color--secondary-trans: rgba($color--secondary, 0.8);
+
+
 
 $color--black: #000;
 $color--white: #fff;

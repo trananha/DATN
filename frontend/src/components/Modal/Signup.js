@@ -1,17 +1,12 @@
 import React, {memo, useContext, useState } from "react";
-import { Modal, Input, notification } from 'antd';
+import { Modal, Input, notification, Form, Button } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 
 function Signup(props) {
-    const [data, setData] = useState({
-        full_name: '',
-        nick_name: '',
-        email: '',
-        password: '',
-    });
     const navigate = useNavigate();
-    const handleSignup = () => {
+    const handleSignup = (value) => {
+        console.log(value)
         // signIn(data)
         //     .then(data => {
         //         console.log(data);
@@ -34,54 +29,86 @@ function Signup(props) {
     return (
         <Modal
             centered
-            className="login-modal"
+            className="login-modal form"
             open={props.isModalVisible}
             onCancel={props.onClose}
-            width={400}
+            width={360}
             okText="ĐĂNG KÝ"
             cancelText="HỦY"
             onOk={handleSignup}
+            footer={null}
         >
             <img src="/hcmut.png" alt="logo" />
             <h1>ĐĂNG KÝ</h1>
+            <Form
+                layout="vertical"
+                onFinish={handleSignup}
+                
+           >
+                <Form.Item
+                    label="Email"
+                    name="email"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng nhập email'
+                        }
+                    ]}
+                >
+                    <Input 
+                        size="large"
+                        prefix={<MailOutlined/>}
+                        placeholder="Nhập email"
+                    />
+                </Form.Item>
+                <Form.Item
+                    label="Tên đăng nhập"
+                    name="username"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng nhập tên đăng nhập'
+                        }
+                    ]}
+                >
+                    <Input 
+                        size="large"
+                        prefix={<UserOutlined/>}
+                        placeholder="Nhập tên"
+                    />
+                </Form.Item>
+                <Form.Item
+                    label="Mật khẩu"
+                    name="password"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng nhập mật khẩu'
+                        }
+                    ]}
+                    
+                >
+                    <Input.Password 
+                        size="large"
+                        prefix={<LockOutlined/>}
+                        placeholder="Nhập mật khẩu"
+                    />
+                </Form.Item>
+             
 
-            <Input
-                prefix={<UserOutlined/>}
-                placeholder="Nhập tên đầy đủ của bạn"
-                className="input-account"
-                onChange={(e) => setData({
-                    ...data,
-                    full_name: e.target.value
-                })}
-            />
-             <Input
-                prefix={<UserOutlined/>}
-                placeholder="Nhập biệt danh của bạn"
-                className="input-account"
-                onChange={(e) => setData({
-                    ...data,
-                    nick_name: e.target.value
-                })}
-            />
+                <Form.Item
+                >
+                    <Button
+                        size="large"
+                        type="primary"
+                        htmlType="submit"
+                        
+                    >
+                        ĐĂNG KÝ
+                    </Button>
+                </Form.Item>
 
-            <Input
-                prefix={<MailOutlined/>}
-                placeholder="Nhập email của bạn"
-                className="input-account"
-                onChange={(e) => setData({
-                    ...data,
-                    email: e.target.value
-                })}
-            />
-            <Input.Password
-                prefix={<LockOutlined/>}
-                placeholder="Nhập mật khẩu của bạn"
-                className="input-account"
-                onChange={(e) => setData({
-                    ...data,
-                    password: e.target.value
-                })}
-            />
+           </Form>
            
         </Modal>
     )

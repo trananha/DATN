@@ -1,5 +1,4 @@
 import {React, memo} from "react"
-import { Tabs } from 'antd';
 import AllMovie from "./Movie/AllMovies";
 import RecommendMovies from "./Movie/RecommendMovies";
 

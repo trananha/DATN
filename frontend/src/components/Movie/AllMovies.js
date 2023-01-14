@@ -63,7 +63,7 @@ function AllMovie() {
                 <Row>
                     {
                         data.map((item, key) =>
-                        <Col xl={8} sm={12} sx={24} key={key}>
+                        <Col lg={12} xs={24} key={key}>
                             <MovieItem 
                                 name={item.name}
                                 country={item.country}

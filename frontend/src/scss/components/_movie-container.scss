@@ -13,32 +13,37 @@
     }
     .movie-wrapper {
         .movie-item {
+            border-radius: 8px;
             margin: 8px;
             transition: all 0.3s;
-            position: relative;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            img {
-                width: 100%;
-                height: 60vh;
-                object-fit: cover;
+            background-color: $color--background-trans;
+            .poster {
+                flex: 1;
+                img {
+                    object-fit: cover;
+                    width: 100%;
+                }
             }
             .movie-info {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                padding: 8px;
+                flex: 1;
+                padding: 16px;
                 display: flex;
                 flex-direction: column;
-                background-color: $color--white;
-                align-items: center;
+                justify-content: space-between;
                 transition: all 0.3s;
-                h1 {
-                    color: $color--black;
-                    font-size: 20px;
-                    margin-bottom: 0;
+                color: $color--white;
+                .desc {
+                    display: flex;
+                    flex-direction: column;
+                    h1 {
+                        color: $color--secondary;
+                        font-size: 28px;
+                        text-transform: uppercase;
+                        margin-bottom: 0;
+                    }
+                    
+
                 }
                 .action {
                     display: flex;
@@ -55,10 +60,6 @@
                    
                 }
             }
-        }
-        .movie-item:hover {
-            transform: scale(1.1);
-
         }
     }
     .show-more {

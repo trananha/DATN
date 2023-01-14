@@ -39,9 +39,12 @@
     line-height: 48px;
     font-weight: 700;
 }
-
+.ant-btn {
+    border-radius: 4px;
+    min-width: 90px;
+}
 .ant-btn:hover, .ant-btn:focus {
-    color: $color--button;
+    //color: $color--button;
     border-color: $color--button;
 }
 
@@ -50,6 +53,7 @@
     background: $color--button;
     color: $color--white;
     transition: all 0.3s;
+   
 }
 .ant-btn-primary:hover {
     background-color: rgba($color--button, 0.8);
@@ -90,8 +94,8 @@
 }
 
 .name-title {
-    color: $color--white;
-    border-bottom: 1px solid $color--white;
+    color: $color--secondary;
+    border-bottom: 1px solid $color--secondary;
     font-size: 28px;
 }
 
@@ -120,5 +124,5 @@ a:hover {
     margin-left: 8px;
 }
 .ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected {
-    background-color: $color--tag;
+    background-color: $color--secondary-trans;
 }
