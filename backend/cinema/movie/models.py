@@ -102,11 +102,11 @@ class MovieCategory(models.Model):
         blank=True,
     )
 
-    category = models.ForeignKey(
+    tag = models.ForeignKey(
         to=Category,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='moviecategory_fk_category',
+        related_name='moviecategory_fk_tag',
         db_column='category_id',
         db_constraint=False,
         null=True,
@@ -115,11 +115,11 @@ class MovieCategory(models.Model):
 
     class Meta:
         unique_together = (
-            ('movie', 'category',),
+            ('movie', 'tag',),
         )
 
     def __str__(self):
-        return f'{self.movie} + {self.category}'
+        return f'{self.movie} + {self.tag}'
 
 
 class MovieActor(models.Model):
@@ -151,41 +151,12 @@ class MovieActor(models.Model):
         )
 
 
-class MovieRecommend(models.Model):
+class MovieUser(models.Model):
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='movierecommend_fk_movie',
-        db_column='movie_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
-
-    user = models.ForeignKey(
-        to=User,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='movierecommend_fk_user',
-        db_column='user_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
-
-    class Meta:
-        unique_together = (
-            ('movie', 'user',),
-        )
-
-
-class MovieRating(models.Model):
-    movie = models.ForeignKey(
-        to=Movie,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='movierating_fk_movie',
+        related_name='movieuser_fk_movie',
         db_column='movie_id',
         db_constraint=False,
         null=False,
@@ -196,48 +167,7 @@ class MovieRating(models.Model):
         to=User,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='movierating_fk_user',
-        db_column='user_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
-
-    point = models.IntegerField(
-        default=0,
-        null=False,
-        blank=False,
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-    )
-
-    class Meta:
-        unique_together = (
-            ('movie', 'user',),
-        )
-
-    def __str__(self):
-        return f'{self.user} -> ({self.point}) {self.movie.name}'
-
-class MovieSpecialAttribute(models.Model):
-    movie = models.ForeignKey(
-        to=Movie,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='moviespecialattribute_fk_movie',
-        db_column='movie_id',
-        db_constraint=False,
-        null=False,
-        blank=False,
-    )
-
-    user = models.ForeignKey(
-        to=User,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='moviespecialattribute_fk_user',
+        related_name='movieuser_fk_user',
         db_column='user_id',
         db_constraint=False,
         null=True,
@@ -255,6 +185,21 @@ class MovieSpecialAttribute(models.Model):
         null=False,
         blank=False,
     )
+    
+    point = models.IntegerField(
+        default=0,
+        null=True,
+        blank=True,
+    )
+
+    recommend = models.TextField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
 
     class Meta:
         unique_together = (
@@ -262,4 +207,4 @@ class MovieSpecialAttribute(models.Model):
         )
 
     def __str__(self):
-        return f'{self.user} -> {self.movie} - saved: {self.saved} - hidden: {self.hidden}'
+        return f'{self.user} -> {self.movie}\n- saved: {self.saved} - hidden: {self.hidden} - point: {self.point}'
