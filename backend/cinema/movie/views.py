@@ -14,59 +14,57 @@ from utils.messages import (
 from utils.format_output import *
 from category.serializers import CategorySerializer
 
-from .models import Movie, MovieRating, MovieSpecialAttribute, MovieCategory
-from .serializers import MovieSerializer, MovieRatingSerializer, MovieSpecialAttributeSerializer
+from .models import Movie, MovieUser, MovieCategory
+from .serializers import MovieSerializer, MovieUserSerializer
+
+
+def detail_movie(data, user):
+    if user.is_authenticated:
+        for movie in data:
+            movie_user = MovieUser.objects.filter(
+                movie=movie['id'],
+                user=user,
+            )
+
+            if movie_user.exists():
+                movie_user = movie_user.first()
+
+                movie['saved'] = movie_user.saved
+                movie['hidden'] = movie_user.hidden
+                movie['user_rating'] = movie_user.point
+
+    else:
+        for movie in data:
+            movie['saved'] = False
+            movie['hidden'] = False
+            movie['user_rating'] = 0
+
+    return data
 
 
 @api_view(['GET'])
 @json_response
 def get_showing_movies(request):
-    movies = Movie.objects.filter(
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
         publish_date__lte=datetime.datetime.now(),
     )
 
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
     user = request.user
 
-    data = []
-    for movie in movies:
-        movie_data = MovieSerializer(
-            instance=movie,
-            many=False,
-        ).data
-
-        movie_data['id'] = str(movie_data['id'])
-
-        movie_tags = MovieCategory.objects.filter(
-            movie=movie,
-        )
-
-        movie_data['tags'] = []
-        for movie_tag in movie_tags:
-            tag = movie_tag.category
-
-            movie_data['tags'].append(
-                CategorySerializer(
-                    instance=tag,
-                    many=False,
-                ).data
-            )
-
-        if user.is_authenticated and MovieSpecialAttribute.objects.filter(
-            user=user,
-            movie=movie,
-        ).exists():
-            movie_saved_hidden = MovieSpecialAttribute.objects.get(
-                user=user,
-                movie=movie,
-            )
-
-            movie_data['saved'] = movie_saved_hidden.saved
-            movie_data['hidden'] = movie_saved_hidden.hidden
-        else:
-            movie_data['saved'] = False
-            movie_data['hidden'] = False
-
-        data.append(movie_data)
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
 
     return data
 
@@ -106,71 +104,34 @@ def get_detail_movie(request):
 
     movie_id = data.pop("movie_id", None)
     movie_id = int(movie_id)
-
-    try:
-        movie = Movie.objects.get(id=movie_id)
-    except Movie.DoesNotExist:
-        raise ValidationError(MOVIE_NOT_EXIST)
-
-    data = MovieSerializer(
-        instance=movie,
-        many=False,
-    ).data
-
-    data['id'] = str(data['id'])
-
-    movie_tags = MovieCategory.objects.filter(
-        movie=movie,
+    
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie_id,
     )
 
-    data['tags'] = []
-    for movie_tag in movie_tags:
-        tag = movie_tag.category
-
-        data['tags'].append(
-            CategorySerializer(
-                instance=tag,
-                many=False,
-            ).data
+    if not movies.exists():
+        raise ValidationError(
+            message=MOVIE_NOT_EXIST
         )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
 
     user = request.user
 
-    if user.is_authenticated:
-        if MovieSpecialAttribute.objects.filter(
-            user=user,
-            movie=movie,
-        ).exists():
-            movie_saved_hidden = MovieSpecialAttribute.objects.get(
-                user=user,
-                movie=movie,
-            )
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
 
-            data['saved'] = movie_saved_hidden.saved
-            data['hidden'] = movie_saved_hidden.hidden
-        else:
-            data['saved'] = False
-            data['hidden'] = False
-
-        if MovieRating.objects.filter(
-            user=user,
-            movie=movie,
-        ).exists():
-            movie_rating = MovieRating.objects.get(
-                user=user,
-                movie=movie,
-            )
-
-            data['user_rating'] = movie_rating.point
-        else:
-            data['user_rating'] = 0
-
-    else:
-        data['saved'] = False
-        data['hidden'] = False
-        data['user_rating'] = 0
-
-    return data
+    return data[0]
 
 
 @api_view(['POST'])
@@ -188,20 +149,49 @@ def rate_movie(request):
 
     movie_id = data.get('movie_id', None)
     movie_id = int(movie_id)
-    movie = Movie.get_by_id(id=movie_id)
 
-    try:
-        rating = MovieRating.objects.get(
-            movie=movie,
-            user=user,
+    movie = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie_id,
+    )
+
+    if not movie.exists():
+        raise ValidationError(
+            message=MOVIE_NOT_EXIST
         )
 
-    except MovieRating.DoesNotExist:
-        rating = MovieRating.objects.create(
-            movie=movie,
-            user=user,
-            point=point,
-        )
+    movie = movie[0]
+
+    rating = MovieUser.objects.filter(
+        movie=movie,
+        user=user,
+    )
+
+    if rating.exists() and rating[0].point > 0:
+        rating = rating[0]
+
+        movie_rating = movie.rating
+        num_rating = movie.num_rating
+
+        movie.rating = (movie_rating*num_rating-rating.point+point)/num_rating
+        movie.save()
+
+        rating.point = point
+        rating.save()
+
+    else:
+        if rating.exists() and rating[0].point == 0:
+            rating = rating[0]
+        else:
+            rating = MovieUser.objects.create(
+                movie=movie,
+                user=user,
+                point=point,
+            )
 
         num_of_rating = movie.num_rating
         num_of_rating = num_of_rating+1
@@ -219,29 +209,19 @@ def rate_movie(request):
 
         movie.save()
 
-        return MovieRatingSerializer(
-            instance=rating,
-            many=False,
-        ).data
+        rating.point = point
+        rating.save()
 
-    rating = MovieRating.objects.get(
-        movie=movie,
-        user=user,
-    )
-
-    movie_rating = movie.rating
-    num_rating = movie.num_rating
-
-    movie.rating = (movie_rating*num_rating-rating.point+point)/num_rating
-    movie.save()
-
-    rating.point = point
-    rating.save()
-
-    return MovieRatingSerializer(
-        instance=rating,
+    data = MovieSerializer(
+        instance=movie,
         many=False,
     ).data
+
+    data['saved'] = rating.saved
+    data['hidden'] = rating.hidden
+    data['user_rating'] = rating.point
+
+    return data
 
 
 @api_view(['POST'])
@@ -278,97 +258,59 @@ def create_movies(request):
 def save_movie(request):
     user = request.user
 
-    if user.is_authenticated:
-        data = request.data.copy()
-
-        movie_id = data.get('movie_id', None)
-        movie_id = int(movie_id)
-        movie = Movie.get_by_id(id=movie_id)
-
-        try:
-            movie_saved = MovieSpecialAttribute.objects.get(
-                user=user,
-                movie=movie,
-            )
-
-            data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            if movie_saved.saved == True:
-                movie_saved.saved = False
-                movie_saved.save()
-                data['saved'] = False
-                data['hidden'] = movie_saved.hidden
-            else:
-                movie_saved.saved = True
-                movie_saved.save()
-                data['saved'] = True
-                data['hidden'] = movie_saved.hidden
-
-            data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            data['id'] = str(data['id'])
-
-            movie_tags = MovieCategory.objects.filter(
-                movie=movie,
-            )
-
-            data['tags'] = []
-            for movie_tag in movie_tags:
-                tag = movie_tag.category
-
-                data['tags'].append(
-                    CategorySerializer(
-                        instance=tag,
-                        many=False,
-                    ).data
-                )
-
-            user = request.user
-
-            if user.is_authenticated and MovieSpecialAttribute.objects.filter(
-                user=user,
-                movie=movie,
-            ).exists():
-                movie_saved_hidden = MovieSpecialAttribute.objects.get(
-                    user=user,
-                    movie=movie,
-                )
-
-                data['saved'] = movie_saved_hidden.saved
-                data['hidden'] = movie_saved_hidden.hidden
-            else:
-                data['saved'] = False
-                data['hidden'] = False
-
-            return data
-
-        except MovieSpecialAttribute.DoesNotExist:
-            movie_saved = MovieSpecialAttribute.objects.create(
-                user=user,
-                movie=movie,
-                saved=True,
-            )
-
-            data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            data['saved'] = True
-            data['hidden'] = False
-
-            return MovieSpecialAttributeSerializer(
-                instance=movie_saved,
-                many=False,
-            ).data
-    else:
+    if not user.is_authenticated:
         raise ValidationError(PLEASE_LOGIN)
+
+    data = request.data.copy()
+
+    movie_id = data.get('movie_id', None)
+    movie_id = int(movie_id)
+
+    movie = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie_id,
+    )
+
+    if not movie.exists():
+        raise ValidationError(
+            message=MOVIE_NOT_EXIST
+        )
+
+    movie = movie[0]
+
+    data = MovieSerializer(
+        instance=movie,
+        many=False,
+    ).data
+
+    movie_user = MovieUser.objects.filter(
+        movie=movie,
+        user=user,
+    )
+
+    if movie_user.exists():
+        movie_user = movie_user[0]
+
+        movie_user.saved = False if movie_user.saved == True else True
+
+        movie_user.save()
+
+    else:
+        movie_user = MovieUser.objects.create(
+            user=user,
+            movie=movie,
+            saved=True,
+        )
+
+    data['saved'] = movie_user.saved
+    data['hidden'] = movie_user.hidden
+    data['user_rating'] = movie_user.point
+
+    return data
 
 
 @api_view(['GET'])
@@ -376,41 +318,37 @@ def save_movie(request):
 def get_saved_movie(request):
     user = request.user
 
-    movies_saved = MovieSpecialAttribute.objects.filter(
-        user=user,
-        saved=True,
+    if not user.is_authenticated:
+        raise ValidationError(PLEASE_LOGIN)
+
+    movies_saved = list(
+        MovieUser.objects.filter(
+            user=user,
+            saved=True,
+        ).values_list(
+            'movie__id',
+            flat=True,
+        )
     )
 
-    data = []
-    for movie_saved in movies_saved:
-        movie_data = MovieSpecialAttributeSerializer(
-            instance=movie_saved,
-            many=False,
-        ).data
+    movie = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id__in=movies_saved,
+    )
 
-        movie = movie_saved.movie
+    movie_data = MovieSerializer(
+        instance=movie,
+        many=True,
+    ).data
 
-        movie_data['movie'] = MovieSerializer(
-            instance=movie,
-            many=False,
-        ).data
-
-        movie_tags = MovieCategory.objects.filter(
-            movie=movie,
-        )
-
-        movie_data['movie']['tags'] = []
-        for movie_tag in movie_tags:
-            tag = movie_tag.category
-
-            movie_data['movie']['tags'].append(
-                CategorySerializer(
-                    instance=tag,
-                    many=False,
-                ).data
-            )
-
-        data.append(movie_data)
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
 
     return data
 
@@ -420,88 +358,59 @@ def get_saved_movie(request):
 def hide_movie(request):
     user = request.user
 
-    if user.is_authenticated:
-        data = request.data.copy()
-
-        movie_id = data.get('movie_id', None)
-        movie_id = int(movie_id)
-        movie = Movie.get_by_id(id=movie_id)
-
-        try:
-            movie_hidden = MovieSpecialAttribute.objects.get(
-                user=user,
-                movie=movie,
-            )
-
-            data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            data['id'] = str(data['id'])
-
-            movie_tags = MovieCategory.objects.filter(
-                movie=movie,
-            )
-
-            data['tags'] = []
-            for movie_tag in movie_tags:
-                tag = movie_tag.category
-
-                data['tags'].append(
-                    CategorySerializer(
-                        instance=tag,
-                        many=False,
-                    ).data
-                )
-
-            if movie_hidden.hidden == True:
-                movie_hidden.hidden = False
-                movie_hidden.save()
-                data['hidden'] = False
-                data['saved'] = movie_hidden.saved
-            else:
-                movie_hidden.hidden = True
-                movie_hidden.save()
-                data['saved'] = movie_hidden.saved
-                data['hidden'] = True
-
-            return data
-        except MovieSpecialAttribute.DoesNotExist:
-            movie_save = MovieSpecialAttribute.objects.create(
-                user=user,
-                movie=movie,
-                hidden=True,
-            )
-
-            data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            data['id'] = str(data['id'])
-
-            movie_tags = MovieCategory.objects.filter(
-                movie=movie,
-            )
-
-            data['tags'] = []
-            for movie_tag in movie_tags:
-                tag = movie_tag.category
-
-                data['tags'].append(
-                    CategorySerializer(
-                        instance=tag,
-                        many=False,
-                    ).data
-                )
-
-            data['hidden'] = True
-            data['saved'] = False
-
-            return data
-    else:
+    if not user.is_authenticated:
         raise ValidationError(PLEASE_LOGIN)
+
+    data = request.data.copy()
+
+    movie_id = data.get('movie_id', None)
+    movie_id = int(movie_id)
+
+    movie = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie_id,
+    )
+
+    if not movie.exists():
+        raise ValidationError(
+            message=MOVIE_NOT_EXIST
+        )
+
+    movie = movie[0]
+
+    data = MovieSerializer(
+        instance=movie,
+        many=False,
+    ).data
+
+    movie_user = MovieUser.objects.filter(
+        movie=movie,
+        user=user,
+    )
+
+    if movie_user.exists():
+        movie_user = movie_user[0]
+
+        movie_user.hidden = False if movie_user.hidden == True else True
+
+        movie_user.save()
+
+    else:
+        movie_user = MovieUser.objects.create(
+            user=user,
+            movie=movie,
+            hidden=True,
+        )
+
+    data['saved'] = movie_user.saved
+    data['hidden'] = movie_user.hidden
+    data['user_rating'] = movie_user.point
+
+    return data
 
 
 @api_view(['GET'])
@@ -510,7 +419,7 @@ def get_recommend_movies(request):
     user = request.user
 
     if user.is_authenticated:
-        data = MovieRating.objects.all().values_list(
+        data = MovieUser.objects.all().values_list(
             'user_id',
             'movie_id',
             'point'
