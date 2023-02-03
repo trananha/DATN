@@ -12,13 +12,14 @@
     z-index: 5;
     right: 0;
     left: 0;
-    background: $color--background-trans;
     color: $color--white;
+    background: rgba($color--black, 0.2);
+    border-bottom: 1px solid $color--primary;
     .search-panel {
         border-radius: 50%;
         width: 40%;
        .ant-input-affix-wrapper, input {
-            background-color: $color--primary;
+            background-color: transparent;
         }
         input {
             color: $color--white;
@@ -61,7 +62,8 @@
 }
 .ant-dropdown {
     .ant-dropdown-menu {
-        background-color: $color--secondary;
+        background: rgba($color--black, 0.7);
+        border: 1px solid $color--primary;
         padding: 8px;
         .ant-dropdown-menu-item {
             height: 50px;

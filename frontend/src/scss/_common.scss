@@ -40,7 +40,6 @@
     font-weight: 700;
 }
 .ant-btn {
-    border-radius: 4px;
     min-width: 90px;
 }
 .ant-btn:hover, .ant-btn:focus {
@@ -76,21 +75,38 @@
 // }
 
 
-.box-shadow {
-    
+.border {
+    border: 1px solid $color--primary;
 }
-.btn {
-    border-radius: 4px;
+.ant-btn-primary {
     background-color: $color--button;
     color: $color--white;
     border: none;
     transition: all 0.3s;
-    padding: 8px 16px;
+    border-radius: 4px;
+    padding: 4px 16px;
     min-width: 90px;
 }
-.btn:hover {
-    color: $color--button;
-    background-color: rgba($color--button, 0.5);
+
+.ant-btn-secondary {
+    padding: 4px 16px;
+    min-width: 90px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    background-color: transparent;
+    border: 1px solid $color--white;
+    color: $color--white;
+}
+
+// .btn:hover {
+//     color: $color--button;
+//     background-color: rgba($color--button, 0.5);
+// }
+.ant-btn-secondary:hover{
+    background-color: transparent;
+    border: 1px solid $color--white;
+    color: $color--white;
+    opacity: 0.6;
 }
 
 .name-title {
@@ -124,5 +140,7 @@ a:hover {
     margin-left: 8px;
 }
 .ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected {
-    background-color: $color--secondary-trans;
+    background-color: rgba($color--black, 0.2);
+    border: 1px solid $color--primary;
+
 }

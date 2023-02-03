@@ -3,10 +3,11 @@ import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
-import { notification, Tag } from "antd";
+import { notification, Tag, Tooltip,Button } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import CommentComp from "./Comment";
 import ShowtimeMovie from "./Showtimes/ShowtimeMovie";
+import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
 
 const fakeTags = [
     'Hành động',
@@ -96,18 +97,23 @@ function MovieDetailComp() {
                 <div className="poster">
                     <img src="/poster.jpg" alt="pic" className="box-shadow"/>
                     <div className="action">
-                        <button 
-                            className="btn box-shadow"
-                            onClick={handleSave}
-                        >
-                            {movie.saved? "Đã quan tâm" : "Quan tâm"}
-                        </button>
-                        <button 
-                            className="hide-movie btn box-shadow"
-                            onClick={handleHide}
-                        >
-                            {movie.hidden? "Đã ẩn phim" : "Ẩn phim"}
-                        </button>
+                        <Tooltip title="Lưu phim vào danh sách quan tâm">
+                            <div 
+                                onClick={handleSave}
+                            >
+                                {movie.saved? <HeartFilled/> : <HeartOutlined/>}
+                            </div>
+
+                        </Tooltip>
+                        <Tooltip title="Ẩn phim">
+                            <div 
+                                className="hide-movie"
+                                onClick={handleHide}
+                            >
+                                {movie.hidden? <EyeInvisibleOutlined/> : <EyeOutlined/>}
+                            </div>
+
+                        </Tooltip>
                         <HideModal
                             onClose={handleHideClose}
                             isModalVisible={isHideModalVisible}
@@ -117,31 +123,10 @@ function MovieDetailComp() {
                     </div>
                 </div>
                 
-                <div className="desc box-shadow">
-                    <div className="title">
-                        <span>{movie.name || "No data"}</span>
-                        <div>
-                            <button className="btn">ĐẶT VÉ</button>
-                            <button 
-                                className="btn rate-btn"
-                                onClick={handleRate}
-                            >
-                                ĐÁNH GIÁ
-                            </button>
-                        </div>
-                        
-                        <RateModal
-                            onClose={handleRateClose}
-                            isModalVisible={isRateModalVisible}
-                            id={id}
-                            getDetail={getDetail}
-                        />
-
-                        
-                    </div>
-                    <div className="sub-info">
-                        <div className="detail">
-                            <h1>Thông tin chung</h1>
+                <div className="desc border">
+                    
+                    <div className="detail">
+                        <div className="title">{movie.name || "No data"}</div>
                             <div className="desc-item">
                                 Ngày công chiếu: <span className="value">{movie.publish_date || "No data"}</span>
                             </div>
@@ -158,6 +143,13 @@ function MovieDetailComp() {
                                 Đánh giá: <span className="value">{movie.rating || "No data"} / 10 ({movie.num_rating || "No data"})</span>
                             </div>
                             <div className="desc-item">
+                                <span className="tags">Tags:</span>  
+                                { //movie.tags?
+                                    fakeTags.map((item, key) => <Tag color='#643d75' key={key}>{item.toUpperCase()}</Tag>)
+                                    // : <></>
+                                }
+                            </div>
+                            <div className="desc-item">
                                 Diễn viên: <span className="value">Vladilena Milize, Shinei Nouzen, Anju Emma</span>
                             </div>
                             <div className="desc-item">
@@ -172,18 +164,29 @@ function MovieDetailComp() {
                                 </div>
                             : <></>
                             }
-                        </div>
-                        <div className="story">
-                            <h1>Nội dung phim</h1>
-                            {movie.description || "No data"}
-                        </div>
+                            <div className="desc-item">
+                                <div>Nội dung:</div>
+                                <span className="value story">{movie.description || "No data"}</span>
+                            </div>
                     </div>
-                    <div className="tags">
-                        { movie.tags?
-                            movie.tags.map((item, key) => <Tag color={'#e9b738'} key={key}>{item.name.toUpperCase()}</Tag>)
-                            : <></>
-                        }
+                    <div className="action-btn">
+                        <Button type="primary">ĐẶT VÉ</Button>
+                        <Button 
+                            type="secondary"
+                            className="rate-btn"
+                            onClick={handleRate}
+                        >
+                            ĐÁNH GIÁ
+                        </Button>
                     </div>
+                        
+                        <RateModal
+                            onClose={handleRateClose}
+                            isModalVisible={isRateModalVisible}
+                            id={id}
+                            getDetail={getDetail}
+                        />
+                    
 
                     
                 </div>

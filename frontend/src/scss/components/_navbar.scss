@@ -6,11 +6,8 @@
 }
 .navbar {
     z-index: 12;
-    li {
-        border-radius: 4px;
-    }
     .ant-menu-item-selected {
-        background-color: $color--secondary-trans;
+        background-color: $color--secondary;
     }
     .ant-menu-title-content {
         font-size: 16px;

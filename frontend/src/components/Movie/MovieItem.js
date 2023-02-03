@@ -16,11 +16,16 @@ function MovieItem(props) {
                 <div className="desc">
 
                     <h1>{props.name}</h1>
-                    <span>Quốc gia: {props.country}</span>
-                    <span>Đạo diễn: {props.director}</span>
-                    <span>Nội dung: Lorem ipsum dolor sit amet, consectetur adipisicing elit.Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    <span>
+                        <span>Quốc gia: </span> {props.country}
                     </span>
+                    <span>
+                        <span>Thời lượng: </span> {props.duration} phút
+                    </span>
+                    <span>
+                        <span>Nội dung: </span> {props.description}
+                    </span>
+                   
                 </div>
                 <div className="action">
                     <Button
@@ -31,7 +36,7 @@ function MovieItem(props) {
                     </Button>
                     <Button
                         type="secondary"
-                        className="booking-button"
+                        className="booking-button btn-secondary"
                     >
                         Đặt vé
                     </Button>

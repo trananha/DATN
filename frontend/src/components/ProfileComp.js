@@ -4,6 +4,7 @@ import ChangeProfile from "./Modal/ChangeProfile";
 import { getProfile } from "../services/GetProfileService";
 import { UserContext } from "./UserProvider";
 import { UserOutlined } from "@ant-design/icons";
+import { parsePath } from "react-router-dom";
 function ProfileComp(props) {
     const {user} = useContext(UserContext);
     const token = user.token
@@ -30,13 +31,41 @@ function ProfileComp(props) {
         <div className="main-content">
             <div className="name-title">THÔNG TIN TÀI KHOẢN</div>
             <div className="profile-wrapper">
-                <div className="box-shadow main-info">
-                    <div className="avatar">
-                        <Avatar size={140} icon={<UserOutlined />} />
-                        <button className="btn">Thay đổi ảnh</button>
-                        <h1>{profile.nickname || "No data"}</h1>
+                <div className="avatar border">
+                    <Avatar size={140} icon={<UserOutlined />} />
+                    <Button type="secondary">THAY ĐỔI ẢNH</Button>
+                    <h1>{profile.nickname || "No data"}</h1>
+                    <div className="number">
+                        <div className="number-item">
+                            <div>Cấp độ</div>
+                            <span className="count">8</span>
+                        </div>
+                        <div className="number-item">
+                            <div>Tiêu dùng</div>
+                            <span className="count">1000000</span>
+                        </div>
+                        <div className="number-item">
+                            <div>Điểm</div>
+                            <span className="count">8</span>
+                        </div>
+                        
                     </div>
-                    <div className="user-info">
+                     <div className="action">
+                        <Button 
+                            onClick={() => setIsChangeProfileModalVisible(true)}
+                            type="primary"
+                        >SỬA THÔNG TIN</Button>
+                        <Button type="secondary">ĐỔI MẬT KHẨU</Button>
+                    </div>
+                        <ChangeProfile
+                            onClose={handleChangeProfileClose}
+                            isModalVisible={isChangeProfileModalVisible}
+                        />
+
+                </div>
+                <div className="box-shadow main-info">
+                    
+                    <div className="user-info border">
                         <Descriptions 
                             title="Thông tin người dùng"
                         >
@@ -52,17 +81,12 @@ function ProfileComp(props) {
                         
                             
                         </Descriptions>
-                        <div className="action">
-                            <button 
-                                onClick={() => setIsChangeProfileModalVisible(true)}
-                                className="btn"
-                            >Sửa thông tin</button>
-                            <button className="btn">Đổi mật khẩu</button>
-                        </div>
-                        <ChangeProfile
-                            onClose={handleChangeProfileClose}
-                            isModalVisible={isChangeProfileModalVisible}
-                        />
+                    </div>
+                    
+                    <div className="history border">
+                        <h1>Miêu tả</h1>
+                        <span>Không có miêu tả</span>
+                        
                     </div>
                 </div>
                 

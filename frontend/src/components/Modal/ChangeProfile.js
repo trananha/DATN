@@ -31,7 +31,7 @@ function ChangeProfile(props) {
     
         <Modal
             centered
-            className="hide-modal"
+            className="form"
             open={props.isModalVisible}
             onCancel={props.onClose}
             width={600}

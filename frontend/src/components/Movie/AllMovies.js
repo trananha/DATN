@@ -67,7 +67,8 @@ function AllMovie() {
                             <MovieItem 
                                 name={item.name}
                                 country={item.country}
-                                director={item.director}
+                                duration={item.duration}
+                                description={item.description}
                                 id={item.id}
                                 isSaved={item.isSaved}
                             />

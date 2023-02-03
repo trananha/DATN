@@ -1,34 +1,48 @@
 .movie-detail {
+    color: $color--white;
     .main-info {
         display: flex;
         img {
-            height: 500px;
+            height: 580px;
+            border-radius: 12px;
         }
         .action {
-            margin-top: 20px;
+            margin-top: 12px;
             display: flex;
             justify-content: center;
-            button {
-                margin: 4px;
-            }
-            .hide-movie {
-                background-color: rgba($color--button, 0.5);
+            div {
+                display: flex;
+                justify-content: center;
+                background-color: $color--primary;
+                border-radius: 50%;
+                margin-left: 16px;
+                padding: 8px;
+                font-size: 20px;
             }
         }
         .desc {
+            background-color: $color--background;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             flex: 1;
             margin-left: 24px;
-            .sub-info {
+            padding: 24px;
+            font-size: 18px;
+            .detail {
                 display: flex;
+                flex-direction: column;
                 .desc-item {
-                    margin-bottom: 8px;
+                    margin-bottom: 4px;
+                    .tags {
+                        padding-right: 8px;
+                    }
                 }
             }
             .title {
+                text-transform: uppercase;
                 font-weight: 600;
-                font-size: 20px;
+                font-size: 28px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -38,45 +52,21 @@
                 }
             }
             .detail {
-                color: $color--gray;
+                color: $color--secondary;
                 .value {
-                    color: $color--black;
+                    color: $color--white;
                 }
             }
-            .detail, .story {
+            .detail {
                 flex: 1;
                 
             }
             .story {
-                margin-left: 16px;
                 text-align: justify;
-                font-size: 14px;
-                background-color: $color--primary;
-                color: $color--white;
             }
 
             .title, .detail, .story {
-                padding: 16px;
-            }
-            h1 {
-                font-size: 24px;
-                font-weight: 600;
-            }
-            .story h1 {
-                color: $color--white;
-            }
-            .tags {
-                margin-top: 20px;
-                padding: 16px;
-                button {
-                    border: none;
-                    outline: none;
-                    padding: 4px 8px;
-                    //background-color: $color--secondary;
-                    color: $color--black;
-                    margin-right: 8px;
-                    margin-top: 4px;
-                }
+                padding-bottom: 16px;
             }
             .booking-number {
                 justify-self: flex-end;
@@ -84,6 +74,13 @@
                 margin-top: 24px;
                 background-color: $color--white;
                 padding: 8px 16px;
+            }
+
+
+            .action-btn {
+                .rate-btn {
+                    margin-left: 16px;
+                }
             }
         }
         
@@ -96,6 +93,7 @@
         display: flex;
         justify-content: center;
         padding-top: 34px;
+        background-color: $color--background;
     }
 }
 .hide-modal {
