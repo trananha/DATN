@@ -7,6 +7,8 @@ import { notification, Tag, Tooltip,Button } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import CommentComp from "./Comment";
 import ShowtimeMovie from "./Showtimes/ShowtimeMovie";
+import { useNavigate } from "react-router-dom";
+import routeConstants from "../utils/routeConstants";
 import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
 
 const fakeTags = [
@@ -21,7 +23,7 @@ const fakeTags = [
 
 function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));
-
+    const navigate = useNavigate();
 
     const [movie, setMovie] = useState({});
     const movieID = useLocation().search;
@@ -36,6 +38,10 @@ function MovieDetailComp() {
     const handleHideClose = useCallback(() => {
         setHideModalVisible(false);
     }, [])
+
+    const handleBookTicket = () => {
+        navigate(routeConstants.BOOKTICKET_ROUTE+ `?id=${id}`, {replace: false})
+    }
 
 
     const handleSave = () => {
@@ -170,7 +176,9 @@ function MovieDetailComp() {
                             </div>
                     </div>
                     <div className="action-btn">
-                        <Button type="primary">ĐẶT VÉ</Button>
+                        <Button 
+                            onClick={handleBookTicket}
+                            type="primary">ĐẶT VÉ</Button>
                         <Button 
                             type="secondary"
                             className="rate-btn"
@@ -191,7 +199,6 @@ function MovieDetailComp() {
                     
                 </div>
             </div>
-            <ShowtimeMovie/>
             <CommentComp id={id}/>
 
         </div>

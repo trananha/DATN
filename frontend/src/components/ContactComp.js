@@ -11,6 +11,7 @@ import { Button, Form, Input } from 'antd'
 
 
 function ContactComp() {
+    
     const socials = [
         {
             name: 'Twitter',
@@ -44,7 +45,7 @@ function ContactComp() {
                 <Form
                     name="basic"
                     labelCol={{span: 4}}
-                    className="form-contact"
+                    className="form-contact form"
                 >
                     <Form.Item
                         label="Họ và tên"
@@ -56,7 +57,9 @@ function ContactComp() {
                             }
                         ]}
                     >
-                        <Input/>
+                        <Input
+                            placeholder="Nhập họ tên"
+                        />
                     </Form.Item>
 
                     <Form.Item
@@ -69,7 +72,9 @@ function ContactComp() {
                             }
                         ]}
                     >
-                        <Input/>
+                        <Input
+                            placeholder="Nhập email"
+                        />
                     </Form.Item>
 
                     <Form.Item
@@ -82,7 +87,9 @@ function ContactComp() {
                             }
                         ]}
                     >
-                        <Input/>
+                        <Input
+                            placeholder="Nhập chủ đề"
+                        />
                     </Form.Item>
             
             
@@ -97,7 +104,9 @@ function ContactComp() {
                             }
                         ]}
                     >
-                        <Input.TextArea/>
+                        <Input.TextArea
+                            placeholder="Nhập nội dung"
+                        />
                     </Form.Item>
                     <Form.Item
                         wrapperCol={{offset: 4, span: 16}}

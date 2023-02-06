@@ -4,7 +4,7 @@ import MovieDetail from './views/MovieDetail';
 import ListBranches from './views/ListBranches';
 import Profile from './views/Profile';
 import Contact from './views/Contact';
-
+import Booking from './views/Booking';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import routeConstants from "./utils/routeConstants";
 import Movies from './views/Movies';
@@ -26,6 +26,7 @@ function App() {
         <Route path={routeConstants.BRANCH_ROUTE} element={<ListBranches/>}/>
         <Route path={routeConstants.CONTACT_ROUTE} element={<Contact/>}/>
         <Route path={routeConstants.MOVIE_ROUTE} element={<Movies/>}/>
+        <Route path={routeConstants.BOOKTICKET_ROUTE} element={<Booking/>}/>
 
         <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={<ManageMovie/>}/>
       </Routes>

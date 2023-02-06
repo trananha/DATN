@@ -24,10 +24,11 @@
         .ant-input-status-error.ant-input, .ant-input-status-error.ant-input:hover {
             background: transparent;
         }
-        input {
+        input, textarea {
             color: $color--white;
-            margin-left: 8px;
+            //margin-left: 8px;
             border: 1px solid $color--primary;
+            background-color: transparent;
         }
         label {
             color: $color--secondary;

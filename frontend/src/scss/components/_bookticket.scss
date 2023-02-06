@@ -1,0 +1,69 @@
+.book-ticket {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    .name-title {
+        text-transform: uppercase;
+    }
+    .step-content {
+        flex: 1;
+        margin-top: 24px;
+        //overflow: scroll;
+
+
+        .step-1 {
+            display: flex;
+            img {
+                height: 480px;
+                border-radius: 12px;
+            }
+            .showtime {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                .list-showtime {
+                    background-color: $color--background;
+                    flex: 1;
+                }
+            }
+        }
+    }
+
+    .ant-steps {
+        padding: 12px;
+        .ant-steps-item {
+
+            .ant-steps-item-title, .ant-steps-item-description {
+                color: white;
+            }
+          
+        }
+        .ant-steps-item-finish .ant-steps-item-icon {
+            background-color: $color--button;
+            border-color: $color--button;
+        }
+        .ant-steps-item-finish .ant-steps-item-icon > .ant-steps-icon {
+            color: white;
+        }
+        .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-icon {
+            background-color: $color--button;
+            border: none;
+        }
+
+
+        .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title,
+        .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+            color: $color--secondary;
+        }
+        .ant-steps-item-wait .ant-steps-item-icon {
+            background-color: transparent;
+            border-color: $color--secondary;
+        }
+        .ant-steps-item-wait .ant-steps-item-icon > .ant-steps-icon {
+            color: $color--secondary;
+        }
+    }
+    .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after {
+        background-color: $color--primary;
+    }
+}

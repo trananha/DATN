@@ -33,10 +33,10 @@ function Login(props) {
     return (
         <Modal
             centered
-            className="login-modal form"
+            className="login-modal"
             open={props.isModalVisible}
             onCancel={props.onClose}
-            width={360}
+            width={400}
             okText="ĐĂNG NHẬP"
             cancelText="HỦY"
             onOk={handleLogin}
