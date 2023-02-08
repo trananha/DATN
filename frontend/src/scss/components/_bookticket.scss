@@ -14,16 +14,61 @@
         .step-1 {
             display: flex;
             img {
-                height: 480px;
+                width: 100%;
                 border-radius: 12px;
             }
             .showtime {
                 flex: 1;
                 display: flex;
                 flex-direction: column;
+                .filter {
+                    display: flex;
+                    align-items: center;
+                    .select-date {
+                        margin: 0 4px;
+                    }
+                }
                 .list-showtime {
+                    margin-top: 12px;
                     background-color: $color--background;
                     flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 12px;
+                    color: white;
+                    .branch-item {
+                        .branch-name {
+                            font-size: 20px;
+                            padding: 12px 0;
+                        }
+                        .time {
+                            border: 1px solid $color--primary;
+                            padding: 16px;
+                            li {
+
+                                list-style: none;
+                                padding: 4px 8px;
+                                border: 1px solid $color--primary;
+                                color: $color--secondary;
+                                transition: all 0.3s;
+                                display: inline-block;
+                                margin: 8px;
+                                cursor: pointer;
+                            }
+                            li:hover{
+                                background-color: $color--button;
+                                border: 1px solid $color--button;
+                                color: white;
+                            }
+                        }
+                    }
+                    span {
+                        color: white;
+                        font-size: 16px;
+                    }
+                    button {
+                        align-self: flex-end;
+                    }
                 }
             }
         }

@@ -1,39 +1,77 @@
 .comment-wrapper {
     padding: 16px;
     margin-top: 16px;
-
-    .name-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        .ant-select {
-            text-transform: none;
-            margin-left: 16px;
+    .comment {
+        .name-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .ant-select {
+                text-transform: none;
+                margin-left: 16px;
+                font-size: 16px;
+                .ant-select-item-option-selected {
+                    background-color: $color--primary;
+                }
+            }
+        }
+        .ant-comment {
+            border: 1px solid $color--primary;
+            margin: 6px 0;
+            background-color: $color--background;
+            padding: 0 12px;
+            border-radius: 4px;
+        }
+      
+        .ant-avatar, .ant-comment-avatar img {
+            width: 40px;
+            height: 40px;
+        }
+        .ant-comment-content-author-name {
             font-size: 16px;
-            .ant-select-item-option-selected {
-                background-color: $color--primary;
+            color: $color--white;
+        }
+        .ant-comment-content-author-time {
+            font-size: 16px;
+            $color: $color--secondary;
+            opacity: 0.7;
+        }
+        .ant-comment-content-detail {
+            font-size: 16px;
+            text-align: justify;
+        }
+        .comment-action {
+            margin-left: 6px;
+            font-size: 16px;
+            color: $color--secondary;
+        }
+        .no-comment-text {
+            padding-top: 8px;
+        }
+
+
+        .pagination {
+            align-self: flex-end;
+        }
+    }
+    .input-comment {
+        border-color: $color--primary;
+        width: 100%;
+        h1 {
+            color: white;
+            font-size: 24px;
+        }
+        .ant-comment-inner {
+            padding: 16px;
+            background-color: $color--background;
+            textarea {
+                height: 300px;
+                color: white;
+                background-color: transparent;
+                border: 1px solid $color--primary;
             }
         }
     }
-  
-    .ant-avatar, .ant-comment-avatar img {
-        width: 40px;
-        height: 40px;
-    }
-    .ant-comment-content-author-name {
-        font-size: 16px;
-        color: $color--primary;
-    }
-    .ant-comment-content-author-time {
-        font-size: 16px;
-    }
-    .ant-comment-content-detail {
-        font-size: 16px;
-    }
-    .comment-action {
-        margin-left: 2px;
-    }
-    .no-comment-text {
-        padding-top: 8px;
-    }
+
+   
 }

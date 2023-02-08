@@ -3,10 +3,9 @@ import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
-import { notification, Tag, Tooltip,Button } from "antd";
+import { notification, Tag, Tooltip,Button, Rate, Row, Col } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import CommentComp from "./Comment";
-import ShowtimeMovie from "./Showtimes/ShowtimeMovie";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
@@ -86,7 +85,6 @@ function MovieDetailComp() {
         .then(result => {
             if (result.isSuccess) {
                 setMovie(result.data);
-                console.log(result.data)
             }
             else notification.error({
                 message: 'Lấy thông tin phim thất bại'
@@ -97,10 +95,14 @@ function MovieDetailComp() {
     useEffect(() => {
         getDetail(id);
     }, [id])
+    console.log(movie.rating)
     return (
         <div className="main-content movie-detail">
-            <div className="main-info">
-                <div className="poster">
+            <Row gutter={24} className="main-info">
+                <Col 
+                    lg={10}
+                    xl={9} 
+                    className="poster">
                     <img src="/poster.jpg" alt="pic" className="box-shadow"/>
                     <div className="action">
                         <Tooltip title="Lưu phim vào danh sách quan tâm">
@@ -127,9 +129,13 @@ function MovieDetailComp() {
                             setMovie={setMovie}
                         />
                     </div>
-                </div>
+                </Col>
                 
-                <div className="desc border">
+                <Col
+                    style={{padding: 24}} 
+                    lg={14}
+                    xl={15} 
+                    className="desc border">
                     
                     <div className="detail">
                         <div className="title">{movie.name || "No data"}</div>
@@ -140,13 +146,29 @@ function MovieDetailComp() {
                                 Quốc gia: <span className="value">{movie.country || "No data"}</span>
                             </div>
                             <div className="desc-item">
+                                Đánh giá:   
+                                {
+                                    movie.rating? <>
+                                        <Rate
+                                            disabled
+                                            count={10}
+                                            value={Math.round(movie.rating)}
+                                        /> ({movie.num_rating} lượt đánh giá)
+                                    </>
+                                    :   <>
+                                        <Rate
+                                            disabled
+                                            count={10}
+                                            defaultValue={0}
+                                        /> (Chưa có lượt đánh giá)
+                                    </>
+                                }   
+                            </div>
+                            <div className="desc-item">
                                 Hình thức: <span className="value">Lồng tiếng, Thuyết minh, Phụ đề</span>
                             </div>
                             <div className="desc-item">
                                 Hãng sản suất: <span className="value">{movie.studio || "No data"}</span>
-                            </div>
-                            <div className="desc-item">
-                                Đánh giá: <span className="value">{movie.rating || "No data"} / 10 ({movie.num_rating || "No data"})</span>
                             </div>
                             <div className="desc-item">
                                 <span className="tags">Tags:</span>  
@@ -197,8 +219,8 @@ function MovieDetailComp() {
                     
 
                     
-                </div>
-            </div>
+                </Col>
+            </Row>
             <CommentComp id={id}/>
 
         </div>

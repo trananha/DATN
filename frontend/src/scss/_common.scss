@@ -39,6 +39,46 @@
     line-height: 48px;
     font-weight: 700;
 }
+
+
+// Responsive
+/* Mixin */
+/* Set các giá trị với màn hình tương ứng */
+$mobile-width: 480px; 
+$tablet-width: 768px; 
+$tablet-above-width: 992px;
+$desktop-width: 1300px;  
+@mixin mobile-old { @media (max-width: $mobile-width) {     
+    @content;   
+   } 
+  }  
+
+@mixin mobile { @media (max-width: $tablet-width) and (min-width: $mobile-width) {     
+  @content;   
+ } 
+}  
+
+@mixin tablet { @media (min-width: $tablet-width) and (max-width: $tablet-above-width) {       
+   @content;   
+ } 
+}  
+@mixin tablet-above { @media (min-width: $tablet-above-width) and (max-width: $desktop-width) {       
+    @content;   
+  } 
+ } 
+ @mixin desktop { @media (min-width: $desktop-width) {       
+    @content;   
+  } 
+ } 
+// @mixin desktop {   @media (min-width: #{$desktop-width}) {     
+//   @content;  
+//  } 
+// }
+
+
+
+
+
 .ant-btn {
     min-width: 90px;
 }
@@ -116,7 +156,9 @@
 }
 
 
-
+.ant-input:focus, .ant-input-focused {
+    box-shadow: none;
+}
 .ant-input-affix-wrapper {
     border: 1px solid rgba($color--primary, 0.5)
 }
@@ -143,4 +185,41 @@ a:hover {
     background-color: rgba($color--black, 0.2);
     border: 1px solid $color--primary;
 
+}
+
+//select
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: $color--primary;
+    border: none;
+    color: white;
+}
+.ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    border: none;
+    box-shadow :none
+}
+.ant-select-dropdown {
+    background-color: transparent;
+    border: 1px solid $color--primary;
+}
+.ant-select-item {
+    background-color: transparent;
+    color: white;
+}
+.ant-select-item:hover {
+    opacity: 0.7;
+    background-color: transparent;
+}
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+    background-color: $color--primary;
+    color: white;
+}
+.ant-select-arrow {
+    color: $color--white;
+}
+
+// date picker
+.ant-picker {
+    background-color: $color--primary;
+    border: 1px solid $color--primary;
+    color: white;
 }

@@ -4,7 +4,6 @@ import Layout from "./Layout";
 function Profile() {
     return (
         <Layout
-            active="9"
             content={<ProfileComp/>}
         />
     )

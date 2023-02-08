@@ -60,10 +60,10 @@ function AllMovie() {
         <div className="main-content movie-container">
             <div className="name-title">TẤT CẢ PHIM</div>
             <div className="movie-wrapper">
-                <Row>
+                <Row gutter={12}>
                     {
                         data.map((item, key) =>
-                        <Col lg={12} xs={24} key={key}>
+                        <Col  lg={12} xs={24} key={key}>
                             <MovieItem 
                                 name={item.name}
                                 country={item.country}

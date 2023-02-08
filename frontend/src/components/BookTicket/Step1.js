@@ -1,5 +1,5 @@
 import React, {memo, useState} from "react";
-import { Select, DatePicker, Button } from "antd";
+import { Select, DatePicker, Button, Row, Col } from "antd";
 function Step1(props) {
    
 
@@ -17,12 +17,46 @@ function Step1(props) {
             label: 'Tất cả chi nhánh',
         },
     ]
+    const fakeData = [
+        {
+            branch: 'Chi nhánh 1',
+            showtimes: [
+                '17:00',
+                '19:30',
+                '22:00',
+            ]
+        },
+        {
+            branch: 'Chi nhánh 2',
+            showtimes: [
+                '09:30',
+                '12:00',
+                '14:30',
+                '17:00',
+                '19:30',
+                '22:00',
+            ]
+        },
+        {
+            branch: 'Chi nhánh 3',
+            showtimes: [
+                '09:30',
+                '12:00',
+                '14:30',
+                '17:00',
+                '19:30',
+                '22:00',
+            ]
+        },
+
+    ]
     
 
     return (
-        <div className="step-1">
-            <img src="/poster.jpg" alt="pic" className="box-shadow"/>
-            <div className="showtime">
+        <Row gutter={12} className="step-1">
+            <Col md={12} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
+            
+            <Col md={12} xs={24} className="showtime">
                 <div className="filter">
                     <Select
                         defaultValue="3"
@@ -31,6 +65,7 @@ function Step1(props) {
                     />
                     <DatePicker
                         placeholder="Chọn ngày"
+                        className="select-date"
                     />
                     <Button
                         type="primary"
@@ -39,10 +74,25 @@ function Step1(props) {
 
                 </div>
                 <div className="list-showtime border">
-
+                    {
+                        fakeData? <div className="showtimes">
+                            {
+                                fakeData.map((item, index) => 
+                                    <div className="branch-item" key={index}>
+                                        <div className="branch-name">{item.branch}</div>
+                                        <ul className="time">
+                                            {item.showtimes.map((item, index) => <li key={index}>{item}</li>)}
+                                        </ul>
+                                    </div>
+                                )
+                            }
+                        </div>
+                        : <span>Hiện chưa có lịch chiếu cho phim</span>
+                    }
+                    <Button type="primary">Kế tiếp</Button>
                 </div>
-            </div>
-        </div>
+            </Col>
+        </Row>
     )
 }
 

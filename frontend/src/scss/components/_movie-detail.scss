@@ -1,23 +1,29 @@
 .movie-detail {
     color: $color--white;
     .main-info {
-        display: flex;
-        img {
-            height: 580px;
-            border-radius: 12px;
-        }
-        .action {
-            margin-top: 12px;
+        .poster{
+            margin-bottom: 12px;
             display: flex;
-            justify-content: center;
-            div {
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            img {
+                width: 100%;
+                border-radius: 12px;
+            }
+            .action {
+                margin-top: 12px;
                 display: flex;
                 justify-content: center;
-                background-color: $color--primary;
-                border-radius: 50%;
-                margin-left: 16px;
-                padding: 8px;
-                font-size: 20px;
+                div {
+                    display: flex;
+                    justify-content: center;
+                    background-color: $color--primary;
+                    border-radius: 50%;
+                    margin-left: 16px;
+                    padding: 8px;
+                    font-size: 20px;
+                }
             }
         }
         .desc {
@@ -26,7 +32,6 @@
             display: flex;
             flex-direction: column;
             flex: 1;
-            margin-left: 24px;
             padding: 24px;
             font-size: 18px;
             .detail {
