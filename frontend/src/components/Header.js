@@ -62,6 +62,26 @@ function HeaderComp() {
             label: <NavLink to={routeConstants.CONTACT_ROUTE}>Liên hệ</NavLink>,
             key: '7',
         },
+        {
+            label: 'Quản lý',
+            key: '8',
+            children: [
+                {
+                    label: <NavLink to={routeConstants.ADMIN_MOVIE_ROUTE}>Quản lý phim</NavLink>,
+                    key: '9'
+                },
+                {
+                    label: <NavLink to={routeConstants.ADMIN_BRANCH_ROUTE}>Quản lý chi nhánh</NavLink>,
+                    key: '10'
+                },
+                {
+                    label: 'Quản lý liên hệ',
+                    key: '11'
+                },
+
+
+            ]
+        }
     ]
     const items = [
         { 

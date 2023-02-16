@@ -10,7 +10,7 @@ import routeConstants from "./utils/routeConstants";
 import Movies from './views/Movies';
 import Wishlist from './views/Wishlist';
 import ManageMovie from './views/Admin/ManageMovie';
-
+import ManageBranch from './views/Admin/ManageBranch';
 
 
 
@@ -29,6 +29,7 @@ function App() {
         <Route path={routeConstants.BOOKTICKET_ROUTE} element={<Booking/>}/>
 
         <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={<ManageMovie/>}/>
+        <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={<ManageBranch/>}/>
       </Routes>
     </BrowserRouter>
   );

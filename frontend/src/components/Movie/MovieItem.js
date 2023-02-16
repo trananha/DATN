@@ -8,6 +8,9 @@ function MovieItem(props) {
     const handleViewDetail = () => {
         navigate(routeConstants.MOVIEDETAIL_ROUTE + `?id=${props.id}`, {replace: false})
     }
+    const handleBookTicket = () => {
+        navigate(routeConstants.BOOKTICKET_ROUTE + `?id=${props.id}`, {replace: false})
+    }
 
     return (
         <Row className="movie-item">
@@ -37,6 +40,7 @@ function MovieItem(props) {
                     <Button
                         type="secondary"
                         className="booking-button btn-secondary"
+                        onClick={handleBookTicket}
                     >
                         Đặt vé
                     </Button>

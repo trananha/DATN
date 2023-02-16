@@ -8,6 +8,7 @@ const {Search} = Input
 function ManageMovieComp () {
 
     const [addMovieVisible, setAddMovieVisible] = useState(false);
+    const [nameMovie, setNameMovie] = useState('');
     const handleCloseAddMovie = useCallback(() => {
         setAddMovieVisible(false);
     }, [])
@@ -38,10 +39,13 @@ function ManageMovieComp () {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',
-            render: () => <Space size="middle">
-                <span>Chỉnh sửa</span>
-                <span onClick={() => setDeleteMovieVisible(true)}>Xoá</span>
-                <span>Thống kê</span>
+            render: (_, movie) => <Space size="middle">
+                <span>Thông tin</span>
+                <span onClick={() => {
+                    setNameMovie(movie.name)
+                    setDeleteMovieVisible(true)
+                }}>Xoá</span>
+                {/* <span>Thống kê</span> */}
             </Space>
         }
     ]
@@ -57,7 +61,62 @@ function ManageMovieComp () {
             name: 'Conan Movie 6',
             status: 'Đang công chiếu',
             publish_date: '22/10/2022',
-        }
+        },
+        {
+            key: '3',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '4',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '5',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '6',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '7',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '8',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '9',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '10',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+        {
+            key: '11',
+            name: 'Conan Movie 6',
+            status: 'Đang công chiếu',
+            publish_date: '22/10/2022',
+        },
+
     ]
     return (
         <div className="main-content manage-movie manage">
@@ -86,10 +145,12 @@ function ManageMovieComp () {
             <Table
                 columns={columns}
                 dataSource={fakeData}
+                clasName="table"
             />
             <DeleteMovie
                 onClose={handleCloseDeleteMovie}
                 isModalVisible={deleteMovieVisible}
+                nameMovie={nameMovie}
             />
 
 

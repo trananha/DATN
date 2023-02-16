@@ -1,6 +1,6 @@
 import React, {memo, useState} from "react";
 import { Select, DatePicker, Button, Row, Col } from "antd";
-function Step1(props) {
+function Step1({changeStep}) {
    
 
     const branchs = [
@@ -89,7 +89,10 @@ function Step1(props) {
                         </div>
                         : <span>Hiện chưa có lịch chiếu cho phim</span>
                     }
-                    <Button type="primary">Kế tiếp</Button>
+                    <Button 
+                        onClick={() => changeStep(1)}
+                        type="primary"
+                    >Kế tiếp</Button>
                 </div>
             </Col>
         </Row>
