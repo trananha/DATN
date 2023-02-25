@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../../utils/routeConstants";
-import { Button, Row, Col } from 'antd';
+import { Button} from 'antd';
 
 function MovieItem(props) {
     const navigate = useNavigate()
@@ -13,22 +13,14 @@ function MovieItem(props) {
     }
 
     return (
-        <Row className="movie-item">
-            <Col sm={12} className="poster"><img src="/poster.jpg" alt="movie"/></Col>
-            <Col sm={12} className="movie-info">
+        <div className="movie-item">
+            <div className="poster"><img src="/poster.jpg" alt="movie"/></div>
+            <div className="movie-info">
                 <div className="desc">
-
                     <h1>{props.name}</h1>
-                    <span>
-                        <span>Quốc gia: </span> {props.country}
-                    </span>
                     <span>
                         <span>Thời lượng: </span> {props.duration} phút
                     </span>
-                    <span className="content">
-                        <span>Nội dung: </span> {props.description}
-                    </span>
-                   
                 </div>
                 <div className="action">
                     <Button
@@ -37,16 +29,19 @@ function MovieItem(props) {
                     >
                         Xem chi tiết
                     </Button>
-                    <Button
+                    {
+                        props.type === "publish"? <Button
                         type="secondary"
                         className="booking-button btn-secondary"
                         onClick={handleBookTicket}
                     >
                         Đặt vé
-                    </Button>
+                    </Button> : <></>
+                    }
+                    
                 </div>
-            </Col>
-        </Row>
+            </div>
+        </div>
     )
 }
 export default memo(MovieItem);

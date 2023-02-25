@@ -5,7 +5,7 @@ function Movies() {
     return (
         <MainLayout
             active="3"
-            content={<AllMovies/>}
+            content={<AllMovies type="publish"/>}
         />
     )
 }

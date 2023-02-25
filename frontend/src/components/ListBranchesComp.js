@@ -1,33 +1,92 @@
 import {React, memo} from "react";
+import {Menu, Row, Col, Select, Button, DatePicker } from "antd"
+
+
+
+function MovieItem({movie}) {
+    console.log(movie)
+    return (
+        <Row className="movie-item border">
+            <Col md={6} sm={12} xs={24}>
+                <img src="/poster.jpg" alt="movie-poster"/>
+            </Col>
+            <Col md={18} sm={12} xs={24} className="list-times">
+                <h1>{movie.name || "No data"}</h1>
+                {
+                    <ul className="time">
+                        {movie.times.map((item, index) => <li key={index}>{item}</li>)}
+                    </ul>
+                }
+            </Col>
+        </Row>
+    )
+}
 
 function ListBranchesComp() {
     const fakeData = [
         {
-            name: 'CGV Pandora City',
-            address: '1/1 Trường Chinh, Quận Tân Phú, TP Hồ Chí Minh',
+            name: 'Conan Movie 6',
+            times: [
+                '09:30',
+                '12:00',
+                '14:30',
+                '17:00',
+                '19:30',
+                '22:00',
+            ]
         },
         {
-            name: 'CGV Crescent Mall',
-            address: 'Lầu 5, Crescent Mall, Đại Lộ Nguyễn Văn Linh, Phú Mỹ Hưng, Q.7, TP Hồ Chí Minh'
-        },
-        {
-            name: 'CGV Thảo Điền Pearl',
-            address: 'Tầng 2, Thảo Điền Mall, 12 Quốc Hương, Phường Thảo Điền, Quận 2, TP. Hồ Chí Minh',
+            name: 'Conan Movie 6',
+            times: [
+                '09:30',
+                '12:00',
+                '14:30',
+                '17:00',
+                '19:30',
+                '22:00',
+            ]
         },
     ]
+    const fakeBranchs = [
+        {
+            value: '1',
+            label: 'Chi nhánh 1',
+        }
+    ]
     return (
-        <div className="main-content">
-            <div className="name-title">Rạp chiếu</div>
-            <div className="list-branches">
-                {fakeData.map((item, key) => 
-                    <div className="branch-item box-shadow" key={key}>
+        <div className="main-content branches">
+            <div className="name-title">
+                <span>Rạp chiếu</span>
+                <Select
+                    defaultValue="1"
+                    style={{ width: 240 }}
+                    options={fakeBranchs}
+                />    
+            </div>
+            <div className="branch-item">
+                <div className="name-branch">Chi nhánh 1</div>
+                <div className="info">
+                    <img src="/background.jpg" alt="branch"/>
+                    <div className="description">
                         <div>
-                            <h1>{item.name}</h1>
-                            <span>{item.address}</span>
+
+                            <div>Địa chỉ: <span>1/1 Trường Chinh, Quận Tân Phú, TP Hồ Chí Minh</span></div>
+                            <div>Số điện thoại: <span>0123456777</span></div>
                         </div>
-                        <button className="btn">Xem chi tiết</button>
+                        <Button
+                            type="primary"
+                        >Xem bản đồ</Button>
                     </div>
-                )}
+                </div>
+            </div>
+            <div className="name-title">
+                    <span>Lịch chiếu chi nhánh</span>
+                    <DatePicker/>
+                </div>
+            <div className="showtimes">
+                {
+                    fakeData.map((item, index) => <MovieItem key={index} movie={item}/>)
+                }
             </div>
         </div>
     )

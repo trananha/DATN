@@ -54,9 +54,9 @@ function Step1({changeStep}) {
 
     return (
         <Row gutter={12} className="step-1">
-            <Col md={12} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
+            <Col md={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
             
-            <Col md={12} xs={24} className="showtime">
+            <Col md={16} xs={24} className="showtime">
                 <div className="filter">
                     <Select
                         defaultValue="3"
@@ -78,7 +78,7 @@ function Step1({changeStep}) {
                         fakeData? <div className="showtimes">
                             {
                                 fakeData.map((item, index) => 
-                                    <div className="branch-item" key={index}>
+                                    <div className="branch-item list-times" key={index}>
                                         <div className="branch-name">{item.branch}</div>
                                         <ul className="time">
                                             {item.showtimes.map((item, index) => <li key={index}>{item}</li>)}

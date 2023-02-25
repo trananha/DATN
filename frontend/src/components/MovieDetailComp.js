@@ -101,7 +101,9 @@ function MovieDetailComp() {
             <Row gutter={24} className="main-info">
                 <Col 
                     lg={10}
-                    xl={9} 
+                    xl={8}
+                    sm={12} 
+                    xs={24}
                     className="poster">
                     <img src="/poster.jpg" alt="pic" className="box-shadow"/>
                     <div className="action">
@@ -134,7 +136,9 @@ function MovieDetailComp() {
                 <Col
                     style={{padding: 24}} 
                     lg={14}
-                    xl={15} 
+                    xl={16} 
+                    sm={12}
+                    xs={24}
                     className="desc border">
                     
                     <div className="detail">

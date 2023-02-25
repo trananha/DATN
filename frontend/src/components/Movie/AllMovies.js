@@ -1,10 +1,10 @@
 import {React, memo, useState, useEffect} from "react";
 import { getAllMovies } from "../../services/GetMoviesService";
 import MovieItem from "./MovieItem";
-import { notification, Row, Col } from 'antd';
+import { notification, Row, Col, Input } from 'antd';
+const {Search} = Input
 
-
-function AllMovie() {
+function AllMovie({type}) {
     const fakeData= [
         {
             name: 'Tom and Jerry',
@@ -58,34 +58,37 @@ function AllMovie() {
     
     return (
         <div className="main-content movie-container">
-            <div className="name-title">TẤT CẢ PHIM</div>
-            <div className="movie-wrapper">
-                <Row gutter={12}>
+            <div className="name-title ">
+                <span>
                     {
-                        data.map((item, key) =>
-                        <Col  lg={12} xs={24} key={key}>
-                            <MovieItem 
-                                name={item.name}
-                                country={item.country}
-                                duration={item.duration}
-                                description={item.description}
-                                id={item.id}
-                                isSaved={item.isSaved}
-                            />
-                        </Col>
-                        )   
+                        type === "publish"? 'PHIM ĐANG CHIẾU': 'PHIM SẮP CHIẾU'
                     }
-                </Row>
+                </span>
+                <Search
+                        placeholder="Nhập tên phim..."
+                        allowClear
+                        enterButton="Tìm kiếm"
+                        style={{width: '240px'}}
+                    />
             </div>
-            <button 
-                className="btn box-shadow show-more"
-                // onClick={() => {
-                //     if (data.length >= 8)
-                //         setCountShow(data.length)
-                // }}
+            <Row 
+                gutter={28} 
+                className="movie-wrapper"
             >
-                Hiện thêm
-            </button>
+                {
+                    data.map((item, key) =>
+                    <Col xl={6} lg={8} sm={12} xs={24} key={key}>
+                        <MovieItem 
+                            name={item.name}
+                            type={type}
+                            id={item.id}
+                            duration= {item.duration}
+                            isSaved={item.isSaved}
+                        />
+                    </Col>
+                    )   
+                }
+            </Row>
         </div>
     )
 }
