@@ -12,7 +12,9 @@ import Upcoming from './views/Upcoming';
 import Wishlist from './views/Wishlist';
 import ManageMovie from './views/Admin/ManageMovie';
 import ManageBranch from './views/Admin/ManageBranch';
-import ManageContact from './views/Admin/ManageContact'
+import ManageContact from './views/Admin/ManageContact';
+import ManageRoom from './views/Admin/ManageRoom';
+import History from './views/History';
 
 function App() {
   return (
@@ -21,7 +23,7 @@ function App() {
         <Route path={routeConstants.HOME_ROUTE} element={<Home/>}/>
         <Route path={routeConstants.ACCOUNT_ROUTE} element={<Profile/>}/>
         <Route path={routeConstants.WISHLIST_ROUTE} element={<Wishlist/>}/>
-        <Route path={routeConstants.BOOKINGHISTORY} element={<Wishlist/>}/>
+        <Route path={routeConstants.BOOKINGHISTORY} element={<History/>}/>
         <Route path={routeConstants.MOVIEDETAIL_ROUTE} element={<MovieDetail/>}/>
         <Route path={routeConstants.BRANCH_ROUTE} element={<ListBranches/>}/>
         <Route path={routeConstants.CONTACT_ROUTE} element={<Contact/>}/>
@@ -32,6 +34,7 @@ function App() {
         <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={<ManageMovie/>}/>
         <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={<ManageBranch/>}/>
         <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={<ManageContact/>}/>
+        <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={<ManageRoom/>}/>
       </Routes>
     </BrowserRouter>
   );

@@ -27,7 +27,9 @@ function HeaderComp() {
             navigate('/wishlist', { replace: true })
         } else if (key === 'logout') {
             handleLogout();
-        } 
+        } else if (key === 'history') {
+            navigate('/history', {replace: false})
+        }
     }
 
     const { nameUser, user } = useContext(UserContext)
@@ -83,7 +85,7 @@ function HeaderComp() {
         },
         { 
             label: 'Lịch sử đặt vé', 
-            key: 'booking-history',
+            key: 'history',
             icon: <HistoryOutlined/>
         },
         {
@@ -93,7 +95,7 @@ function HeaderComp() {
         },
         {
             label: 'Đăng xuất',
-            key: 'logout',
+            key: 'logout', 
             icon: <LogoutOutlined/>
         }
     ]

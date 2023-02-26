@@ -72,12 +72,12 @@ function AllMovie({type}) {
                     />
             </div>
             <Row 
-                gutter={28} 
+                gutter={20} 
                 className="movie-wrapper"
             >
                 {
                     data.map((item, key) =>
-                    <Col xl={6} lg={8} sm={12} xs={24} key={key}>
+                    <Col xl={6} lg={8} sm={12} xs={12} key={key}>
                         <MovieItem 
                             name={item.name}
                             type={type}

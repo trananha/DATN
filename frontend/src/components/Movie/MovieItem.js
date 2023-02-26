@@ -27,7 +27,7 @@ function MovieItem(props) {
                         type="primary"
                         onClick={handleViewDetail}
                     >
-                        Xem chi tiết
+                        Chi tiết
                     </Button>
                     {
                         props.type === "publish"? <Button

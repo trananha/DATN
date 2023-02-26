@@ -9,12 +9,12 @@ function DeleteBranch({nameBranch, onClose, isModalVisible}) {
             open={isModalVisible}
             onCancel={onClose}
             width={480}
-            okText="XOÁ PHIM"
+            okText="XOÁ CHI NHÁNH"
             cancelText="HỦY"
             //onOk={handleHi}
         >
            <span className="warning">Bạn chắc chắn muốn xoá chi nhánh: {nameBranch}?</span>
-           <span className="note">Khi xoá phim, mọi thông tin chi nhánh sẽ bị gỡ khỏi hệ thống</span>
+           <span className="note">Khi xoá chi nhánh, mọi thông tin sẽ bị gỡ khỏi hệ thống</span>
         </Modal>
     )
 }

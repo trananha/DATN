@@ -1,6 +1,5 @@
 import React, {memo} from "react";
-import tags from "../../utils/tags";
-import { Button, Form, Input, Modal, Checkbox, InputNumber, Select, notification } from 'antd';
+import { Button, Form, Input, Modal } from 'antd';
 function AddBranch(props) {
     const onFinish = (values) => {
         const submitValues = {
@@ -59,39 +58,6 @@ function AddBranch(props) {
                     name="phone"
                 >
                     <Input placeholder="Số điện thoại"/>
-                </Form.Item>
-
-                <Form.Item
-                    label="Số hàng ghế"
-                    name="row"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Vui lòng nhập số hàng ghế!'
-                        }
-                    ]}
-                >
-                    <InputNumber 
-                        placeholder="Nhập số hàng ghế" 
-                        min={1}
-                        addonAfter="hàng"
-                    />
-                </Form.Item>
-                <Form.Item
-                    label="Số ghế mỗi hàng"
-                    name="col"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Vui lòng nhập số ghế!'
-                        }
-                    ]}
-                >
-                    <InputNumber 
-                        placeholder="Nhập số ghế mỗi hàng" 
-                        min={1}
-                        addonAfter="ghế"
-                    />
                 </Form.Item>
               
                 <Form.Item
