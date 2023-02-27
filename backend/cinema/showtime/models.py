@@ -32,31 +32,13 @@ class Showtime(models.Model):
         blank=False,
     )
 
-    is_sold_out = models.BooleanField(
-        default=False,
+    time = models.TimeField(
         null=False,
         blank=False,
     )
 
-class Ticket(models.Model):
-    showtime = models.ForeignKey(
-        to=Showtime,
-        on_delete=models.CASCADE,
-        to_field='uid',
-        related_name='ticket_fk_showtime',
-        db_column='showtime_uid',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
-
-    user = models.ForeignKey(
-        to=User,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='ticket_fk_user',
-        db_column='user_id',
-        db_constraint=False,
-        null=True,
-        blank=True,
+    is_sold_out = models.BooleanField(
+        default=False,
+        null=False,
+        blank=False,
     )

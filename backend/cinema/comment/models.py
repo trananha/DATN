@@ -64,12 +64,12 @@ class CommentUser(models.Model):
         blank=False,
     )
 
-    user = models.ForeignKey(
+    actor = models.ForeignKey(
         to=User,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='commentuser_fk_user',
-        db_column='user_id',
+        related_name='commentuser_fk_actor',
+        db_column='actor_id',
         db_constraint=False,
         null=False,
         blank=False,
