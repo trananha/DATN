@@ -1,14 +1,21 @@
 import React, {memo, useCallback, useState, useContext } from "react";
-import { Layout,} from 'antd';
+import { Layout, Button} from 'antd';
+import { 
+    FacebookFilled,
+    MailFilled,
+    InstagramFilled,
+    TwitterOutlined
 
+} from '@ant-design/icons'
 import HeaderComp from "../components/Header";
 
 
-const { Header, Content} = Layout;
+const { Content, Footer} = Layout;
 
 
 
 const MainLayout = (props) => {
+  
 
     return (
         <Layout
@@ -25,6 +32,18 @@ const MainLayout = (props) => {
                 {props.content}
 
             </Content>
+            <Footer className="footer">
+                <div className="signup">Đăng kí tài khoản <Button type="primary">Đăng kí</Button></div>
+                <div className="social">
+                    <div className="social-item"><FacebookFilled style={{fontSize: 20}}/></div>
+                    <div className="social-item"><TwitterOutlined style={{fontSize: 20}}/></div>
+                    <div className="social-item"><InstagramFilled style={{fontSize: 20}}/></div>
+                    <div className="social-item"><MailFilled style={{fontSize: 20}}/></div>
+                </div>
+                <div className="copyright">
+                    2023 © All Rights Reserved 
+                </div>
+            </Footer>
         </Layout>
     );
    

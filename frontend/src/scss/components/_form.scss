@@ -78,3 +78,30 @@
     }
    
 }
+
+.reply-contact {
+    color: white;
+    .contact-content {
+        .info {
+            font-size: 16px;
+            color: $color--secondary;
+            display: flex;
+            justify-content: space-between;
+            span {
+                color: white;
+            }
+        }
+        .date {
+            margin-top: 12px;
+            color: $color--secondary;
+            span {
+                color: white;
+            }
+        }
+        .content {
+            margin: 12px 0;
+            padding: 12px;
+        }
+    }
+}
+

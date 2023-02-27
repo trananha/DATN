@@ -2,9 +2,8 @@ const HOME_ROUTE = "/";
 const MOVIEDETAIL_ROUTE = "/moviedetail";
 const TODAY_ROUTE = "/today";
 const MOVIE_ROUTE = "/movie";
+const UPCOMING_ROUTE = "/movie-upcoming";
 const BRANCH_ROUTE = "/branch";
-const PROMOTION_ROUTE = "/promotion";
-const PROMOTIONDETAIL = "/promotiondetail";
 const CONTACT_ROUTE = "/contact";
 const ACCOUNT_ROUTE = "/account";
 const WISHLIST_ROUTE = "/wishlist";
@@ -24,9 +23,8 @@ const routeConstants = {
     MOVIEDETAIL_ROUTE,
     TODAY_ROUTE,
     MOVIE_ROUTE,
+    UPCOMING_ROUTE,
     BRANCH_ROUTE,
-    PROMOTION_ROUTE,
-    PROMOTIONDETAIL,
     CONTACT_ROUTE,
     ACCOUNT_ROUTE,
     WISHLIST_ROUTE,

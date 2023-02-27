@@ -1,17 +1,89 @@
 @import "../variables";
-.list-branches {
-    .branch-item {
-        margin: 24px 0;
-        padding: 8px 16px;
+.branches {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    .name-title {
+        width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background-color: $color--white;
-        h1 {
-            margin: 0;
+    }
+    .branch-item {
+        max-width: 800px;
+        background-color: transparent;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        .name-branch {
+            text-transform: capitalize;
+            font-size: 24px;
+            margin: 12px 0;
         }
-        button {
-            height: 50px;
+        .info {
+            position: relative;
+        }
+        img {
+            width: 100%;
+            object-fit: cover;
+        }
+        .description {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: $color--background-trans;
+            color: $color--secondary;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            div div {
+                margin: 8px 0;
+            }
+            span {
+                color: white;
+            }
+        }
+    }
+    .showtimes {
+        max-width: 1000px;
+        .movie-item {
+            margin-top:24px;
+            img {
+                width: 100%;
+            }
+            .list-times {
+                padding: 16px;
+                h1 {
+                    color: $color--secondary;
+                }
+                .time {
+                    border: 1px solid $color--primary;
+                    padding: 16px;
+                    li {
+    
+                        list-style: none;
+                        padding: 4px 8px;
+                        border: 1px solid $color--primary;
+                        color: $color--secondary;
+                        transition: all 0.3s;
+                        display: inline-block;
+                        margin: 8px;
+                        cursor: pointer;
+                    }
+                    li:hover{
+                        background-color: $color--button;
+                        border: 1px solid $color--button;
+                        color: white;
+                    }
+                }
+            }
+           
         }
     }
 }
+

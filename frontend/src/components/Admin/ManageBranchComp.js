@@ -2,10 +2,13 @@ import React, {memo, useState, useCallback} from "react";
 import {Table, Button, Space, Input} from "antd";
 import DeleteBranch from "../Modal/DeleteBranch";
 import AddBranch from "../Modal/AddBranch";
+import { useNavigate } from "react-router-dom";
+import routeConstants from "../../utils/routeConstants";
 const {Search} = Input
 
 
 function ManageBranchComp () {
+    const navigate = useNavigate()
 
     const [addBranchVisible, setAddBranchVisible] = useState(false);
     const [nameBranch, setNameBranch] = useState('');
@@ -35,7 +38,7 @@ function ManageBranchComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, Branch) => <Space size="middle">
-                <span>Xem phòng chiếu</span>
+                <span onClick={() => navigate(routeConstants.ADMIN_ROOM_ROUTE, {replace: false})}>Xem phòng chiếu</span>
                 <span>Thông tin</span>
                 <span onClick={() => {
                     setNameBranch(Branch.name)

@@ -74,21 +74,23 @@ $desktop-width: 1300px;
 //   @content;  
 //  } 
 // }
-
-
-
-
-
 .ant-btn {
-    min-width: 90px;
+    min-width: 70px;
 }
+
 .ant-btn:hover {
     color: $color--button;
     border-color: $color--button;
 }
-.ant-btn:focus {
+.ant-btn-primary:focus {
     color: white;
     border-color: $color--button;
+}
+.ant-btn-secondary:focus {
+    color: white;
+    background-color: transparent;
+    border-color: $color--button;
+    color: $color--button
 }
 
 .ant-btn-primary {
@@ -128,13 +130,12 @@ $desktop-width: 1300px;
     border: none;
     transition: all 0.3s;
     border-radius: 4px;
-    padding: 4px 16px;
-    min-width: 90px;
+    padding: 4px 12px;
+
 }
 
 .ant-btn-secondary {
-    padding: 4px 16px;
-    min-width: 90px;
+    padding: 4px 12px;
     border-radius: 4px;
     transition: all 0.3s;
     background-color: transparent;
@@ -189,6 +190,9 @@ a:hover {
     background-color: rgba($color--black, 0.2);
     border: 1px solid $color--primary;
 
+}
+.ant-menu-dark .ant-menu-item:hover {
+    background-color: $color--button;
 }
 
 //select
@@ -304,4 +308,38 @@ a:hover {
 }
 .ant-input-number-group-wrapper-status-error .ant-input-number-group-addon {
     color: white;
+}
+
+// switch 
+.ant-switch-checked {
+    background-color: $color--button;
+}
+
+
+// showtimes
+.list-times {
+    .branch-name {
+        font-size: 20px;
+        padding: 12px 0;
+    }
+    .time {
+        border: 1px solid $color--primary;
+        padding: 16px;
+        li {
+
+            list-style: none;
+            padding: 4px 8px;
+            border: 1px solid $color--primary;
+            color: $color--secondary;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 8px;
+            cursor: pointer;
+        }
+        li:hover{
+            background-color: $color--button;
+            border: 1px solid $color--button;
+            color: white;
+        }
+    }
 }
