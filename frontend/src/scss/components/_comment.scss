@@ -3,6 +3,8 @@
     margin-top: 16px;
     width: 100%;
     .comment {
+        margin-bottom: 24px;
+        width: 100%;
         .name-title {
             display: flex;
             align-items: center;
@@ -58,10 +60,6 @@
     .input-comment {
         border-color: $color--primary;
         width: 100%;
-        h1 {
-            color: white;
-            font-size: 24px;
-        }
         .ant-comment-inner {
             padding: 16px;
             background-color: $color--background;
@@ -74,5 +72,13 @@
         }
     }
 
+
+
+    .rate-content {
+        button {
+            display: block;
+            margin-top: 12px;
+        }
+    }
    
 }

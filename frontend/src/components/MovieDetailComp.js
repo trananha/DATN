@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
 import { notification, Tag, Tooltip,Button, Rate, Row, Col } from "antd";
 import { save, hide } from "../services/ActionMovieService";
-import CommentComp from "./Comment";
+import RateComp from "./RateComp";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
@@ -225,7 +225,7 @@ function MovieDetailComp() {
                     
                 </Col>
             </Row>
-            <CommentComp id={id}/>
+            <RateComp id={id}/>
 
         </div>
     )
