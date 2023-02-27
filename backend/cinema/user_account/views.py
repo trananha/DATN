@@ -82,6 +82,9 @@ def sign_up(request):
             is_admin=False,
         )
 
+        user.set_password(password)
+        user.save()
+
         # send_email(
         #     user=user,
         #     type_email=Type.ACTIVATE,
