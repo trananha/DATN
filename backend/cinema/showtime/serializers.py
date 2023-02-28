@@ -22,5 +22,6 @@ class ShowtimeSerializer(serializers.ModelSerializer):
         read_only_field = (
             'uid',
             'movie',
+            'date',
             'is_sold_out',
         )

@@ -1,11 +1,14 @@
 from rest_framework.exceptions import ValidationError
 from django.db import models
 
+from utils.messages import ROOM_NOT_EXIST
+
 from branch.models import Branch
 
 
 class Room(models.Model):
     name = models.CharField(
+        max_length=20,
         blank=False,
         null=False,
     )
@@ -17,8 +20,8 @@ class Room(models.Model):
         related_name='room_fk_branch',
         db_column='branch_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     num_column = models.IntegerField(
@@ -30,3 +33,12 @@ class Room(models.Model):
         null=False,
         blank=False,
     )
+
+    @staticmethod
+    def get_by_name(name):
+        try:
+            return Room.objects.get(
+                name=name,
+            )
+        except Branch.DoesNotExist:
+            raise ValidationError(ROOM_NOT_EXIST)

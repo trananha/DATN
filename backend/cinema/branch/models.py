@@ -1,5 +1,7 @@
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import NotFound
 from django.db import models
+
+from utils.messages import BRANCH_NOT_EXIST
 
 
 class Branch(models.Model):
@@ -17,9 +19,18 @@ class Branch(models.Model):
         null=False,
     )
 
-    year_start = models.DateField(
+    date_start = models.DateField(
         auto_now=False,
         auto_now_add=True,
         blank=False,
         null=False,
     )
+
+    @staticmethod
+    def get_by_name(name):
+        try:
+            return Branch.objects.get(
+                name=name,
+            )
+        except Branch.DoesNotExist:
+            raise NotFound(BRANCH_NOT_EXIST)

@@ -1,14 +1,60 @@
+import uuid
 from rest_framework.exceptions import ValidationError
 from django.db import models
 
 from room.models import Room
+from showtime.models import Showtime
+
+
+class Chair(models.Model):
+    room = models.ForeignKey(
+        to=Room,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='chair_fk_room',
+        db_column='room_id',
+        db_constraint=False,
+        null=False,
+        blank=False,
+    )
+
+    name = models.CharField(
+        max_length=5,
+        null=True,
+        blank=True,
+    )
+
+    row_no = models.IntegerField(
+        null=False,
+        blank=False,
+    )
+
+    column_no = models.IntegerField(
+        null=False,
+        blank=False,
+    )
+
+    chair_type = models.CharField(
+        default='Ghế thường',
+        max_length=30,
+        null=False,
+        blank=False,
+    )
+
+    status = models.CharField(
+        max_length=20,
+        null=False,
+        blank=False,
+        default='Bình thường',
+    )
 
 
 class Seat(models.Model):
-    id_seat = models.CharField(
-        max_length=10,
-        blank=False,
-        null=False,
+    uid = models.UUIDField(
+        default=uuid.uuid4,
+        unique=True,
+        editable=False,
+        primary_key=True,
     )
 
     is_booked = models.BooleanField(
@@ -17,19 +63,23 @@ class Seat(models.Model):
         null=False,
     )
 
-    seat_type = models.CharField(
-        default='Ghế thường',
-        max_length=30,
-        null=False,
-        blank=False,
-    )
-
-    room = models.ForeignKey(
-        to=Room,
+    chair = models.ForeignKey(
+        to=Chair,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='seat_fk_room',
-        db_column='room_id',
+        related_name='seat_fk_chair',
+        db_column='chair_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
+    showtime = models.ForeignKey(
+        to=Showtime,
+        on_delete=models.CASCADE,
+        to_field='uid',
+        related_name='seat_fk_showtime',
+        db_column='showtime_uid',
         db_constraint=False,
         null=True,
         blank=True,
