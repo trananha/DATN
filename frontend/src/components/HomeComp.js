@@ -1,5 +1,5 @@
 import {React, memo} from "react";
-import Carousel from "react-multi-carousel";
+import Carousel from "react-multi-carousel"
 import "react-multi-carousel/lib/styles.css";
 import { Button, Row, Col } from 'antd';
 import MovieItem from "./Movie/MovieItem";
