@@ -4,8 +4,6 @@ from django.db import models
 
 from seat.models import Seat
 from user_account.models import User
-from movie.models import Movie
-from showtime.models import Showtime
 
 
 class Ticket(models.Model):
@@ -36,4 +34,10 @@ class Ticket(models.Model):
         db_constraint=False,
         null=True,
         blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        null=False,
+        blank=False,
     )

@@ -22,25 +22,15 @@ def create_ticket(request):
 
     data = request.data.copy()
 
-    branch_name = data.pop('branch_name', None)
     showtime = data.pop('showtime_uid', None)
-    chair_id = data.pop('chair_id', None)
-
-    branch = Branch.get_by_name(
-        name=branch_name,
-    )
+    seat_uid = data.pop('seat_uid', None)
 
     showtime = Showtime.objects.get(
         uid=showtime,
-        room__branch=branch,
     )
 
-    chair = Chair.objects.get(
-        id=chair_id,
-    )
-
-    seat, created = Seat.objects.get_or_create(
-        chair=chair,
+    seat = Seat.objects.get(
+        uid=seat_uid,
         showtime=showtime,
     )
 
