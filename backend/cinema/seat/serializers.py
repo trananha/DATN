@@ -1,0 +1,43 @@
+from rest_framework import serializers
+
+from room.serializers import RoomSerializer
+from showtime.serializers import ShowtimeSerializer
+
+from .models import (
+    Seat, Chair,
+)
+
+
+class ChairSerializer(serializers.ModelSerializer):
+    room = RoomSerializer(
+        many=False,
+        read_only=True,
+    )
+
+    class Meta:
+        model = Chair
+
+        fields = '__all__'
+        read_only_field = fields
+
+class SeatSerializer(serializers.ModelSerializer):
+    chair = ChairSerializer(
+        many=False,
+        read_only=True,
+    )
+
+    showtime = ShowtimeSerializer(
+        many=False,
+        read_only=True,
+    )
+
+    class Meta:
+        model = Seat
+
+        fields = (
+            'is_booked',
+            'chair',
+            'showtime',
+        )
+
+        read_only_field = fields

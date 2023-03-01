@@ -59,6 +59,10 @@ INSTALLED_APPS = [
     'showtime',
     'history',
     'comment',
+    'branch',
+    'room',
+    'seat',
+    'ticket',
 ]
 
 REST_FRAMEWORK = {

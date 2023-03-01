@@ -3,6 +3,7 @@ from django.db import models
 from user_account.models import User
 
 from movie.models import Movie
+from room.models import Room
 
 
 class Showtime(models.Model):
@@ -20,14 +21,19 @@ class Showtime(models.Model):
         related_name='showtime_fk_movie',
         db_column='movie_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
-    date = models.DateTimeField(
+    date = models.DateField(
         auto_now=False,
         auto_now_add=True,
         editable=True,
+        null=False,
+        blank=False,
+    )
+
+    time = models.TimeField(
         null=False,
         blank=False,
     )
@@ -38,25 +44,13 @@ class Showtime(models.Model):
         blank=False,
     )
 
-class Ticket(models.Model):
-    showtime = models.ForeignKey(
-        to=Showtime,
-        on_delete=models.CASCADE,
-        to_field='uid',
-        related_name='ticket_fk_showtime',
-        db_column='showtime_uid',
-        db_constraint=False,
-        null=True,
-        blank=True,
-    )
-
-    user = models.ForeignKey(
-        to=User,
+    room = models.ForeignKey(
+        to=Room,
         on_delete=models.CASCADE,
         to_field='id',
-        related_name='ticket_fk_user',
-        db_column='user_id',
+        related_name='showtime_fk_room',
+        db_column='room_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )

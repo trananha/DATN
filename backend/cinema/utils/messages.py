@@ -47,9 +47,21 @@ ACCOUNT_NOT_ACTIVE = 'This account is not actived'
 NOT_FOUND_USER = 'Not found user'
 PLEASE_LOGIN = 'Please login again'
 
+# Permission
+PERMISSION_NOT_HAVE = 'You do not have permission to do this action'
+
 # Movie
 MOVIE_NOT_EXIST = 'This movie does not exist'
 
 # Comment
 CONTENT_IS_EMPTY = 'The content of this comment is empty'
 COMMENT_NOT_EXIST = 'Comment does not exist'
+
+# Branch
+BRANCH_NOT_EXIST = 'Branch does not exist'
+
+# Room
+ROOM_NOT_EXIST = 'Room does not exist'
+
+# Seat
+SEAT_BOOKED = 'This seat was booked'
