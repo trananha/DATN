@@ -48,4 +48,11 @@ def validate_phone_number(phone_number):
 
     if (len(phone_number) > 16):
         raise ValidationError(MAX_LENGTH_PHONE_NUMBER)
-    
+
+def validate_user(user, admin_required=False):
+    if admin_required == False:
+        if not user.is_authenticated:
+            raise ValidationError(PLEASE_LOGIN)
+    else:
+        if user.is_admin == False and user.is_authenticated:
+            raise ValidationError(PERMISSION_NOT_HAVE)

@@ -28,10 +28,7 @@ def log_in(request):
     # if (not user.active):
     #     raise ValidationError(ACCOUNT_NOT_ACTIVE)
 
-    # if (not user.check_password(password)):
-    #     raise ValidationError(WRONG_PASSWORD)
-
-    if password != user.password:
+    if (not user.check_password(password)):
         raise ValidationError(WRONG_PASSWORD)
     
     refresh = TokenObtainPairSerializer.get_token(user)

@@ -1,7 +1,6 @@
 from django.contrib import admin
 
-from .models import Showtime, Ticket
+from .models import Showtime
 
 
 admin.site.register(Showtime)
-admin.site.register(Ticket)

@@ -2,7 +2,6 @@ from datetime import datetime
 
 from django.core.files.storage import FileSystemStorage
 from rest_framework.decorators import api_view
-# Create your views here.
 from utils.api_decorator import json_response
 
 from .models import Attachment
@@ -13,17 +12,18 @@ from .serializers import AttachmentSerializer
 @json_response
 def create_attachment(request):
     data = request.POST.copy()
+
     user = request.user
     file = request.FILES.pop('file')[0]
 
-    fs = FileSystemStorage(location='static/')
-    fname = fs.save(file.name, file)
+    file_storage = FileSystemStorage(location='static/')
+    fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.now()}"
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path=fs.url(fname), 
+        file_path=file_storage.url(fname), 
         **data,
         user=user,
     )

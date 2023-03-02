@@ -98,8 +98,8 @@ class MovieCategory(models.Model):
         related_name='moviecategory_fk_movie',
         db_column='movie_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     tag = models.ForeignKey(
@@ -130,8 +130,8 @@ class MovieActor(models.Model):
         related_name='movieactor_fk_movie',
         db_column='movie_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     actor = models.ForeignKey(
@@ -141,8 +141,8 @@ class MovieActor(models.Model):
         related_name='movieactor_fk_actor',
         db_column='actor_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     class Meta:
@@ -170,8 +170,8 @@ class MovieUser(models.Model):
         related_name='movieuser_fk_user',
         db_column='user_id',
         db_constraint=False,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     saved = models.BooleanField(
