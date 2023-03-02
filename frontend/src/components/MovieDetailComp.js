@@ -225,7 +225,7 @@ function MovieDetailComp() {
                     
                 </Col>
             </Row>
-            <RateComp id={id}/>
+            {/* <RateComp id={id}/> */}
 
         </div>
     )

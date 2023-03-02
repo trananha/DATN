@@ -77,7 +77,7 @@ function AllMovie({type}) {
             >
                 {
                     data.map((item, key) =>
-                    <Col xl={6} lg={8} sm={12} xs={12} key={key}>
+                    <Col xl={6} lg={8} sm={12} xs={24} key={key}>
                         <MovieItem 
                             name={item.name}
                             type={type}

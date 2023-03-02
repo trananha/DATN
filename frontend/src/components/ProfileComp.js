@@ -1,6 +1,7 @@
 import React, {memo, useState, useCallback, useEffect, useContext} from "react";
 import { Descriptions, Table, Button, Avatar } from "antd";
 import ChangeProfile from "./Modal/ChangeProfile";
+import ChangePassWord from "./Modal/ChangePassWord";
 import { getProfile } from "../services/GetProfileService";
 import { UserContext } from "./UserProvider";
 import { UserOutlined } from "@ant-design/icons";
@@ -13,6 +14,11 @@ function ProfileComp(props) {
     const [isChangeProfileModalVisible, setIsChangeProfileModalVisible] = useState(false);
     const handleChangeProfileClose = useCallback(() => {
         setIsChangeProfileModalVisible(false);
+    }, [])
+
+    const [isChangePassWordModalVisible, setIsChangePassWordModalVisible] = useState(false);
+    const handleChangePassWordClose = useCallback(() => {
+        setIsChangePassWordModalVisible(false);
     }, [])
 
     
@@ -55,11 +61,17 @@ function ProfileComp(props) {
                             onClick={() => setIsChangeProfileModalVisible(true)}
                             type="primary"
                         >SỬA THÔNG TIN</Button>
-                        <Button type="secondary">ĐỔI MẬT KHẨU</Button>
+                        <Button type="secondary"
+                            onClick={() => setIsChangePassWordModalVisible(true)}
+                        >ĐỔI MẬT KHẨU</Button>
                     </div>
                         <ChangeProfile
                             onClose={handleChangeProfileClose}
                             isModalVisible={isChangeProfileModalVisible}
+                        />
+                         <ChangePassWord
+                            onClose={handleChangePassWordClose}
+                            isModalVisible={isChangePassWordModalVisible}
                         />
 
                 </div>

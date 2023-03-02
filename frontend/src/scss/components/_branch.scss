@@ -25,6 +25,9 @@
         }
         .info {
             position: relative;
+            @include mobile-old {
+                font-size: 14px;
+            }
         }
         img {
             width: 100%;
@@ -41,12 +44,23 @@
             justify-content: space-between;
             align-items: center;
             padding: 16px;
-            div div {
-                margin: 8px 0;
+            @include mobile-old {
+                padding: 8px;
             }
+            .address {
+                flex: 1;
+                div {
+                    margin: 8px 0;
+                    @include mobile-old {
+                        margin: 0;
+                    }
+                }
+            }
+            
             span {
                 color: white;
             }
+            
         }
     }
     .showtimes {

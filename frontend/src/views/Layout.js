@@ -8,6 +8,7 @@ import {
 
 } from '@ant-design/icons'
 import HeaderComp from "../components/Header";
+import Signup from "../components/Modal/Signup";
 
 
 const { Content, Footer} = Layout;
@@ -15,6 +16,11 @@ const { Content, Footer} = Layout;
 
 
 const MainLayout = (props) => {
+
+    const [isSignupModalVisible, setIsSignupModalVisible] = useState(false);
+    const handleSignUpModalClose = useCallback(() => {
+        setIsSignupModalVisible(false);
+    })
   
 
     return (
@@ -33,7 +39,17 @@ const MainLayout = (props) => {
 
             </Content>
             <Footer className="footer">
-                <div className="signup">Đăng kí tài khoản <Button type="primary">Đăng kí</Button></div>
+                <div className="signup">Đăng kí tài khoản 
+                    <Button
+                        className="sign-up"
+                        onClick={() => setIsSignupModalVisible(true)} 
+                        type="primary"
+                    >Đăng kí</Button>
+                </div>
+                <Signup
+                    isModalVisible={isSignupModalVisible}
+                    onClose={handleSignUpModalClose}
+                />
                 <div className="social">
                     <div className="social-item"><FacebookFilled style={{fontSize: 20}}/></div>
                     <div className="social-item"><TwitterOutlined style={{fontSize: 20}}/></div>

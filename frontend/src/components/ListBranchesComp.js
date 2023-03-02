@@ -59,7 +59,7 @@ function ListBranchesComp() {
                 <span>Rạp chiếu</span>
                 <Select
                     defaultValue="1"
-                    style={{ width: 240 }}
+                    style={{ minWidth: 160 }}
                     options={fakeBranchs}
                 />    
             </div>
@@ -68,7 +68,7 @@ function ListBranchesComp() {
                 <div className="info">
                     <img src="/background.jpg" alt="branch"/>
                     <div className="description">
-                        <div>
+                        <div className="address">
 
                             <div>Địa chỉ: <span>1/1 Trường Chinh, Quận Tân Phú, TP Hồ Chí Minh</span></div>
                             <div>Số điện thoại: <span>0123456777</span></div>
@@ -80,7 +80,7 @@ function ListBranchesComp() {
                 </div>
             </div>
             <div className="name-title">
-                    <span>Lịch chiếu chi nhánh</span>
+                    <span>Lịch chiếu</span>
                     <DatePicker/>
                 </div>
             <div className="showtimes">

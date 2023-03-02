@@ -38,10 +38,11 @@
         transition: all 0.3s;
         color: $color--white;
         @include mobile {
-            padding: 12px;
+            padding: 6px;
         }
         @include mobile-old {
             padding: 6px;
+           
         }
         .desc {
             display: flex;
@@ -53,6 +54,9 @@
                 font-size: 20px;
                 text-transform: capitalize;
                 margin-bottom: 0;
+                @include mobile-old {
+                    font-size: 16px;
+                }
             }
             span {
                 padding: 4px 0;

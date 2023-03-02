@@ -42,7 +42,7 @@ function Step2({changeStep}) {
                             </div>
                         </div>
                     </div>
-                    <div className="bill border">
+                    <div className="bill-temp border">
                         <div className="header">
 
                             <div className="logo">

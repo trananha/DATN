@@ -1,8 +1,9 @@
 import {React, memo} from "react";
 import Carousel from "react-multi-carousel"
 import "react-multi-carousel/lib/styles.css";
-import { Button, Row, Col } from 'antd';
+import { Row, Col } from 'antd';
 import MovieItem from "./Movie/MovieItem";
+import Slider from "./Slider";
 
 function HomeComp() {
     const responsive = {
@@ -19,9 +20,13 @@ function HomeComp() {
             items: 2
         },
         xs: {
-            breakpoint: { max: 576, min: 0 },
-            items: 1
+            breakpoint: { max: 576, min: 380 },
+            items: 2
         },
+        min: {
+            breakpoint: {max: 380, min: 0},
+            items: 1
+        }
 
        
       };
@@ -80,38 +85,7 @@ function HomeComp() {
 
     return (
         <div className="main-content home">
-           <Carousel
-                responsive={responsive}
-
-            >
-                {
-                    fakeData.map((item, key) =>
-                        <MovieItem 
-                            key={key}
-                            name={item.name}
-                            type={"publish"}
-                            id={item.id}
-                            duration= {item.duration}
-                            isSaved={item.isSaved}
-                        />
-                    )   
-                }
-            </Carousel>
-            {/* <Carousel
-                effect="scrollx"
-                autoplay
-            >
-                <div className="slide border">
-                    <img src="/slide1.jpg"/>
-                </div>
-                <div className="slide border">
-                    <img src="/slide2.jpg"/>
-                </div>
-                <div className="slide border">
-                    <img src="/slide3.jpg"/>
-                </div>
-              
-            </Carousel> */}
+            <Slider/>
             <div className="trend">
                 <div className="name-title">Xu hướng</div>
                 <Carousel
@@ -133,24 +107,23 @@ function HomeComp() {
             </div>
             <div className="recommend">
                 <div className="name-title">Dành cho bạn</div>
-                <Row 
-                    gutter={28} 
-                    className="movie-wrapper"
+                <Carousel
+                    responsive={responsive}
+
                 >
                     {
                         fakeData.map((item, key) =>
-                        <Col xl={6} lg={8} sm={12} xs={24} key={key}>
                             <MovieItem 
+                                key={key}
                                 name={item.name}
                                 type={"publish"}
                                 id={item.id}
                                 duration= {item.duration}
                                 isSaved={item.isSaved}
                             />
-                        </Col>
                         )   
                     }
-                </Row>
+                </Carousel>
             </div>
         </div>
     )
