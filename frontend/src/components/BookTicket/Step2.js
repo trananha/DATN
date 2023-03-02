@@ -1,6 +1,6 @@
-import React, {memo, useState} from "react";
-import {Row, Col, Button} from "antd"
-function Step2({changeStep}) {
+import React, {memo} from "react";
+import {Row, Col} from "antd"
+function Step2() {
     const row = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
     const col = [...Array(10).keys()]
     console.log(col)
@@ -86,10 +86,6 @@ function Step2({changeStep}) {
                         </div>
 
                     </div>
-                    <Button 
-                        onClick={() => changeStep(2)}
-                        type="primary"
-                    >Kế tiếp</Button>
                 </Col>
                 
             </Row>

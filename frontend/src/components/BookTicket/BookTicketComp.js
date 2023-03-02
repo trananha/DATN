@@ -2,7 +2,7 @@ import React, {memo, useCallback, useState} from "react";
 import Step1 from "./Step1";
 import Step2 from "./Step2";
 import Step3 from "./Step3";
-import { Steps } from "antd";
+import { Steps, Button } from "antd";
 function BookTicketComp(props) {
     const data = {
         name: 'Conan Movie 6'
@@ -11,7 +11,12 @@ function BookTicketComp(props) {
     const handleChangeStep = useCallback((next) => {
         setStep(next);
     })
-    console.log(step)
+    const next = () => {
+        setStep(step + 1);
+    }
+    const prev = () => {
+        setStep(step - 1);
+    }
 
     return (
         <div className="main-content book-ticket">
@@ -22,8 +27,28 @@ function BookTicketComp(props) {
                 :(step === 1)? <Step2 changeStep={handleChangeStep}/>
                 :(step === 2)? <Step3 changeStep={handleChangeStep}/>: <></>}
             </div>
+            <div className="switch-button">
+                
+                {step > 0 && (
+                    <Button
+                        type="secondary"
+                        style={{
+                        margin: '0 8px',
+                        }}
+                        onClick={() => prev()}
+                    >
+                        Quay lại
+                    </Button>
+                )}
+                {step < 2 && (
+                    <Button type="primary" onClick={() => next()}>
+                        Kế tiếp
+                    </Button>
+                )}
+            </div>
             {
-                (step >= 0)? <Steps
+                (step >= 0)?
+                <Steps
                     current={step}
                     items={[
                     {
@@ -36,17 +61,11 @@ function BookTicketComp(props) {
                     },
                     {
                         title: 'Bước 3',
-                        description: 'Chọn dịch vụ',
-                    },
-                    {
-                        title: 'Bước 4',
                         description: 'Thanh toán',
                     },
                     ]}
                 />: <></>
             }
-            
-
         </div>
     )
 }

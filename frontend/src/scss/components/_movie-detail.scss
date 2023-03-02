@@ -34,6 +34,12 @@
             flex: 1;
             padding: 24px;
             font-size: 18px;
+            @include mobile {
+                font-size: 16px;
+            }
+            @include mobile-old {
+                font-size: 14px;
+            }
             .detail {
                 display: flex;
                 flex-direction: column;
@@ -41,6 +47,14 @@
                     margin-bottom: 4px;
                     .tags {
                         padding-right: 8px;
+                    }
+                }
+                .ant-rate {
+                    @include mobile {
+                        font-size: 14px;
+                    }
+                    @include mobile-old {
+                        font-size: 14px;
                     }
                 }
             }

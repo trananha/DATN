@@ -1,13 +1,22 @@
-import React, {memo, useContext, useState } from "react";
-import { Modal, Input, notification,Button, Form } from 'antd';
-import { LockOutlined, MailOutlined } from '@ant-design/icons';
-import { useNavigate } from "react-router-dom";
-import { UserContext } from "../UserProvider";
+import React, {memo } from "react";
+import { Modal, Input, notification ,Button, Form } from 'antd';
+import { LockOutlined } from '@ant-design/icons';
 
 function ChangePassWord(props) {
     const handleChangePassWord = (data) => {
         console.log(data);
-        props.onClose()
+
+        if (data.new_password !== data.repeat_password) {
+            notification.error({
+                message: 'Mật khẩu lặp lại phải trùng khớp với mật khẩu mới'
+            })
+        } else if (data.new_password.length < 8) {
+            notification.error({
+                message: 'Mật khẩu cần ít nhất 8 kí tự hoặc chữ số'
+            })
+        } else {
+
+        }
 
     }
 
@@ -30,7 +39,7 @@ function ChangePassWord(props) {
            >
                 <Form.Item
                     label="Mật khẩu hiện tại"
-                    name="old-password"
+                    name="old_password"
                     rules={[
                         {
                             required: true,
@@ -42,12 +51,12 @@ function ChangePassWord(props) {
                     <Input.Password 
                         size="large"
                         prefix={<LockOutlined/>}
-                        placeholder="Nhập mật khẩu"
+                        placeholder="Nhập mật khẩu hiện tại"
                     />
                 </Form.Item>
                 <Form.Item
                     label="Mật khẩu mới"
-                    name="new-password"
+                    name="new_password"
                     rules={[
                         {
                             required: true,
@@ -59,12 +68,12 @@ function ChangePassWord(props) {
                     <Input.Password 
                         size="large"
                         prefix={<LockOutlined/>}
-                        placeholder="Nhập mật khẩu"
+                        placeholder="Nhập mật khẩu mới"
                     />
                 </Form.Item>
                 <Form.Item
                     label="Nhập lại mật khẩu mới"
-                    name="repeat-password"
+                    name="repeat_password"
                     rules={[
                         {
                             required: true,
@@ -76,7 +85,7 @@ function ChangePassWord(props) {
                     <Input.Password 
                         size="large"
                         prefix={<LockOutlined/>}
-                        placeholder="Nhập mật khẩu"
+                        placeholder="Nhập lại mật khẩu mới"
                     />
                 </Form.Item>
              

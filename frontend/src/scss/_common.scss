@@ -158,6 +158,12 @@ $desktop-width: 1300px;
     color: $color--secondary;
     border-bottom: 1px solid $color--secondary;
     font-size: 28px;
+    @include mobile {
+        font-size: 20px;
+    }
+    @include mobile-old {
+        font-size: 18px;
+    }
 }
 
 
@@ -196,10 +202,19 @@ a:hover {
 }
 
 //select
+.ant-select {
+    border: 1px solid $color--primary;
+    height: 31px;
+}
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+    border-color: $color--primary;
+    
+    box-shadow: none;
+}
 .ant-select:not(.ant-select-customize-input) .ant-select-selector {
     background-color: transparent;
-    border: 1px solid $color--primary;
     color: white;
+    border: none;
 }
 .ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input) .ant-select-selector {
     border: none;
@@ -244,9 +259,20 @@ a:hover {
 
 // date picker
 .ant-picker {
-    background-color: $color--primary;
+    background-color: inherit;
     border: 1px solid $color--primary;
     color: white;
+    
+    .ant-picker-input > input {
+        color: white;
+    }
+    .ant-picker-suffix {
+        color: white;
+    }
+}
+.ant-picker:hover, .ant-picker-focused {
+    border-color: $color--primary;
+    box-shadow: none;
 }
 
 //input search
@@ -335,6 +361,10 @@ a:hover {
             display: inline-block;
             margin: 8px;
             cursor: pointer;
+            @include mobile-old {
+                padding: 2px 4px;
+                font-size: 14px;
+            }
         }
         li:hover{
             background-color: $color--button;
@@ -349,3 +379,25 @@ a:hover {
 .ant-menu.ant-menu-dark .ant-menu-item-selected, .ant-menu-submenu-popup.ant-menu-dark .ant-menu-item-selected {
     background-color: $color--button;
 }
+// svg
+.ant-empty-img-simple-ellipse {
+    fill: none;
+}
+
+// scrollbar 
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    border-radius: 4px;
+    width: 10px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: $color--button;
+    border-radius: 10px;
+  }

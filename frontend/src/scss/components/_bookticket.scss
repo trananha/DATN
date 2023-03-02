@@ -9,6 +9,7 @@
         flex: 1;
         margin-top: 24px;
         //overflow: scroll;
+        
 
 
         .step-1 {
@@ -16,6 +17,7 @@
             img {
                 width: 100%;
                 border-radius: 12px;
+                margin-bottom: 12px;
             }
             .showtime {
                 flex: 1;
@@ -51,13 +53,21 @@
         .step-2 {
             color: white;
             .map {
+                width: 100%;
+                margin-bottom: 12px;
                 background-color: $color--background;
+                
+                
                 .seat {
                     font-size: 14px;
                     display: flex;
                     flex-direction: column;
                     align-items: center;
                     justify-content: center;
+                    @include mobile-old {
+                        overflow-x: auto;
+                        display: block;
+                    }
                     .seat-row {
                         display: flex;
                         flex-wrap: nowrap;
@@ -76,6 +86,12 @@
                                 min-width: 32px;
                                 margin: 4px;
                             }
+                            @include mobile-old {
+                                font-size: 12px;
+                                min-width: 32px;
+                                margin: 4px;
+
+                            }
                         }
                         .seat-item:hover{
                             background-color: $color--button;
@@ -93,6 +109,7 @@
                 }
             }
             .info {
+                width: 100%;
                 display: flex;
                 flex-direction: column;
                 .explain {
@@ -233,5 +250,9 @@
     }
     .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after {
         background-color: $color--primary;
+    }
+    .switch-button{
+        margin: 12px;
+        align-self: flex-end;
     }
 }

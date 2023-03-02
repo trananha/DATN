@@ -1,30 +1,22 @@
-import React, {memo, useContext, useState } from "react";
+import React, {memo } from "react";
 import { Modal, Input, notification, Form, Button } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
-import { useNavigate } from "react-router-dom";
 
 function Signup(props) {
-    const navigate = useNavigate();
-    const handleSignup = (value) => {
-        console.log(value)
-        // signIn(data)
-        //     .then(data => {
-        //         console.log(data);
-        //         if(data.isSuccess) {
-        //             navigate('/', { replace: true })
-        //             notification.success({
-        //                 message: 'Đăng nhập thành công!'
-        //             })
-        //             props.onClose();
-
-
-        //         }
-        //         else {
-        //             notification.error({
-        //                 message: 'Đăng nhập thất bại',
-        //             });
-        //         }
-        //     })
+    const handleSignup = (data) => {
+        console.log(data)
+        if (data.password.length < 8) {
+            notification.error({
+                message: 'Mật khẩu cần ít nhất 8 kí tự hoặc chữ số'
+            })
+        } else if (!data.email.toLowerCase()
+        .match(
+          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        ) ) {
+            notification.error({
+                message: 'Sai định dạng email'
+            })
+        }
     }
     return (
         <Modal
@@ -86,7 +78,6 @@ function Signup(props) {
                             message: 'Vui lòng nhập mật khẩu'
                         }
                     ]}
-                    
                 >
                     <Input.Password 
                         size="large"
@@ -94,8 +85,6 @@ function Signup(props) {
                         placeholder="Nhập mật khẩu"
                     />
                 </Form.Item>
-             
-
                 <Form.Item
                 >
                     <Button
@@ -107,9 +96,7 @@ function Signup(props) {
                         ĐĂNG KÝ
                     </Button>
                 </Form.Item>
-
            </Form>
-           
         </Modal>
     )
 }

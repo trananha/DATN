@@ -1,19 +1,28 @@
-import React, {memo, useContext, useState } from "react";
+import React, {memo, useContext} from "react";
 import { Modal, Input, notification,Button, Form } from 'antd';
 import { LockOutlined, MailOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../UserProvider";
 
 function Login(props) {
-    const [data, setData] = useState({
-        email: '',
-        password: '',
-    });
     const navigate = useNavigate();
     const { signIn } = useContext(UserContext);
     const handleLogin = (data) => {
         console.log(data);
-        signIn(data)
+
+        if (data.password.length < 8) {
+            notification.error({
+                message: 'Mật khẩu cần ít nhất 8 kí tự hoặc chữ số'
+            })
+        } else if (!data.email.toLowerCase()
+        .match(
+          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        ) ) {
+            notification.error({
+                message: 'Sai định dạng email'
+            })
+        } else {
+            signIn(data)
             .then(data => {
                 if(data.isSuccess) {
                     navigate('/', { replace: true })
@@ -24,10 +33,11 @@ function Login(props) {
                 }
                 else {
                     notification.error({
-                        message: 'Đăng nhập thất bại',
+                        message: 'Sai mật khẩu hoặc email',
                     });
                 }
             })
+        }
     }
 
     return (
@@ -37,9 +47,6 @@ function Login(props) {
             open={props.isModalVisible}
             onCancel={props.onClose}
             width={400}
-            okText="ĐĂNG NHẬP"
-            cancelText="HỦY"
-            onOk={handleLogin}
             footer={null}
         >
             <img src="/hcmut.png" alt="logo" />
@@ -83,8 +90,6 @@ function Login(props) {
                         placeholder="Nhập mật khẩu"
                     />
                 </Form.Item>
-             
-
                 <Form.Item
                 >
                     <Button
@@ -96,12 +101,7 @@ function Login(props) {
                         ĐĂNG NHẬP
                     </Button>
                 </Form.Item>
-
            </Form>
-          
-            <span className="forgot-pass">Quên mật khẩu?</span>
-            
-
         </Modal>
     )
 }
