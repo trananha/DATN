@@ -2,31 +2,103 @@ import datetime
 from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
+from ortools.sat.python import cp_model
 
+from branch.models import Branch
 from movie.models import Movie
 from utils.api_decorator import json_response
-from utils.messages import UID_REQUIRED
+from utils.messages import *
+from utils.validate_input import validate_user
+from utils.scheduling import scheduling
 
 from .models import Showtime
 from .serializers import ShowtimeSerializer
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 @json_response
-def get_showtime_of_a_movie(request):
+def create_showtime(request):
+    user = request.user
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    scheduling()
+
+
+@api_view(['POST'])
+@json_response
+def get_showtime_of_a_movie_today(request):
     data = request.data.copy()
     movie_id = data.pop("movie_id", None)
 
     if (movie_id is None):
         raise ValidationError(
-            message=UID_REQUIRED
+            message=ID_REQUIRED
         )
 
     movie = Movie.objects.get(id=movie_id)
 
     showtime = Showtime.objects.filter(
         movie=movie,
+        date=datetime.datetime.now().date(),
     )
+
+    return ShowtimeSerializer(
+        instance=showtime,
+        many=True,
+    ).data
+
+
+@api_view(['POST'])
+@json_response
+def filter_showtime_of_a_movie(request):
+    data = request.data.copy()
+
+    movie_id = data.pop("movie_id", None)
+    branch_id = data.pop("branch_id", None)
+    date = data.pop("date", None)
+
+    if (movie_id is None):
+        raise ValidationError(
+            message=UID_REQUIRED
+        )
+
+    movie = Movie.get_by_id(id=movie_id)
+
+    if branch_id is None:
+        if date is None:
+            showtime = Showtime.objects.filter(
+                movie=movie,
+                date=datetime.datetime.now().date(),
+            )
+
+        else:
+            day, month, year = date.split("-")
+
+            showtime = Showtime.objects.filter(
+                movie=movie,
+                date=datetime.datetime(year, month, day).date(),
+            )
+
+    else:
+        branch = Branch.get_by_id(id=branch_id)
+
+        if date is None:
+            showtime = Showtime.objects.filter(
+                movie=movie,
+                room__branch=branch,
+            )
+
+        else:
+            day, month, year = date.split("-")
+
+            showtime = Showtime.objects.filter(
+                movie=movie,
+                room__branch=branch,
+                date=datetime.datetime(year, month, day).date(),
+            )
 
     return ShowtimeSerializer(
         instance=showtime,

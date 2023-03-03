@@ -59,6 +59,12 @@ class Movie(models.Model):
         blank=False,
     )
 
+    num_save = models.IntegerField(
+        default=0,
+        null=False,
+        blank=False,
+    )
+
     description = models.TextField(
         null=True,
         blank=True,

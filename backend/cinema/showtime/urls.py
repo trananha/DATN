@@ -3,5 +3,7 @@ from django.urls import path
 from showtime import views
 
 urlpatterns = [
-    path('movie/', views.get_showtime_of_a_movie),
+    path('get/', views.get_showtime_of_a_movie_today),
+    path('filter/', views.filter_showtime_of_a_movie),
+    path('create/', views.create_showtime),
 ]

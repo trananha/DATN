@@ -1,5 +1,6 @@
 # UID field
-UID_REQUIRED = 'ID is required'
+UID_REQUIRED = 'UID is required'
+ID_REQUIRED = 'ID is required'
 
 # Field must be valid
 FIELD_MUST_BE_VALID_URL = 'Field {name} must be a valid url'
@@ -58,10 +59,11 @@ CONTENT_IS_EMPTY = 'The content of this comment is empty'
 COMMENT_NOT_EXIST = 'Comment does not exist'
 
 # Branch
-BRANCH_NOT_EXIST = 'Branch does not exist'
+BRANCH_NOT_EXIST = 'This branch does not exist'
 
 # Room
 ROOM_NOT_EXIST = 'Room does not exist'
+ROOM_NAME_EXISTED = 'Room with this name already existed'
 
 # Seat
 SEAT_BOOKED = 'This seat was booked'
