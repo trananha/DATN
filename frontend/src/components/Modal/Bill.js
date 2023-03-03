@@ -53,7 +53,7 @@ function Bill(props) {
             footer={null}
         >
             <div className="logo">
-              <img src="/hcmut.png" alt="logo"/>
+              <img src="/logo.png" alt="logo"/>
               BKU CINEMA
             </div>
             <div className="title">

@@ -42,35 +42,35 @@ function HeaderComp() {
         },
         {
             label: <NavLink to={routeConstants.MOVIE_ROUTE}>PHIM ĐANG CHIẾU</NavLink>,
-            key: '3'
+            key: '2'
         },
         {
             label: <NavLink to={routeConstants.UPCOMING_ROUTE}>PHIM SẮP CHIẾU</NavLink>,
-            key: '4',
+            key: '3',
         },
         {
             label: <NavLink to={routeConstants.BRANCH_ROUTE}>RẠP CHIẾU</NavLink>,
-            key: '5',
+            key: '4',
         },
         {
             label: <NavLink to={routeConstants.CONTACT_ROUTE}>LIÊN HỆ</NavLink>,
-            key: '7',
+            key: '5',
         },
         {
             label: 'QUẢN LÝ',
-            key: '8',
+            key: '6',
             children: [
                 {
                     label: <NavLink to={routeConstants.ADMIN_MOVIE_ROUTE}>QUẢN LÝ PHIM</NavLink>,
-                    key: '9'
+                    key: '7'
                 },
                 {
                     label: <NavLink to={routeConstants.ADMIN_BRANCH_ROUTE}>QUẢN LÝ CHI NHÁNH</NavLink>,
-                    key: '10'
+                    key: '8'
                 },
                 {
                     label:<NavLink to={routeConstants.ADMIN_CONTACT_ROUTE}>QUẢN LÝ LIÊN HỆ</NavLink>,
-                    key: '11'
+                    key: '9'
                 },
 
 
@@ -103,12 +103,12 @@ function HeaderComp() {
         <Header className="header-wrapper">
 
             <Header className="header">
-                <img className="logo" src="/hcmut.png" alt="logo"/>
+                <img className="logo" src="/logo.png" alt="logo"/>
                 <Menu
                         className="menu"
                         mode="horizontal"
                         theme="dark"
-                        items={menu}
+                        items={user.admin? menu : menu.slice(0,5)}
                     />
                 
             </Header>

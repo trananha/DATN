@@ -19,6 +19,7 @@ const UserProvider = ({children}) => {
             getProfile(token)
                 .then(data => {
                     if (data.isSuccess) {
+                        console.log(data)
                         setUser({
                             data: data.data,
                             token: token,
@@ -41,7 +42,7 @@ const UserProvider = ({children}) => {
                     data: data.author,
                     token: token,
                     auth: true,
-                    admin: data.author.is_admin
+                    admin: data.data.author.is_admin
                 })
                 setNameUser(data.data.author.full_name)
             }

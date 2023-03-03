@@ -23,20 +23,21 @@ function Login(props) {
             })
         } else {
             signIn(data)
-            .then(data => {
-                if(data.isSuccess) {
-                    navigate('/', { replace: true })
-                    notification.success({
-                        message: 'Đăng nhập thành công!'
-                    })
-                    props.onClose();
-                }
-                else {
-                    notification.error({
-                        message: 'Sai mật khẩu hoặc email',
-                    });
-                }
-            })
+                .then(data => {
+                    console.log(data)
+                    if(data.isSuccess) {
+                        navigate('/', { replace: true })
+                        notification.success({
+                            message: 'Đăng nhập thành công!'
+                        })
+                        props.onClose();
+                    }
+                    else {
+                        notification.error({
+                            message: 'Sai mật khẩu hoặc email',
+                        });
+                    }
+                })
         }
     }
 
@@ -49,7 +50,7 @@ function Login(props) {
             width={400}
             footer={null}
         >
-            <img src="/hcmut.png" alt="logo" />
+            <img src="/logo.png" alt="logo" />
             <h1>ĐĂNG NHẬP</h1>
             
            <Form

@@ -130,7 +130,7 @@ function ContactComp() {
 
                 
                 <Col md={6} sm={9} xs={24} className="social">
-                    <img src="hcmut.png" alt="logo"/>
+                    <img src="logo.png" alt="logo"/>
                     <h1>BKU CINEMA</h1>
                     <h4>Liên hệ với chúng tôi qua:</h4>
                     <div className="socials">

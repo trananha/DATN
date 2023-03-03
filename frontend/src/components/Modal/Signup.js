@@ -1,6 +1,7 @@
 import React, {memo } from "react";
 import { Modal, Input, notification, Form, Button } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { signup } from "../../services/ProfileService";
 
 function Signup(props) {
     const handleSignup = (data) => {
@@ -16,6 +17,22 @@ function Signup(props) {
             notification.error({
                 message: 'Sai định dạng email'
             })
+        } else {
+            signup(data)
+                .then(data => {
+                    console.log(data);
+                    if (data.isSuccess) {
+                        notification.success({
+                            message: 'Đăng kí tài khoản thành công!'
+                        })
+                        props.onClose();
+                    } else {
+                        console.log("Hihi")
+                        notification.error({
+                            message: 'Đăng kí tài khoản thất bại'
+                        })
+                    }
+                })
         }
     }
     return (
@@ -30,7 +47,7 @@ function Signup(props) {
             onOk={handleSignup}
             footer={null}
         >
-            <img src="/hcmut.png" alt="logo" />
+            <img src="/logo.png" alt="logo" />
             <h1>ĐĂNG KÝ</h1>
             <Form
                 layout="vertical"
@@ -54,19 +71,29 @@ function Signup(props) {
                     />
                 </Form.Item>
                 <Form.Item
-                    label="Tên đăng nhập"
-                    name="username"
+                    label="Tên đầy đủ"
+                    name="full_name"
                     rules={[
                         {
                             required: true,
-                            message: 'Vui lòng nhập tên đăng nhập'
+                            message: 'Vui lòng nhập tên'
                         }
                     ]}
                 >
                     <Input 
                         size="large"
                         prefix={<UserOutlined/>}
-                        placeholder="Nhập tên"
+                        placeholder="Nhập tên đầy đủ"
+                    />
+                </Form.Item>
+                <Form.Item
+                    label="Tên đăng nhập"
+                    name="nick_name"
+                >
+                    <Input 
+                        size="large"
+                        prefix={<UserOutlined/>}
+                        placeholder="Nhập tên đăng nhập"
                     />
                 </Form.Item>
                 <Form.Item

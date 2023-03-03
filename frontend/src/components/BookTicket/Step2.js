@@ -46,7 +46,7 @@ function Step2() {
                         <div className="header">
 
                             <div className="logo">
-                                <img src="/hcmut.png" alt="logo"/>
+                                <img src="/logo.png" alt="logo"/>
                                 
                             </div>
                             <div className="name">Conan Movie 6</div>

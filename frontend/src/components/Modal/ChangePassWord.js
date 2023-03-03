@@ -29,7 +29,7 @@ function ChangePassWord(props) {
             width={400}
             footer={null}
         >
-            <img src="/hcmut.png" alt="logo" />
+            <img src="/logo.png" alt="logo" />
             <h1>ĐĂNG NHẬP</h1>
             
            <Form

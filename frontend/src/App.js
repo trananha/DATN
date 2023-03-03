@@ -1,4 +1,5 @@
 import './App.css';
+import {useContext} from "react"
 import Home from './views/Home';
 import MovieDetail from './views/MovieDetail';
 import ListBranches from './views/ListBranches';
@@ -16,7 +17,11 @@ import ManageContact from './views/Admin/ManageContact';
 import ManageRoom from './views/Admin/ManageRoom';
 import History from './views/History';
 
+import { UserContext } from './components/UserProvider';
+
+
 function App() {
+  const {user} = useContext(UserContext)
   return (
     <BrowserRouter>
       <Routes>
@@ -31,10 +36,10 @@ function App() {
         <Route path={routeConstants.UPCOMING_ROUTE} element={<Upcoming/>}/>
         <Route path={routeConstants.BOOKTICKET_ROUTE} element={<Booking/>}/>
 
-        <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={<ManageMovie/>}/>
-        <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={<ManageBranch/>}/>
-        <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={<ManageContact/>}/>
-        <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={<ManageRoom/>}/>
+        <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={user.admin? <ManageMovie/>: <Home/>}/>
+        <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={user.admin? <ManageBranch/>: <Home/>}/>
+        <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={user.admin? <ManageContact/> : <Home/>}/>
+        <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={user.admin? <ManageRoom/> : <Home/>}/>
       </Routes>
     </BrowserRouter>
   );
