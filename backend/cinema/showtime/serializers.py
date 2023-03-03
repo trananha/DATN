@@ -1,12 +1,20 @@
 from rest_framework import serializers
 
+from room.serializers import RoomSerializer
 from movie.serializers import MovieSerializer
+
 from .models import Showtime
 
 
 class ShowtimeSerializer(serializers.ModelSerializer):
     movie = MovieSerializer(
         read_only=True,
+        many=False,
+    )
+
+    room = RoomSerializer(
+        read_only=True,
+        many=False,
     )
 
     class Meta:
@@ -16,12 +24,9 @@ class ShowtimeSerializer(serializers.ModelSerializer):
             'uid',
             'movie',
             'date',
+            'time',
+            'room',
             'is_sold_out',
         )
 
-        read_only_field = (
-            'uid',
-            'movie',
-            'date',
-            'is_sold_out',
-        )
+        read_only_field = fields

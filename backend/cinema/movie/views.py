@@ -89,12 +89,10 @@ def edit_date_movie(request):
     movie.publish_date = datetime.date(year, month, day)
     movie.save()
 
-    data = MovieSerializer(
+    return MovieSerializer(
         instance=movie,
         many=False,
     ).data
-
-    return data
 
 
 @api_view(['POST'])
@@ -295,9 +293,15 @@ def save_movie(request):
     if movie_user.exists():
         movie_user = movie_user[0]
 
-        movie_user.saved = False if movie_user.saved == True else True
+        if movie_user.saved == True:
+            movie_user.saved = False
+            movie.num_save = movie.num_save-1
+        else:
+            movie_user.saved = True
+            movie.num_save = movie.num_save+1
 
         movie_user.save()
+        movie.save()
 
     else:
         movie_user = MovieUser.objects.create(

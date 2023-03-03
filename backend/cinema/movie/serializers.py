@@ -53,6 +53,7 @@ class MovieSerializer(serializers.ModelSerializer):
             'director',
             'rating',
             'num_rating',
+            'num_save',
             'tags',
         )
 

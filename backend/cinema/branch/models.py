@@ -34,3 +34,12 @@ class Branch(models.Model):
             )
         except Branch.DoesNotExist:
             raise NotFound(BRANCH_NOT_EXIST)
+
+    @staticmethod
+    def get_by_id(id):
+        try:
+            return Branch.objects.get(
+                id=id,
+            )
+        except Branch.DoesNotExist:
+            raise NotFound(BRANCH_NOT_EXIST)
