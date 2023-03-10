@@ -81,7 +81,12 @@ function ListBranchesComp() {
             </div>
             <div className="name-title">
                     <span>Lịch chiếu</span>
-                    <DatePicker/>
+                    <div>
+                        <Button type="primary">Áp dụng</Button>
+                        <DatePicker
+                            allowClear={false}
+                        />
+                    </div>
                 </div>
             <div className="showtimes">
                 {

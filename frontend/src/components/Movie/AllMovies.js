@@ -34,28 +34,27 @@ function AllMovie({type}) {
             director: 'ABC',
             num_ticket: '12121',
         },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        }
     ]
     const [data, setData] = useState(fakeData);
-  
-    useEffect(() =>{
+    const [keyword, setKeyword] = useState('');
+
+
+
+    const handleGetMovies = () => {
         getAllMovies()
-            .then(result => {
-                if (result.isSuccess) setData(result.data);
-                else notification.error({
-                    message: 'Không thể tải được danh sách phim!',
-                });
-                
-            })
+        .then(result => {
+            if (result.isSuccess) {
+                setData(result.data);
+            }
+            else notification.error({
+                message: 'Không thể tải được danh sách phim!',
+            });
+        })
+    }
+    useEffect(() =>{
+        handleGetMovies();
     }, [])
-    
-    
+
     return (
         <div className="main-content movie-container">
             <div className="name-title ">
@@ -69,14 +68,17 @@ function AllMovie({type}) {
                         allowClear
                         enterButton="Tìm kiếm"
                         style={{width: '240px'}}
+                        onSearch={word => setKeyword(word)}
+                        onPressEnter={e => setKeyword(e.target.value)}
                     />
             </div>
             <Row 
                 gutter={20} 
                 className="movie-wrapper"
             >
-                {
-                    data.map((item, key) =>
+                {   
+                
+                    data.filter(item => item.name.includes(keyword)).map((item, key) =>
                     <Col xl={6} lg={8} sm={12} xs={24} key={key}>
                         <MovieItem 
                             name={item.name}
@@ -92,5 +94,4 @@ function AllMovie({type}) {
         </div>
     )
 }
-
 export default memo(AllMovie);

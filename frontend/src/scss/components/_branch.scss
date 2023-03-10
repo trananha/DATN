@@ -3,11 +3,15 @@
     display: flex;
     align-items: center;
     flex-direction: column;
+    
     .name-title {
         width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        button {
+            margin-right: 8px;
+        }
     }
     .branch-item {
         max-width: 800px;
@@ -19,7 +23,6 @@
         align-items: center;
         margin-bottom: 24px;
         .name-branch {
-            text-transform: capitalize;
             font-size: 24px;
             margin: 12px 0;
         }
