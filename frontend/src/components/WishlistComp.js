@@ -3,8 +3,27 @@ import { Space, Table, Tag } from 'antd';
 import { getSavedMovies } from "../services/GetMoviesService";
 import { NavLink } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
-
+import { save } from "../services/ActionMovieService";
 function WishlistComp() {
+
+    const getMovies = () => {
+      getSavedMovies()
+      .then(result => {
+        if (result.isSuccess) {
+          setData(result.data)
+        }
+      })
+    }
+
+    const handleUnsave = id => {
+      console.log(id)
+      save(id)
+        .then(result => {
+          if (result.isSuccess) getMovies();
+        });
+    }
+
+
     const setKey = text => {
       return text.id
     }
@@ -21,25 +40,6 @@ function WishlistComp() {
           key: 'publish_date',
         },
         {
-          title: 'Tags',
-          dataIndex: 'tags',
-          key: 'tags',
-          render: (_, {tags}) => {
-            return (
-            <>
-              {
-              
-              tags.map((tag) => {
-                return (
-                  <Tag color={'#e9b738'} key={tag.id}>
-                    {tag.name.toUpperCase()}
-                  </Tag>
-                );
-              })}
-            </>
-          )},
-        },
-        {
           title: 'Quốc gia',
           key: 'country',
           dataIndex: 'country',
@@ -48,9 +48,9 @@ function WishlistComp() {
         {
           title: 'Action',
           key: 'action',
-          render: () => (
+          render: (_, {id}) => (
             <Space size="middle">
-              <span>Bỏ quan tâm</span>
+              <span onClick={() => handleUnsave(id)}>Bỏ quan tâm</span>
               <span>Đặt vé</span>
             </Space>
           ),
@@ -59,25 +59,25 @@ function WishlistComp() {
       const [data, setData] = useState([]);
       let displayData = [];
       useEffect(() => {
-        getSavedMovies()
-          .then(result => {
-            if (result.isSuccess) {
-              console.log(result)
-              setData(result.data)
-            }
-          })
+       getMovies()
       }, [])
       
+      
+      
       useMemo(() => {
-        displayData = data.map((item) => item.movie)
+        displayData = data.map((item) => ({
+          ...item,
+          key: item.id
+        }))
       }, [data])
 
     return (
         <div className="main-content wishlist-wrapper">
             <div className="name-title">Phim đã quan tâm</div>
             <Table 
+              className="manage"
               columns={columns} 
-              dataSource={displayData}
+              dataSource={data}
               rowKey={setKey} 
             />
         </div>

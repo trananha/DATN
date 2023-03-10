@@ -1,28 +1,100 @@
 import {React, memo, useState, useCallback, useEffect} from "react";
+import Carousel from "react-multi-carousel"
+import "react-multi-carousel/lib/styles.css";
 import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/GetMoviesService";
-import { notification, Tag, Tooltip,Button, Rate, Row, Col } from "antd";
+import { notification, Tag, Tooltip,Button, Rate, Row, Col, Divider } from "antd";
 import { save, hide } from "../services/ActionMovieService";
-import RateComp from "./RateComp";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
+import MovieItem from "./Movie/MovieItem";
 import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
-
-const fakeTags = [
-    'Hành động',
-    'Mecha',
-    'Viễn tưởng',
-    'Tình cảm',
-    'Hoạt hình',
-    'Anime',
-    'Chiến tranh',
-]
 
 function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));
     const navigate = useNavigate();
+
+
+
+
+    const responsive = {
+        lg: {
+            breakpoint: {max: 3000, min: 1024 },
+            items: 4
+        },
+        md: {
+            breakpoint: { max: 1024, min: 768 },
+            items: 3
+        },
+        sm: {
+            breakpoint: { max: 768, min: 576 },
+            items: 2
+        },
+        xs: {
+            breakpoint: { max: 576, min: 380 },
+            items: 2
+        },
+        min: {
+            breakpoint: {max: 380, min: 0},
+            items: 1
+        }
+
+       
+      };
+
+    const fakeData= [
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+    ]
 
     const [movie, setMovie] = useState({});
     const movieID = useLocation().search;
@@ -39,7 +111,13 @@ function MovieDetailComp() {
     }, [])
 
     const handleBookTicket = () => {
-        navigate(routeConstants.BOOKTICKET_ROUTE+ `?id=${id}`, {replace: false})
+        if (token) {
+            navigate(routeConstants.BOOKTICKET_ROUTE+ `?id=${id}`, {replace: false})
+        }
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để đặt vé',
+        })
+        
     }
 
 
@@ -84,6 +162,7 @@ function MovieDetailComp() {
         getDetailMovie(id)
         .then(result => {
             if (result.isSuccess) {
+                console.log(result.data);
                 setMovie(result.data);
             }
             else notification.error({
@@ -95,7 +174,6 @@ function MovieDetailComp() {
     useEffect(() => {
         getDetail(id);
     }, [id])
-    console.log(movie.rating)
     return (
         <div className="main-content movie-detail">
             <Row gutter={24} className="main-info">
@@ -176,9 +254,9 @@ function MovieDetailComp() {
                             </div>
                             <div className="desc-item">
                                 <span className="tags">Tags:</span>  
-                                { //movie.tags?
-                                    fakeTags.map((item, key) => <Tag color='#643d75' key={key}>{item.toUpperCase()}</Tag>)
-                                    // : <></>
+                                { movie.tags?
+                                    movie.tags.map((item, key) => <Tag color='#eaaf19' key={key}>{item.tag.name.toUpperCase()}</Tag>)
+                                    : <></>
                                 }
                             </div>
                             <div className="desc-item">
@@ -225,7 +303,27 @@ function MovieDetailComp() {
                     
                 </Col>
             </Row>
-            {/* <RateComp id={id}/> */}
+            <div className="trend">
+                <Divider>PHIM TƯƠNG TỰ</Divider>
+                <Carousel
+                    responsive={responsive}
+                >
+                    {
+                        fakeData.map((item, key) =>
+                            <MovieItem 
+                                key={key}
+                                name={item.name}
+                                type={"publish"}
+                                id={item.id}
+                                duration= {item.duration}
+                                isSaved={item.isSaved}
+                            />
+                        )   
+                    }
+                </Carousel>
+            </div>
+            
+
 
         </div>
     )

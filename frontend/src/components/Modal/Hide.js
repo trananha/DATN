@@ -19,7 +19,7 @@ function HideModal(props) {
     return (
         <Modal
             centered
-            className="hide-modal"
+            className="hide-modal form confirm-modal"
             open={props.isModalVisible}
             onCancel={props.onClose}
             width={480}

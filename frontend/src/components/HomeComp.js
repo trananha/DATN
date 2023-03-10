@@ -1,7 +1,7 @@
 import {React, memo} from "react";
 import Carousel from "react-multi-carousel"
 import "react-multi-carousel/lib/styles.css";
-import { Row, Col } from 'antd';
+import { Divider} from 'antd';
 import MovieItem from "./Movie/MovieItem";
 import Slider from "./Slider";
 
@@ -87,7 +87,7 @@ function HomeComp() {
         <div className="main-content home">
             <Slider/>
             <div className="trend">
-                <div className="name-title">Xu hướng</div>
+                <Divider>Xu hướng</Divider>
                 <Carousel
                     responsive={responsive}
                 >
@@ -106,7 +106,7 @@ function HomeComp() {
                 </Carousel>
             </div>
             <div className="recommend">
-                <div className="name-title">Dành cho bạn</div>
+                <Divider>DÀNH CHO BẠN</Divider>
                 <Carousel
                     responsive={responsive}
 

@@ -38,7 +38,7 @@ function RateModal(props) {
     return (
         <Modal
             centered
-            className="rate-modal"
+            className="form rate-modal"
             open={props.isModalVisible}
             onCancel={props.onClose}
             width={480}
@@ -54,7 +54,6 @@ function RateModal(props) {
                     count={10}
                      
                 />
-                {point ? <span className="ant-rate-text">{desc[point - 1]}</span> : ''}
             </span>
         </Modal>
     )
