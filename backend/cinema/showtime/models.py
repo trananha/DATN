@@ -27,19 +27,14 @@ class Showtime(models.Model):
 
     date = models.DateField(
         auto_now=False,
-        auto_now_add=True,
+        auto_now_add=False,
         editable=True,
         null=False,
         blank=False,
     )
 
-    time = models.TimeField(
-        null=False,
-        blank=False,
-    )
-
-    is_sold_out = models.BooleanField(
-        default=False,
+    time = models.CharField(
+        max_length=2,
         null=False,
         blank=False,
     )
@@ -51,6 +46,12 @@ class Showtime(models.Model):
         related_name='showtime_fk_room',
         db_column='room_id',
         db_constraint=False,
+        null=False,
+        blank=False,
+    )
+
+    is_sold_out = models.BooleanField(
+        default=False,
         null=False,
         blank=False,
     )

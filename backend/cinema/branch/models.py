@@ -19,6 +19,18 @@ class Branch(models.Model):
         null=False,
     )
 
+    phone_number = models.CharField(
+        max_length=10,
+        null=False,
+        blank=False,
+    )
+
+    num_rooms = models.IntegerField(
+        default=0,
+        null=False,
+        blank=False,
+    )
+
     date_start = models.DateField(
         auto_now=False,
         auto_now_add=True,
