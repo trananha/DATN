@@ -73,13 +73,12 @@ function AllMovie({type}) {
                     />
             </div>
             <Row 
-                gutter={20} 
                 className="movie-wrapper"
             >
                 {   
                 
                     data.filter(item => item.name.includes(keyword)).map((item, key) =>
-                    <Col xl={6} lg={8} sm={12} xs={24} key={key}>
+                    <Col xl={6} lg={8} sm={8} xs={12} key={key}>
                         <MovieItem 
                             name={item.name}
                             type={type}

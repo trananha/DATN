@@ -18,7 +18,7 @@
     }
 }
 .movie-item {
-    margin: 0 4px 12px;
+    margin: 0 8px 12px;
     border-radius: 4px;
     transition: all 0.3s;
     border: 1px solid $color--primary;
@@ -29,6 +29,9 @@
             width: 100%;
             height: 100%;
         }
+    }
+    @include mobile-old {
+        margin: 4px;
     }
     .movie-info {
         flex: 1;
@@ -54,8 +57,11 @@
                 color: $color--white;
                 font-size: 20px;
                 margin-bottom: 0;
+                @include mobile {
+                    font-size: 18px;
+                }
                 @include mobile-old {
-                    font-size: 16px;
+                    font-size: 12px;
                 }
             }
             span {
@@ -63,10 +69,15 @@
                 text-align: justify;
                 span {
                     color: $color--secondary;
-                }@include tablet-above {
+                } 
+                @include tablet-above {
                     padding: 0;
                     font-size: 14px;
                 }
+                @include mobile-old {
+                    display: none;
+                }
+
             } 
         }
         .action {
@@ -74,6 +85,11 @@
             justify-content: center;
             button {
                 margin: 4px;
+            }
+            .booking-button {
+                @include mobile-old {
+                    display: none;
+                }
             }
            
         }

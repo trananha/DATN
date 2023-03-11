@@ -1,7 +1,49 @@
 @import "variables";
+
+
+
+// Responsive
+/* Mixin */
+/* Set các giá trị với màn hình tương ứng */
+$mobile-width: 480px; 
+$tablet-width: 768px; 
+$tablet-above-width: 992px;
+$desktop-width: 1300px;  
+@mixin mobile-old { @media (max-width: $mobile-width) {     
+    @content;   
+   } 
+  }  
+
+@mixin mobile { @media (max-width: $tablet-width) and (min-width: $mobile-width) {     
+  @content;   
+ } 
+}  
+
+@mixin tablet { @media (min-width: $tablet-width) and (max-width: $tablet-above-width) {       
+   @content;   
+ } 
+}  
+@mixin tablet-above { @media (min-width: $tablet-above-width) and (max-width: $desktop-width) {       
+    @content;   
+  } 
+ } 
+ @mixin desktop { @media (min-width: $desktop-width) {       
+    @content;   
+  } 
+ } 
+// @mixin desktop {   @media (min-width: #{$desktop-width}) {     
+//   @content;  
+//  } 
+// }
+
+
+
 * {
     text-decoration: none;
     font-family: $fontDosis--Regular;
+    @include mobile-old {
+        font-size: 12px;
+    }
 }
 
 @mixin font14-20 {
@@ -41,41 +83,14 @@
 }
 
 
-// Responsive
-/* Mixin */
-/* Set các giá trị với màn hình tương ứng */
-$mobile-width: 480px; 
-$tablet-width: 768px; 
-$tablet-above-width: 992px;
-$desktop-width: 1300px;  
-@mixin mobile-old { @media (max-width: $mobile-width) {     
-    @content;   
-   } 
-  }  
-
-@mixin mobile { @media (max-width: $tablet-width) and (min-width: $mobile-width) {     
-  @content;   
- } 
-}  
-
-@mixin tablet { @media (min-width: $tablet-width) and (max-width: $tablet-above-width) {       
-   @content;   
- } 
-}  
-@mixin tablet-above { @media (min-width: $tablet-above-width) and (max-width: $desktop-width) {       
-    @content;   
-  } 
- } 
- @mixin desktop { @media (min-width: $desktop-width) {       
-    @content;   
-  } 
- } 
-// @mixin desktop {   @media (min-width: #{$desktop-width}) {     
-//   @content;  
-//  } 
-// }
 .ant-btn {
+    padding: 4px 12px;
     min-width: 70px;
+    @include mobile-old {
+        font-size: 12px;
+        padding: 2px 6px;
+        min-width: 30px;
+    }
 }
 
 .ant-btn:hover {
@@ -124,6 +139,7 @@ $desktop-width: 1300px;
 .border {
     border: 1px solid $color--primary;
 }
+
 .ant-btn-primary {
     background-color: $color--button;
     color: $color--white;
