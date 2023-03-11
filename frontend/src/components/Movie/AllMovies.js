@@ -1,7 +1,7 @@
 import {React, memo, useState, useEffect} from "react";
-import { getAllMovies } from "../../services/GetMoviesService";
+import { getAllMovies } from "../../services/MoviesService";
 import MovieItem from "./MovieItem";
-import { notification, Row, Col, Input } from 'antd';
+import {  Row, Col, Input } from 'antd';
 const {Search} = Input
 
 function AllMovie({type}) {
@@ -42,14 +42,12 @@ function AllMovie({type}) {
 
     const handleGetMovies = () => {
         getAllMovies()
-        .then(result => {
-            if (result.isSuccess) {
-                setData(result.data);
-            }
-            else notification.error({
-                message: 'Không thể tải được danh sách phim!',
-            });
-        })
+            .then(result => {
+                console.log(result)
+                if (result.isSuccess) {
+                    setData(result.data);
+                }
+            })
     }
     useEffect(() =>{
         handleGetMovies();

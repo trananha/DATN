@@ -1,30 +1,29 @@
 import React, {memo} from "react";
 import tags from "../../utils/tags";
-import { Button, Form, Input, Modal, Checkbox, InputNumber, Select, notification } from 'antd';
-function AddMovie(props) {
-    const onFinish = (values) => {
-        const submitValues = {
-            ...values,
-
-        }
-        console.log(submitValues);
+import { Button, Form, Input, Modal, InputNumber, Select, notification } from 'antd';
+import { addMovie } from "../../services/MoviesService";
+function AddMovie({onClose, isModalVisible, type, movie}) {
+    console.log(movie)
+    const onFinish = (data) => {
+        console.log(data)
+        addMovie(data)
+            .then(result => console.log(result))
     }
     return (
         <Modal
             centered
             className="form"
-            open={props.isModalVisible}
-            onCancel={props.onClose}
+            open={isModalVisible}
+            onCancel={onClose}
             width={600}
-            okText="ẨN PHIM"
-            cancelText="HỦY"
-            title="Thêm phim"
+            title= {type === "add"? "Thêm phim": "Thông tin phim"}
             footer={null}
         >
            <Form
                 labelCol={{span: 6}}
                 className="form-add-movie"
                 onFinish={onFinish}
+                initialValues={movie}
            >
                 <Form.Item
                     label="Tên phim"
@@ -44,7 +43,7 @@ function AddMovie(props) {
                 >
                     <Input placeholder="Nhập quốc gia"/>
                 </Form.Item>
-                <Form.Item
+                {/* <Form.Item
                     label="Hình thức"
                     name="form"
                 >
@@ -54,7 +53,7 @@ function AddMovie(props) {
                         <Checkbox value="thuyetminh">Thuyết minh</Checkbox>
                         <Checkbox value="longtieng">Lồng tiếng</Checkbox>
                     </Checkbox.Group>
-                </Form.Item>
+                </Form.Item> */}
 
                 <Form.Item
                     label="Hãng sản xuất"
@@ -101,9 +100,9 @@ function AddMovie(props) {
                         mode="multiple"
                         allowClear
                         placeholder="Chọn một hoặc nhiều tags"
-                        options={tags.map(item => ({
+                        options={tags.map((item) => ({
+                            label: item,
                             value: item,
-                            label: item
                         }))}
                     />
                 </Form.Item>
@@ -115,11 +114,11 @@ function AddMovie(props) {
                         htmlType="submit"
                         
                     >
-                        THÊM PHIM
+                        {type === "add"? "THÊM PHIM" : "CẬP NHẬT"}
                     </Button>
                     <Button
                         type="secondary"
-                        onClick={props.onClose}
+                        onClick={onClose}
                         className="cancel-btn"
                         
                     >

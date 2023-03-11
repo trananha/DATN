@@ -96,3 +96,33 @@ export const getRecommendMovies = async () => {
         });
     return result;
 }
+
+export const addMovie = async (data) => {
+    const url = API_URL + 'movies/create/';
+    const formData = new FormData();
+
+    let res
+    for (const value in data) {
+        formData.append(value, data[value]);
+    }
+    
+    await fetch(url, {
+        method: 'POST',
+        mode: 'cors',
+        body: formData
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}

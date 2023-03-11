@@ -1,7 +1,8 @@
-import React, {memo, useState, useCallback} from "react";
+import React, {memo, useState, useCallback, useEffect} from "react";
 import {Table, Button, Space, Input} from "antd";
 import ReplyContact from "../Modal/ReplyContact";
-import {CheckOutlined, CloseOutlined} from "@ant-design/icons"
+import {CheckOutlined, CloseOutlined} from "@ant-design/icons";
+import { getContacts } from "../../services/ContactService";
 const {Search} = Input
 
 
@@ -60,62 +61,18 @@ function ManageContactComp () {
             topic: 'Vấn đề đặt vé',
             status: 'Chưa phản hồi'
         },
-        {
-            key: '3',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Đã phản hồi'
-        },
-        {
-            key: '4',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '5',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Đã phản hồi'
-        },
-        {
-            key: '6',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '7',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '8',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '9',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '10',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '11',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-
+      
     ]
+
+    const getAllContacts = () => {
+        getAllContacts()
+            .then(result => console.log(result));
+    }
+
+    useEffect(() => {
+        getContacts()
+    })
+
     return (
         <div className="main-content manage">
             <div className="name-title">

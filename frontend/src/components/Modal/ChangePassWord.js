@@ -10,9 +10,9 @@ function ChangePassWord(props) {
             notification.error({
                 message: 'Mật khẩu lặp lại phải trùng khớp với mật khẩu mới'
             })
-        } else if (data.new_password.length < 8) {
+        } else if (data.new_password.length < 6) {
             notification.error({
-                message: 'Mật khẩu cần ít nhất 8 kí tự hoặc chữ số'
+                message: 'Mật khẩu cần ít nhất 6 kí tự hoặc chữ số'
             })
         } else {
 
