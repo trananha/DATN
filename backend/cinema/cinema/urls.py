@@ -30,4 +30,5 @@ urlpatterns = [
     path('room/', include('room.urls')),
     path('ticket/', include('ticket.urls')),
     path('attachment/', include('attachment.urls')),
+    path('contact/', include('contact.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

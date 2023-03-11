@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     'room',
     'seat',
     'ticket',
+    'contact',
 ]
 
 REST_FRAMEWORK = {
