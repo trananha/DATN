@@ -11,6 +11,4 @@ class CategorySerializer(serializers.ModelSerializer):
             'id', 'name',
         )
 
-        read_only_field = (
-            'id', 'name',
-        )
+        read_only_field = fields

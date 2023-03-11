@@ -54,5 +54,8 @@ def validate_user(user, admin_required=False):
         if not user.is_authenticated:
             raise ValidationError(PLEASE_LOGIN)
     else:
+        if not user.is_authenticated:
+            raise ValidationError(PLEASE_LOGIN)
+
         if user.is_admin == False and user.is_authenticated:
             raise ValidationError(PERMISSION_NOT_HAVE)
