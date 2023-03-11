@@ -3,7 +3,8 @@ from django.urls import path
 from movie import views
 
 urlpatterns = [
-    path('all/', views.get_showing_movies),
+    path('publish/', views.get_showing_movies),
+    path('all/', views.get_all_movies),
     path('detail/', views.get_detail_movie),
     path('edit_date/', views.edit_date_movie),
     path('rate/', views.rate_movie),
