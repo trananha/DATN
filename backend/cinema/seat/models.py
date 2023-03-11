@@ -20,8 +20,8 @@ class Chair(models.Model):
 
     name = models.CharField(
         max_length=5,
-        null=True,
-        blank=True,
+        null=False,
+        blank=False,
     )
 
     row_no = models.IntegerField(

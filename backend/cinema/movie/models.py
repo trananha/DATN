@@ -93,7 +93,7 @@ class Movie(models.Model):
             raise ValidationError(MOVIE_NOT_EXIST)
 
     def __str__(self):
-        return f'{self.name}'
+        return f'{self.id}- {self.name}'
 
 
 class MovieCategory(models.Model):

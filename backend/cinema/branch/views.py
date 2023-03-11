@@ -3,7 +3,10 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
 
 from utils.api_decorator import json_response
-from utils.validate_input import validate_user
+from utils.validate_input import (
+    validate_user,
+    validate_phone_number,
+)
 
 from .models import Branch
 from .serializers import BranchSerializer
@@ -23,9 +26,13 @@ def create_branch(request):
     branch_name = data.pop("name", "")
     address = data.pop("address", "")
 
+    phone_number = data.pop("phone_number", None)
+    validate_phone_number(phone_number=phone_number)
+
     branch = Branch.objects.create(
         name=branch_name,
         address=address,
+        phone_number=phone_number,
     )
 
     return BranchSerializer(
@@ -54,6 +61,23 @@ def edit_branch(request):
 
     branch.address = address
     branch.save()
+
+    return BranchSerializer(
+        instance=branch,
+        many=False,
+    ).data
+
+
+@api_view(['POST'])
+@json_response
+def get_info_branch(request):
+    data = request.data.copy()
+
+    branch_name = data.pop("name", "")
+
+    branch = Branch.get_by_name(
+        name=branch_name,
+    )
 
     return BranchSerializer(
         instance=branch,

@@ -19,6 +19,7 @@ from .serializers import ShowtimeSerializer
 @json_response
 def create_showtime(request):
     user = request.user
+
     validate_user(
         user=user,
         admin_required=True,
@@ -79,7 +80,11 @@ def filter_showtime_of_a_movie(request):
 
             showtime = Showtime.objects.filter(
                 movie=movie,
-                date=datetime.datetime(year, month, day).date(),
+                date=datetime.datetime(
+                    int(year),
+                    int(month),
+                    int(day)
+                ).date(),
             )
 
     else:
@@ -97,7 +102,11 @@ def filter_showtime_of_a_movie(request):
             showtime = Showtime.objects.filter(
                 movie=movie,
                 room__branch=branch,
-                date=datetime.datetime(year, month, day).date(),
+                date=datetime.datetime(
+                    int(year),
+                    int(month),
+                    int(day)
+                ).date(),
             )
 
     return ShowtimeSerializer(

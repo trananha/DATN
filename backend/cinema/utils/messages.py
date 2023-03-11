@@ -32,7 +32,7 @@ EMPTY_NICKNAME_FIELDS = 'Nick name must not be empty'
 EMPTY_PHONENUMBER_FIELDS = 'Phone number must not be empty'
 
 # Field exceed max length
-MAX_LENGTH_PHONE_NUMBER = 'Phone number is only maximum 16 chars'
+LENGTH_PHONE_NUMBER = 'Phone number have to be exactly 10 chars'
 MAX_LENGTH_FULLNAME = 'Full name is only maximum 255 chars'
 MAX_LENGTH_NICK_NAME = 'NICK name is only maximum 255 chars'
 MAX_LENGTH_EMAIL = 'Email is only maximum 255 chars'

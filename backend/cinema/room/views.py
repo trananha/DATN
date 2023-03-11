@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from rest_framework.decorators import api_view
-from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework.exceptions import ValidationError
 
+from seat.views import create_chair
 from branch.models import Branch
 from utils.api_decorator import json_response
 from utils.validate_input import validate_user
@@ -40,6 +41,12 @@ def create_room(request):
         room = Room.objects.create(
             name=room_name,
             branch=branch,
+            num_column=num_column,
+            num_row=num_row,
+        )
+
+        create_chair(
+            room=room,
             num_column=num_column,
             num_row=num_row,
         )

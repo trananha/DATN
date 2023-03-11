@@ -22,16 +22,20 @@ class MoviesPartialSolutionPrinter(cp_model.CpSolverSolutionCallback):
 
     def on_solution_callback(self):
         self._solution_count += 1
+
         print('Solution %i' % self._solution_count)
+
         for d in range(self._num_days):
             print('Day %i' % d)
+
             for r in self._num_rooms:
                 print('At room %i' % r)
+
                 for s in range(self._num_showtimes):
                     for m in self._all_movies:
                         if self.Value(self._showtimes[(m[0], d, r, s)]):
                             print('  Showtime %i: %s' % (s, m[0]))
-        
+
         if self._solution_count >= self._solution_limit:
             print('Stop search after %i solutions' % self._solution_limit)
             self.StopSearch()
