@@ -4,7 +4,7 @@ import "react-multi-carousel/lib/styles.css";
 import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
 import { useLocation } from "react-router-dom";
-import { getDetailMovie } from "../services/GetMoviesService";
+import { getDetailMovie } from "../services/MoviesService";
 import { notification, Tag, Tooltip,Button, Rate, Row, Col, Divider } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import { useNavigate } from "react-router-dom";
@@ -173,7 +173,7 @@ function MovieDetailComp() {
 
     useEffect(() => {
         getDetail(id);
-    }, [id])
+    }, [id, getDetail])
     return (
         <div className="main-content movie-detail">
             <Row gutter={24} className="main-info">
@@ -246,9 +246,9 @@ function MovieDetailComp() {
                                     </>
                                 }   
                             </div>
-                            <div className="desc-item">
+                            {/* <div className="desc-item">
                                 Hình thức: <span className="value">Lồng tiếng, Thuyết minh, Phụ đề</span>
-                            </div>
+                            </div> */}
                             <div className="desc-item">
                                 Hãng sản suất: <span className="value">{movie.studio || "No data"}</span>
                             </div>

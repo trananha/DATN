@@ -1,29 +1,45 @@
-import React, {memo, useState, useCallback} from "react";
+import React, {memo, useState, useCallback, useEffect} from "react";
+import { NavLink } from "react-router-dom";
 import {Table, Button, Space, Input} from "antd";
 import AddMovie from "../Modal/AddMovie";
 import DeleteMovie from "../Modal/DeleteMovie";
+import { getAllMovies } from "../../services/MoviesService";
+import routeConstants from "../../utils/routeConstants";
 const {Search} = Input
-
 
 function ManageMovieComp () {
 
+    const [data, setData] = useState([]);
+    const [movie, setMovie] = useState({});
+
     const [addMovieVisible, setAddMovieVisible] = useState(false);
+    const [editMovieVisible, setEditMovieVisible] = useState(false);
+
     const [nameMovie, setNameMovie] = useState('');
+
     const handleCloseAddMovie = useCallback(() => {
         setAddMovieVisible(false);
     }, [])
+
+    const handleCloseEditMovie = useCallback(() => {
+        setEditMovieVisible(false);
+    }, [])
+
 
     const [deleteMovieVisible, setDeleteMovieVisible] = useState(false);
     const handleCloseDeleteMovie = useCallback(() => {
         setDeleteMovieVisible(false);
     }, [])
 
-
+    const setKey = text => {
+        return text.id
+    }
     const columns = [
         {
             title: 'Tên phim',
             dataIndex: 'name',
             key: 'name',
+            render: (_, {id, name}) => <NavLink to={routeConstants.MOVIEDETAIL_ROUTE + `?id=${id}`}>{name}</NavLink>,
         },
         {
             title: 'Ngày công chiếu',
@@ -40,84 +56,28 @@ function ManageMovieComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, movie) => <Space size="middle">
-                <span>Thông tin</span>
+                <span
+                    onClick={() => {
+                        setMovie(movie);
+                        setEditMovieVisible(true)
+                    }}
+                >Thông tin</span>
                 <span onClick={() => {
                     setNameMovie(movie.name)
                     setDeleteMovieVisible(true)
                 }}>Xoá</span>
-                {/* <span>Thống kê</span> */}
             </Space>
         }
     ]
-    const fakeData = [
-        {
-            key: '1',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '2',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '3',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '4',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '5',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '6',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '7',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '8',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '9',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '10',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
-        {
-            key: '11',
-            name: 'Conan Movie 6',
-            status: 'Đang công chiếu',
-            publish_date: '22/10/2022',
-        },
 
-    ]
+    useEffect(() => {
+        getAllMovies()
+            .then(result => {
+                if (result.isSuccess) setData(result.data)
+            })
+    }, []) 
+    console.log(data)
+
     return (
         <div className="main-content manage-movie manage">
             <div className="name-title">
@@ -134,19 +94,35 @@ function ManageMovieComp () {
                         onClick={() => setAddMovieVisible(true)}
                     >Thêm phim
                     </Button>
-                    <AddMovie
-                        onClose={handleCloseAddMovie}
-                        isModalVisible={addMovieVisible}
-                    />
+                  
+                  
                     
                 </div>
             </div>
             
             <Table
                 columns={columns}
-                dataSource={fakeData}
+                dataSource={data}
                 clasName="table"
+                rowKey={setKey} 
             />
+            {
+                addMovieVisible && (
+                    <AddMovie
+                        onClose={handleCloseAddMovie}
+                        isModalVisible={addMovieVisible}  
+                        type="add"
+                />)
+            }
+            {
+                editMovieVisible && (
+                    <AddMovie
+                        onClose={handleCloseEditMovie}
+                        isModalVisible={editMovieVisible}  
+                        type="edit"
+                        movie={movie}
+                />)
+            }
             <DeleteMovie
                 onClose={handleCloseDeleteMovie}
                 isModalVisible={deleteMovieVisible}

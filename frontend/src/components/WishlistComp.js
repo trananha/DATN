@@ -1,6 +1,6 @@
-import {React, memo, useEffect, useState, useMemo} from "react"
-import { Space, Table, Tag } from 'antd';
-import { getSavedMovies } from "../services/GetMoviesService";
+import {React, memo, useEffect, useState} from "react"
+import { Space, Table} from 'antd';
+import { getSavedMovies } from "../services/MoviesService";
 import { NavLink } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import { save } from "../services/ActionMovieService";
@@ -57,19 +57,9 @@ function WishlistComp() {
         },
       ];
       const [data, setData] = useState([]);
-      let displayData = [];
       useEffect(() => {
        getMovies()
       }, [])
-      
-      
-      
-      useMemo(() => {
-        displayData = data.map((item) => ({
-          ...item,
-          key: item.id
-        }))
-      }, [data])
 
     return (
         <div className="main-content wishlist-wrapper">

@@ -10,9 +10,9 @@ function Login(props) {
     const handleLogin = (data) => {
         console.log(data);
 
-        if (data.password.length < 8) {
+        if (data.password.length < 6) {
             notification.error({
-                message: 'Mật khẩu cần ít nhất 8 kí tự hoặc chữ số'
+                message: 'Mật khẩu cần ít nhất 6 kí tự hoặc chữ số'
             })
         } else if (!data.email.toLowerCase()
         .match(

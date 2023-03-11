@@ -1,5 +1,5 @@
 import {React, memo, useState, useEffect, useContext} from "react";
-import { getRecommendMovies } from "../../services/GetMoviesService";
+import { getRecommendMovies } from "../../services/MoviesService";
 import MovieItem from "./MovieItem";
 import { notification, Row, Col } from 'antd';
 import { UserContext } from "../UserProvider";

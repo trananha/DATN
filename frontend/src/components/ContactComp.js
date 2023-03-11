@@ -5,7 +5,8 @@ import {
     InstagramFilled,
     MailFilled
 } from '@ant-design/icons'
-import { Button, Form, Input, Row, Col, notification } from 'antd'
+import { Button, Form, Input, Row, Col, notification } from 'antd';
+import { send_contact } from "../services/ContactService";
 
 function ContactComp() {
     const socials = [
@@ -32,7 +33,7 @@ function ContactComp() {
     ]
 
     const handleSendContact = (data) => {
-        console.log(data);
+        
         if (!data.email.toLowerCase()
         .match(
           /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
@@ -41,7 +42,10 @@ function ContactComp() {
                 message: 'Sai định dạng email'
             })
         } else {
-
+            send_contact(data)
+                .then(result => {
+                    if (result.isSuccess) notification.success({message: "Gửi liên hệ thành công"})
+                });
         }
     }
 
@@ -58,7 +62,7 @@ function ContactComp() {
                     >
                         <Form.Item
                             label="Họ và tên"
-                            name="fullname"
+                            name="name"
                             rules={[
                                 {
                                     required: true,
@@ -88,7 +92,7 @@ function ContactComp() {
 
                         <Form.Item
                             label="Chủ đề"
-                            name="title"
+                            name="topic"
                             rules={[
                                 {
                                     required: true,

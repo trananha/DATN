@@ -16,15 +16,13 @@ from .serializers import ContactSerializer
 @json_response
 def create_contact(request):
     data = request.data.copy()
-
-    name = data.pop('name', None)
+    name = data.get('name', None)
     if name is None:
         raise ValidationError(CONTACT_NAME_EMPTY)
 
     email = data.pop('email', None)
     if email is None:
         raise ValidationError(CONTACT_EMAIL_EMPTY)
-
     validate_email(email=email)
 
     topic = data.pop('topic', None)
@@ -52,6 +50,7 @@ def create_contact(request):
 @json_response
 def get_contacts(request):
     user=request.user
+    print(user)
 
     validate_user(
         user=user,
