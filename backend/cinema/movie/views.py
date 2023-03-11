@@ -232,7 +232,6 @@ def create_movies(request):
     director = data.get('director', None)
     duration = data.get('duration', 120)
     studio = data.get('studio', None)
-    publish_date = data.get('publish_date', None)
     description = data.get('description', None)
 
     movie = Movie.objects.create(
@@ -241,7 +240,6 @@ def create_movies(request):
         director=director,
         duration=duration,
         studio=studio,
-        publish_date=publish_date,
         description=description,
     )
 

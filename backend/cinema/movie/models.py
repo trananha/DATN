@@ -25,8 +25,8 @@ class Movie(models.Model):
         auto_now=False,
         auto_now_add=False,
         editable=True,
-        null=False,
-        blank=False,
+        null=True,
+        blank=True,
     )
 
     studio = models.CharField(
