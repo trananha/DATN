@@ -4,6 +4,10 @@ from .models import Contact
 
 
 class ContactSerializer(serializers.ModelSerializer):
+    time = serializers.DateTimeField(
+        format="%d/%m/%Y %H:%M:%S",
+    )
+
     class Meta:
         model = Contact
 
