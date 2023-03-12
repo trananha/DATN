@@ -97,6 +97,11 @@ $desktop-width: 1300px;
     color: $color--button;
     border-color: $color--button;
 }
+.ant-btn-default {
+    background-color: transparent;
+    border-color: white;
+    color: white;
+}
 .ant-btn-primary:focus {
     color: white;
     border-color: $color--button;

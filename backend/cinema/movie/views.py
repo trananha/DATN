@@ -69,6 +69,31 @@ def get_showing_movies(request):
     return data
 
 
+@api_view(['GET'])
+@json_response
+def get_all_movies(request):
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).all()
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
+
+
 @api_view(['POST'])
 @json_response
 def edit_date_movie(request):

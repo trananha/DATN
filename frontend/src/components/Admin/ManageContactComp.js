@@ -1,12 +1,18 @@
-import React, {memo, useState, useCallback, useEffect} from "react";
-import {Table, Button, Space, Input} from "antd";
+import React, {memo, useState, useCallback, useEffect, useContext} from "react";
+import {Table, Button, Space, Input, Switch} from "antd";
 import ReplyContact from "../Modal/ReplyContact";
 import {CheckOutlined, CloseOutlined} from "@ant-design/icons";
 import { getContacts } from "../../services/ContactService";
+import { UserContext } from "../UserProvider";
 const {Search} = Input
 
 
 function ManageContactComp () {
+    const {user} = useContext(UserContext);
+    const token = user.token;
+    const [data, setData] = useState([]);
+    const [keyword, setKeyword] = useState('');
+    const [contact, setContact] = useState({});
 
     const [replyModalVisible, setReplyModalVisible] = useState(false);
     const handleCloseReplyModal = useCallback(() => {
@@ -27,11 +33,12 @@ function ManageContactComp () {
         {
             title: 'Tình trạng',
             dataIndex: 'status',
+            
             key: 'status',
             render: (_, text) => <Space size="middle">
                 {
-                    text.status === "Đã phản hồi"? <CheckOutlined/>
-                    : <CloseOutlined/>
+                    text.status? <span>Đã phản hồi</span>
+                    : <span> Chưa phản hồi</span>
                 }
                 {text.status}
             </Space>
@@ -40,9 +47,12 @@ function ManageContactComp () {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',
-            render: () => <Space size="middle">
+            render: (_, contact) => <Space size="middle">
                 <span
-                    onClick={() => setReplyModalVisible(true)}
+                    onClick={() => {
+                        setContact(contact);
+                        setReplyModalVisible(true);
+                    }}
                 >Trả lời</span>
                 <span>Xoá</span>
             </Space>
@@ -65,13 +75,16 @@ function ManageContactComp () {
     ]
 
     const getAllContacts = () => {
-        getAllContacts()
-            .then(result => console.log(result));
+        getContacts(token)
+            .then(result => {
+                console.log(result.data)
+                if (result.isSuccess) setData(result.data)
+            });
     }
 
     useEffect(() => {
-        getContacts()
-    })
+        getAllContacts()
+    }, [])
 
     return (
         <div className="main-content manage">
@@ -79,10 +92,12 @@ function ManageContactComp () {
                 <span>QUẢN LÝ LIÊN HỆ</span>
                 <div className="action">
                     <Search
-                        placeholder="Nhập tên liên hệ..."
+                        placeholder="Nhập tên chủ đề..."
                         allowClear
                         enterButton="Tìm kiếm"
                         style={{width: '240px'}}
+                        onSearch={word => setKeyword(word)}
+                        onPressEnter={e => setKeyword(e.target.value)}
                     />
                     <Button 
                         type="primary"
@@ -94,12 +109,17 @@ function ManageContactComp () {
             
             <Table
                 columns={columns}
-                dataSource={fakeData}
+                dataSource={data.filter(item => item.topic.includes(keyword)).map((item, index) => ({
+                    ...item,
+                    key: index,
+                    status: item.is_replied
+                }))}
                 clasName="table"
             />
             <ReplyContact
                 isModalVisible={replyModalVisible}
                 onClose={handleCloseReplyModal}
+                data={contact}
             />
         </div>
     )
