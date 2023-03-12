@@ -29,18 +29,17 @@ export const send_contact = async (data) => {
     return res;
 }
 
-export const getContacts = async () => {
+export const getContacts = async (token) => {
     const url = API_URL + 'contact/get/';
-    const token = JSON.parse(localStorage.getItem("token"));
-    console.log(token)
+    console.log(url)
     let res
     await fetch(url, {
         method: 'GET',
-        mode: 'cors',
-        header: {
-            'Content-Type': 'application/json',
+        headers: {
+            //'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + token
-        }
+        },
+        mode: 'cors',
     })
         .then(res => (res).json())
         .then(

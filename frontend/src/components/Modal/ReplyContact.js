@@ -1,6 +1,6 @@
 import React, {memo} from "react";
 import { Button, Form, Input, Modal, Checkbox, InputNumber, Select, notification } from 'antd';
-function ReplyContact(props) {
+function ReplyContact({isModalVisible, onClose, data}) {
     const onFinish = (values) => {
         const submitValues = {
             ...values,
@@ -12,20 +12,20 @@ function ReplyContact(props) {
         <Modal
             centered
             className="form reply-contact"
-            open={props.isModalVisible}
-            onCancel={props.onClose}
+            open={isModalVisible}
+            onCancel={onClose}
             width={600}
             title="Trả lời liên hệ"
             footer={null}
         >
             <div className="contact-content">
                 <div className="info">
-                    <div>Tên người gửi: <span>Lilly Sophie</span></div>
-                    <div>Chủ đề liên hệ: <span>Vấn đề đặt vé</span></div>
+                    <div>Tên người gửi: <span>{data.name || ""} </span></div>
+                    <div>Chủ đề liên hệ: <span>{data.topic || ""}</span></div>
                 </div>
-                <div className="date">Ngày gửi: <span>12/3/2022</span></div>
+                <div className="date">Ngày gửi: <span>{data.time || ""}</span></div>
                 <div className="content border">
-                    sénlf sdfsldfs dfsfnslfs fslfs flsflsf slfsfl
+                    {data.content || ""}
                 </div>
             </div>
            <Form
@@ -56,7 +56,7 @@ function ReplyContact(props) {
                     </Button>
                     <Button
                         type="secondary"
-                        onClick={props.onClose}
+                        onClick={onClose}
                         className="cancel-btn"
                         
                     >
