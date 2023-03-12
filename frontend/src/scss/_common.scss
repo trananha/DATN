@@ -338,6 +338,21 @@ a:hover {
         color: white;
     }
 }
+
+
+// notification
+.ant-notification-notice {
+    background: $color--background-trans;
+    .ant-notification-notice-message {
+        color: white;
+   }
+   .anticon-close {
+        color: white;
+   }
+}
+
+
+
 //input search
 .ant-input-search {
     .ant-input-affix-wrapper {

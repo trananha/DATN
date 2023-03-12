@@ -73,9 +73,7 @@ function ListBranchesComp() {
                             <div>Địa chỉ: <span>1/1 Trường Chinh, Quận Tân Phú, TP Hồ Chí Minh</span></div>
                             <div>Số điện thoại: <span>0123456777</span></div>
                         </div>
-                        <Button
-                            type="primary"
-                        >Xem bản đồ</Button>
+                      
                     </div>
                 </div>
             </div>

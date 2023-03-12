@@ -1,10 +1,10 @@
 import React, {memo} from "react";
 import { Button, Form, Input, Modal, Checkbox, InputNumber, Select, notification } from 'antd';
 function ReplyContact({isModalVisible, onClose, data}) {
-    const onFinish = (values) => {
+    const handleSendContact = (values) => {
         const submitValues = {
             ...values,
-
+            data,
         }
         console.log(submitValues);
     }
@@ -30,11 +30,11 @@ function ReplyContact({isModalVisible, onClose, data}) {
             </div>
            <Form
                 labelCol={{span: 4}}
-                onFinish={onFinish}
+                onFinish={handleSendContact}
            >
                 <Form.Item
                     label="Phản hồi"
-                    name="name"
+                    name="reply"
                     rules={[
                         {
                             required: true,

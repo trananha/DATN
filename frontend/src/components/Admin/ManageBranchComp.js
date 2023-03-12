@@ -8,10 +8,16 @@ const {Search} = Input
 
 
 function ManageBranchComp () {
-    const navigate = useNavigate()
-
-    const [addBranchVisible, setAddBranchVisible] = useState(false);
+    const navigate = useNavigate();
     const [nameBranch, setNameBranch] = useState('');
+    const [branch, setBranch] = useState({})
+
+    const [editBranchVisible, setEditBranchVisible] = useState(false);
+    const handleCloseEditBranch = useCallback(() => {
+        setEditBranchVisible(false);
+    }, [])
+    
+    const [addBranchVisible, setAddBranchVisible] = useState(false);
     const handleCloseAddBranch = useCallback(() => {
         setAddBranchVisible(false);
     }, [])
@@ -37,11 +43,16 @@ function ManageBranchComp () {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',
-            render: (_, Branch) => <Space size="middle">
+            render: (_, branch) => <Space size="middle">
                 <span onClick={() => navigate(routeConstants.ADMIN_ROOM_ROUTE, {replace: false})}>Xem phòng chiếu</span>
-                <span>Thông tin</span>
+                <span
+                    onClick={() => {
+                        setEditBranchVisible(true);
+                        setBranch(branch)
+                    }}
+                >Thông tin</span>
                 <span onClick={() => {
-                    setNameBranch(Branch.name)
+                    setNameBranch(branch.name)
                     setDeleteBranchVisible(true)
                 }}>Xoá</span>
             </Space>
@@ -50,56 +61,6 @@ function ManageBranchComp () {
     const fakeData = [
         {
             key: '1',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '2',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '3',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '4',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '5',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '6',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '7',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '8',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '9',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '10',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '11',
             name: 'Chi nhánh 1',
             status: 'Đang hoạt động',
         },
@@ -121,10 +82,7 @@ function ManageBranchComp () {
                         onClick={() => setAddBranchVisible(true)}
                     >Thêm chi nhánh
                     </Button>
-                    <AddBranch
-                        onClose={handleCloseAddBranch}
-                        isModalVisible={addBranchVisible}
-                    />
+                    
                     
                 </div>
             </div>
@@ -133,6 +91,17 @@ function ManageBranchComp () {
                 columns={columns}
                 dataSource={fakeData}
                 clasName="table"
+            />
+            <AddBranch
+                onClose={handleCloseAddBranch}
+                isModalVisible={addBranchVisible}
+                type="add"
+            />
+            <AddBranch
+                onClose={handleCloseEditBranch}
+                isModalVisible={editBranchVisible}
+                type="edit"
+                branch={branch}
             />
             <DeleteBranch
                 onClose={handleCloseDeleteBranch}

@@ -1,27 +1,38 @@
-import React, {memo} from "react";
-import { Button, Form, Input, Modal } from 'antd';
-function AddBranch(props) {
-    const onFinish = (values) => {
-        const submitValues = {
-            ...values,
+import React, {memo, useContext} from "react";
+import { Button, Form, Input, Modal, notification } from 'antd';
+import { create_branch } from "../../services/BranchService";
+import { UserContext } from "../UserProvider";
+function AddBranch({isModalVisible, onClose, type, branch}) {
+    const {user} = useContext(UserContext);
+    const token = user.token;
+    const onFinish = (data) => {
+        if (data.phone_number && data.phone_number.length !== 10) {
+            notification.error({message: 'Số điện thoại phải có 10 chữ số'})
+        } else {
 
+            create_branch(data, token)
+                .then(result => {
+                    if (result.isSuccess) notification.success({
+                        message: 'Thêm chi nhánh thành công'
+                    })
+                });
         }
-        console.log(submitValues);
     }
     return (
         <Modal
             centered
             className="form"
-            open={props.isModalVisible}
-            onCancel={props.onClose}
+            open={isModalVisible}
+            onCancel={onClose}
             width={600}
-            title="Thêm chi nhánh"
+            title={type === 'add'? "Thêm chi nhánh": "Thông tin"}
             footer={null}
         >
            <Form
                 labelCol={{span: 6}}
                 className="form-add-Branch"
                 onFinish={onFinish}
+                initialValues={branch}
            >
                 <Form.Item
                     label="Tên chi nhánh"
@@ -48,14 +59,8 @@ function AddBranch(props) {
                     <Input placeholder="Nhập địa chỉ"/>
                 </Form.Item>
                 <Form.Item
-                    label="Link Google Map"
-                    name="link"
-                >
-                    <Input placeholder="Nhập link Google Map"/>
-                </Form.Item>
-                <Form.Item
                     label="Số điện thoại"
-                    name="phone"
+                    name="phone_number"
                 >
                     <Input placeholder="Số điện thoại"/>
                 </Form.Item>
@@ -68,11 +73,11 @@ function AddBranch(props) {
                         htmlType="submit"
                         
                     >
-                        THÊM CHI NHÁNH
+                        {type === "add"? 'THÊM CHI NHÁNH' : 'CẬP NHẬT'}
                     </Button>
                     <Button
                         type="secondary"
-                        onClick={props.onClose}
+                        onClick={onClose}
                         className="cancel-btn"
                         
                     >
