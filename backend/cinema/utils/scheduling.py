@@ -1,15 +1,19 @@
 import datetime
+from datetime import timedelta
+from django.utils import timezone
 from ortools.sat.python import cp_model
 
 from movie.models import Movie
 from branch.models import Branch
 from room.models import Room
+from showtime.models import Showtime
 
 
-class MoviesPartialSolutionPrinter(cp_model.CpSolverSolutionCallback):
-    """Print intermediate solutions."""
+class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
+    """Create Showtime object from solutions"""
 
-    def __init__(self, showtimes, all_movies, num_days, num_rooms, num_showtimes, limit):
+    def __init__(self, showtimes, all_movies, num_days,
+                 num_rooms, num_showtimes, limit):
         cp_model.CpSolverSolutionCallback.__init__(self)
         self._showtimes = showtimes
         self._num_movies = len(all_movies)
@@ -23,27 +27,41 @@ class MoviesPartialSolutionPrinter(cp_model.CpSolverSolutionCallback):
     def on_solution_callback(self):
         self._solution_count += 1
 
-        print('Solution %i' % self._solution_count)
+        showtimes = []
 
         for d in range(self._num_days):
-            print('Day %i' % d)
+            start_date = timezone.now() + timedelta(days=7)
+            date = start_date + timedelta(days=d)
 
             for r in self._num_rooms:
-                print('At room %i' % r)
+                room = Room.objects.get(id=r)
 
                 for s in range(self._num_showtimes):
                     for m in self._all_movies:
                         if self.Value(self._showtimes[(m[0], d, r, s)]):
-                            print('  Showtime %i: %s' % (s, m[0]))
+                            movie = Movie.get_by_name(name=m[0])
+
+                            showtime = Showtime(
+                                movie=movie,
+                                date=date,
+                                time=s+1,
+                                room=room,
+                            )
+
+                            showtimes.append(showtime)
+
+        schedule = Showtime.objects.bulk_create(
+            showtimes
+        )
 
         if self._solution_count >= self._solution_limit:
-            print('Stop search after %i solutions' % self._solution_limit)
             self.StopSearch()
 
     def solution_count(self):
         return self._solution_count
 
-def scheduling():
+
+def scheduling(days, showtimes):
     movies = list(Movie.objects.filter(
         publish_date__lte=datetime.datetime.now(),
     ).values_list(
@@ -51,10 +69,10 @@ def scheduling():
         'num_save',
     ))
 
-    num_showtimes = 6
+    num_showtimes = showtimes
     all_showtimes = range(num_showtimes)
 
-    num_days = 3
+    num_days = days
     all_days = range(num_days)
 
     branches = Branch.objects.all()
@@ -126,20 +144,20 @@ def scheduling():
 
         # Display the first solutions.
         solution_limit = 1
-        solution_printer = MoviesPartialSolutionPrinter(
-            showtimes,
-            movies,
-            num_days,
-            all_rooms,
-            num_showtimes,
-            solution_limit
+        solution_printer = ShowtimeCreator(
+            showtimes=showtimes,
+            all_movies=movies,
+            num_days=num_days,
+            num_rooms=all_rooms,
+            num_showtimes=num_showtimes,
+            limit=solution_limit,
         )
 
         solver.Solve(model, solution_printer)
 
         # Statistics.
-        print('\nStatistics')
-        print('  - conflicts      : %i' % solver.NumConflicts())
-        print('  - branches       : %i' % solver.NumBranches())
-        print('  - wall time      : %f s' % solver.WallTime())
-        print('  - solutions found: %i' % solution_printer.solution_count())
+        # print('\nStatistics')
+        # print('  - conflicts      : %i' % solver.NumConflicts())
+        # print('  - branches       : %i' % solver.NumBranches())
+        # print('  - wall time      : %f s' % solver.WallTime())
+        # print('  - solutions found: %i' % solution_printer.solution_count())

@@ -55,9 +55,15 @@ def edit_branch(request):
     branch_name = data.pop("name", "")
     address = data.pop("address", "")
 
+    phone_number = data.pop("phone_number", None)
+    validate_phone_number(phone_number=phone_number)
+
     branch = Branch.get_by_name(
         name=branch_name,
     )
+
+    if phone_number is not None:
+        branch.phone_number = phone_number
 
     branch.address = address
     branch.save()
@@ -82,4 +88,15 @@ def get_info_branch(request):
     return BranchSerializer(
         instance=branch,
         many=False,
+    ).data
+
+
+@api_view(['GET'])
+@json_response
+def get_all_branches(request):
+    branches = Branch.objects.all()
+
+    return BranchSerializer(
+        instance=branches,
+        many=True,
     ).data
