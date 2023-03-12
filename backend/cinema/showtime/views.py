@@ -1,8 +1,7 @@
 import datetime
-from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
-from ortools.sat.python import cp_model
+from django.utils import timezone
 
 from branch.models import Branch
 from movie.models import Movie
@@ -25,7 +24,17 @@ def create_showtime(request):
         admin_required=True,
     )
 
-    scheduling()
+    data = request.data.copy()
+
+    num_days = int(data.get('num_days', 7))
+    num_showtimes = int(data.get('num_showtimes', 6))
+
+    scheduling(
+        days=num_days,
+        showtimes=num_showtimes,
+    )
+
+    return 'showtimes'
 
 
 @api_view(['POST'])

@@ -29,8 +29,8 @@ class Showtime(models.Model):
         auto_now=False,
         auto_now_add=False,
         editable=True,
-        null=False,
-        blank=False,
+        null=True,
+        blank=True,
     )
 
     time = models.CharField(

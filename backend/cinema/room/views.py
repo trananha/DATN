@@ -45,6 +45,9 @@ def create_room(request):
             num_row=num_row,
         )
 
+        branch.num_rooms = branch.num_rooms+1
+        branch.save()
+
         create_chair(
             room=room,
             num_column=num_column,
