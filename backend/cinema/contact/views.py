@@ -20,16 +20,16 @@ def create_contact(request):
     if name is None:
         raise ValidationError(CONTACT_NAME_EMPTY)
 
-    email = data.pop('email', None)
+    email = data.get('email', None)
     if email is None:
         raise ValidationError(CONTACT_EMAIL_EMPTY)
     validate_email(email=email)
 
-    topic = data.pop('topic', None)
+    topic = data.get('topic', None)
     if topic is None:
         raise ValidationError(CONTACT_TOPIC_EMPTY)
 
-    content = data.pop('content', None)
+    content = data.get('content', None)
     if content is None:
         raise ValidationError(CONTACT_CONTENT_EMPTY)
 

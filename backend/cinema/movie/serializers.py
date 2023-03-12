@@ -14,10 +14,12 @@ class MovieCategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MovieCategory
+
         fields = (
-            'movie',
             'tag',
         )
+
+        read_only_field = fields
 
 
 class MovieUserSerializer(serializers.ModelSerializer):
