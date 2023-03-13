@@ -17,16 +17,13 @@ class ShowtimeSerializer(serializers.ModelSerializer):
         many=False,
     )
 
+    date = serializers.DateField(
+        format='%d/%m/%Y',
+    )
+
     class Meta:
         model = Showtime
 
-        fields = (
-            'uid',
-            'movie',
-            'date',
-            'time',
-            'room',
-            'is_sold_out',
-        )
+        fields = '__all__'
 
         read_only_field = fields
