@@ -62,13 +62,15 @@ function ManageBranchComp () {
             </Space>
         }
     ]
-    useEffect(() => {
+    const getBranchs = useCallback(() => {
         getAllBranchs()
             .then(result => {
                 if (result.isSuccess) setData(result.data)
             })
+    }, []) 
+    useEffect(() => {
+        getBranchs();
     }, [])
-    console.log(data)
    
     return (
         <div className="main-content manage">
@@ -93,10 +95,7 @@ function ManageBranchComp () {
             
             <Table
                 columns={columns}
-                dataSource={data.map((item, index) => ({
-                    ...item,
-                    id: index
-                }))}
+                dataSource={data}
                 clasName="table"
                 rowKey={setKey}
             />
@@ -104,12 +103,14 @@ function ManageBranchComp () {
                 onClose={handleCloseAddBranch}
                 isModalVisible={addBranchVisible}
                 type="add"
+                getBranchs={getBranchs}
             />
             <AddBranch
                 onClose={handleCloseEditBranch}
                 isModalVisible={editBranchVisible}
                 type="edit"
                 branch={branch}
+                getBranchs={getBranchs}
             />
             <DeleteBranch
                 onClose={handleCloseDeleteBranch}

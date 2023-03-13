@@ -1,21 +1,39 @@
 import React, {memo, useContext} from "react";
 import { Button, Form, Input, Modal, notification } from 'antd';
-import { create_branch } from "../../services/BranchService";
+import { create_branch, edit_branch } from "../../services/BranchService";
 import { UserContext } from "../UserProvider";
-function AddBranch({isModalVisible, onClose, type, branch}) {
+function AddBranch({isModalVisible, onClose, type, branch, getBranchs}) {
     const {user} = useContext(UserContext);
     const token = user.token;
     const onFinish = (data) => {
         if (data.phone_number && data.phone_number.length !== 10) {
             notification.error({message: 'Số điện thoại phải có 10 chữ số'})
         } else {
+            if (type === "add") {
+                create_branch(data, token)
+                    .then(result => {
+                        if (result.isSuccess) {
+                            notification.success({
+                                message: 'Thêm chi nhánh thành công'
+                            });
+                            getBranchs();
+                            onClose();
+                        } 
+                    });
+            } else {
+                console.log(data)
+                edit_branch(data, token)
+                    .then(result => {
+                        if (result.isSuccess) {
+                            notification.success({
+                                message: 'Cập nhật thông tin chi nhánh thành công'
+                            });
+                            getBranchs();
+                            onClose();
+                        } 
+                    });
+            }
 
-            create_branch(data, token)
-                .then(result => {
-                    if (result.isSuccess) notification.success({
-                        message: 'Thêm chi nhánh thành công'
-                    })
-                });
         }
     }
     return (

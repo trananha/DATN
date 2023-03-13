@@ -1,5 +1,5 @@
 import React, {memo} from "react";
-import { Button, Form, Input, Modal, Checkbox, InputNumber, Select, notification } from 'antd';
+import { Button, Form, Input, Modal } from 'antd';
 function ReplyContact({isModalVisible, onClose, data}) {
     const handleSendContact = (values) => {
         const submitValues = {
@@ -23,7 +23,7 @@ function ReplyContact({isModalVisible, onClose, data}) {
                     <div>Tên người gửi: <span>{data.name || ""} </span></div>
                     <div>Chủ đề liên hệ: <span>{data.topic || ""}</span></div>
                 </div>
-                <div className="date">Ngày gửi: <span>{data.time || ""}</span></div>
+                <div className="date">Ngày gửi: <span>{(data.time && data.time.slice(0, 10)) || ""}</span></div>
                 <div className="content border">
                     {data.content || ""}
                 </div>
