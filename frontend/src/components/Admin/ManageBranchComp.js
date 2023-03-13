@@ -5,12 +5,14 @@ import AddBranch from "../Modal/AddBranch";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../../utils/routeConstants";
 import { getAllBranchs } from "../../services/BranchService";
+
 const {Search} = Input
 
 
 function ManageBranchComp () {
     const navigate = useNavigate();
     const [data, setData] = useState([]);
+    const [keyword, setKeyword] = useState('');
     const [nameBranch, setNameBranch] = useState('');
     const [branch, setBranch] = useState({})
 
@@ -48,7 +50,7 @@ function ManageBranchComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, branch) => <Space size="middle">
-                <span onClick={() => navigate(routeConstants.ADMIN_ROOM_ROUTE, {replace: false})}>Xem phòng chiếu</span>
+                <span onClick={() => navigate(routeConstants.ADMIN_ROOM_ROUTE + `?id_branch=${branch.id}`, {replace: false})}>Xem phòng chiếu</span>
                 <span
                     onClick={() => {
                         setEditBranchVisible(true);
@@ -71,6 +73,8 @@ function ManageBranchComp () {
     useEffect(() => {
         getBranchs();
     }, [])
+
+    console.log(data)
    
     return (
         <div className="main-content manage">
@@ -82,6 +86,8 @@ function ManageBranchComp () {
                         allowClear
                         enterButton="Tìm kiếm"
                         style={{width: '240px'}}
+                        onSearch={word => setKeyword(word)}
+                        onPressEnter={e => setKeyword(e.target.value)}
                     />
                     <Button 
                         type="primary"
@@ -95,7 +101,7 @@ function ManageBranchComp () {
             
             <Table
                 columns={columns}
-                dataSource={data}
+                dataSource={data.filter(item => item.name.includes(keyword))}
                 clasName="table"
                 rowKey={setKey}
             />

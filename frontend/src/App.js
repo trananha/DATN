@@ -3,7 +3,6 @@ import {useContext} from "react"
 import Home from './views/Home';
 import MovieDetail from './views/MovieDetail';
 import ListBranches from './views/ListBranches';
-import Profile from './views/Profile';
 import Contact from './views/Contact';
 import Booking from './views/Booking';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -26,7 +25,6 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path={routeConstants.HOME_ROUTE} element={<Home/>}/>
-        <Route path={routeConstants.ACCOUNT_ROUTE} element={<Profile/>}/>
         <Route path={routeConstants.WISHLIST_ROUTE} element={<Wishlist/>}/>
         <Route path={routeConstants.BOOKINGHISTORY} element={<History/>}/>
         <Route path={routeConstants.MOVIEDETAIL_ROUTE} element={<MovieDetail/>}/>

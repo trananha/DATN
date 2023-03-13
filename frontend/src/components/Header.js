@@ -1,17 +1,22 @@
-import React, {memo, useContext } from "react";
-import { Input, Dropdown, Layout, Menu} from 'antd';
+import React, {memo, useCallback, useContext, useState } from "react";
+import { Dropdown, Layout, Menu} from 'antd';
 import Guest from "./Guest";
+import Profile from "./Profile";
 import routeConstants from '../utils/routeConstants';
 import {NavLink} from "react-router-dom";
 import { UserOutlined, EditOutlined, HistoryOutlined, LogoutOutlined } from '@ant-design/icons';
 import { UserContext } from "./UserProvider";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../services/ProfileService";
-const { Search } = Input;
 const {Header} = Layout
 function HeaderComp() {
     const navigate = useNavigate();
-
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+    const handleCloseDrawer = useCallback(() => {
+        setIsDrawerOpen(false)
+    }, [])
+    
+    
     const handleLogout = () => {
         logout();
         localStorage.removeItem('token');
@@ -22,7 +27,7 @@ function HeaderComp() {
 
     const onClick = ({key}) => {
         if (key === 'account-info') {
-            navigate('/account', { replace: true })
+            setIsDrawerOpen(true);
         } else if (key === 'wishlist') {
             navigate('/wishlist', { replace: true })
         } else if (key === 'logout') {
@@ -124,7 +129,11 @@ function HeaderComp() {
                             </Dropdown>
                         </div>
                     : <Guest/>}
-                </div>
+            </div>
+            <Profile
+                onClose={handleCloseDrawer}
+                open={isDrawerOpen}
+            />
         </Header>
     )
 }

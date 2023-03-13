@@ -2,10 +2,14 @@ import React, {memo, useState, useCallback} from "react";
 import {Table, Button, Space, Input} from "antd";
 import DeleteRoom from "../Modal/DeleteRoom";
 import AddRoom from "../Modal/AddRoom";
+import { useLocation } from "react-router-dom";
 const {Search} = Input
 
 
 function ManageRoomComp () {
+    const idBranch = useLocation().search;
+    const id = new URLSearchParams(idBranch).get("id");
+
 
     const [addRoomVisible, setAddRoomVisible] = useState(false);
     const [nameRoom, setNameRoom] = useState('');
@@ -40,7 +44,6 @@ function ManageRoomComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, Room) => <Space size="middle">
-                <span>Xem sơ đồ</span>
                 <span>Thông tin</span>
                 <span onClick={() => {
                     setNameRoom(Room.name)
@@ -88,6 +91,7 @@ function ManageRoomComp () {
                     <AddRoom
                         onClose={handleCloseAddRoom}
                         isModalVisible={addRoomVisible}
+                        idBranch={id}
                     />
                     
                 </div>

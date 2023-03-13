@@ -1,19 +1,26 @@
 import React, {memo} from "react";
-import { Button, Form, Input, Modal, InputNumber, Switch } from 'antd';
-function AddRoom(props) {
+import { Button, Form, Input, Modal, InputNumber, notification} from 'antd';
+import { create_room } from "../../services/RoomService";
+function AddRoom({isModalVisible, onClose, idBranch}) {
     const onFinish = (values) => {
         const submitValues = {
             ...values,
-
+            branch_id: idBranch
         }
-        console.log(submitValues);
+        create_room(submitValues)
+            .then(result => {
+                if (result.isSuccess) {
+                    notification.success({message: "Thêm phòng chiếu thành công"})
+                    onClose();
+                }
+            })
     }
     return (
         <Modal
             centered
             className="form"
-            open={props.isModalVisible}
-            onCancel={props.onClose}
+            open={isModalVisible}
+            onCancel={onClose}
             width={600}
             title="Thêm phòng chiếu"
             footer={null}
@@ -43,7 +50,7 @@ function AddRoom(props) {
                 </Form.Item>
                 <Form.Item
                     label="Số hàng ghế"
-                    name="row"
+                    name="num_row"
                     rules={[
                         {
                             required: true,
@@ -58,7 +65,7 @@ function AddRoom(props) {
                 </Form.Item>
                 <Form.Item
                     label="Số ghế mỗi hàng"
-                    name="col"
+                    name="num_col"
                     rules={[
                         {
                             required: true,
@@ -70,15 +77,6 @@ function AddRoom(props) {
                         addonAfter="cột"
                         min={1}
                     />
-                </Form.Item>
-                <Form.Item
-                    label="Hoạt động"
-                    name="status"
-                >
-                    <Switch
-                        
-                    />
-
                 </Form.Item>
                
                 <Form.Item
@@ -93,7 +91,7 @@ function AddRoom(props) {
                     </Button>
                     <Button
                         type="secondary"
-                        onClick={props.onClose}
+                        onClick={onClose}
                         className="cancel-btn"
                         
                     >

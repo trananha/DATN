@@ -30,7 +30,7 @@ function ChangePassWord(props) {
             footer={null}
         >
             <img src="/logo.png" alt="logo" />
-            <h1>ĐĂNG NHẬP</h1>
+            <h1>ĐỔI MẬT KHẨU</h1>
             
            <Form
                 layout="vertical"
