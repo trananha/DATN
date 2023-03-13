@@ -9,4 +9,4 @@ class BranchSerializer(serializers.ModelSerializer):
 
         fields = '__all__'
 
-        read_only_field = fields
+        read_only_fields = fields

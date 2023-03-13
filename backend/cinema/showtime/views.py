@@ -36,7 +36,10 @@ def create_showtime(request):
         movies_id=movies,
     )
 
-    return data
+    return ShowtimeSerializer(
+        instance=data,
+        many=True,
+    ).data
 
 
 @api_view(['POST'])

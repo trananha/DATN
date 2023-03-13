@@ -51,14 +51,9 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
 
                             showtimes.append(showtime)
 
-        schedule = Showtime.objects.bulk_create(
+        self.data = Showtime.objects.bulk_create(
             showtimes
         )
-
-        self.data = ShowtimeSerializer(
-            instance=schedule,
-            many=True,
-        ).data
 
         if self._solution_count >= self._solution_limit:
             self.StopSearch()
@@ -169,7 +164,9 @@ def scheduling(days, showtimes, movies_id):
 
         solver.Solve(model, solution_printer)
 
-    return solution_printer.schedule_data()
+    showtimes = solution_printer.schedule_data()
+
+    return showtimes
 
         # Statistics.
         # print('\nStatistics')
