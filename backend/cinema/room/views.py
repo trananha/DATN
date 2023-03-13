@@ -24,12 +24,12 @@ def create_room(request):
     data = request.data.copy()
 
     room_name = data.pop("name", "")
-    branch_name = data.pop("branch_name", "")
+    branch_id = data.pop("branch_id", "")
     num_column = data.pop("num_column", "")
     num_row = data.pop("num_row", "")
 
-    branch = Branch.get_by_name(
-        name=branch_name,
+    branch = Branch.get_by_id(
+        id=branch_id,
     )
 
     if Room.objects.filter(
