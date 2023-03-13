@@ -19,7 +19,7 @@ class CommentUserSerializer(serializers.ModelSerializer):
             'created_at',
         )
 
-        read_only_field = fields
+        read_only_fields = fields
 
 
 class MovieCommentSerializer(serializers.ModelSerializer):
@@ -51,4 +51,4 @@ class MovieCommentSerializer(serializers.ModelSerializer):
             'like_dislike',
         )
 
-        read_only_field = fields
+        read_only_fields = fields

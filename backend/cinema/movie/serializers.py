@@ -19,7 +19,7 @@ class MovieCategorySerializer(serializers.ModelSerializer):
             'tag',
         )
 
-        read_only_field = fields
+        read_only_fields = fields
 
 
 class MovieUserSerializer(serializers.ModelSerializer):
@@ -28,7 +28,7 @@ class MovieUserSerializer(serializers.ModelSerializer):
 
         fields = '__all__'
 
-        read_only_field = fields
+        read_only_fields = fields
 
 
 class MovieSerializer(serializers.ModelSerializer):
@@ -59,4 +59,4 @@ class MovieSerializer(serializers.ModelSerializer):
             'tags',
         )
 
-        read_only_field = fields
+        read_only_fields = fields

@@ -18,7 +18,7 @@ class ChairSerializer(serializers.ModelSerializer):
         model = Chair
 
         fields = '__all__'
-        read_only_field = fields
+        read_only_fields = fields
 
 class SeatSerializer(serializers.ModelSerializer):
     chair = ChairSerializer(
@@ -40,4 +40,4 @@ class SeatSerializer(serializers.ModelSerializer):
             'showtime',
         )
 
-        read_only_field = fields
+        read_only_fields = fields

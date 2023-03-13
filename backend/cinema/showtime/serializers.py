@@ -24,6 +24,13 @@ class ShowtimeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Showtime
 
-        fields = '__all__'
+        fields = (
+            'uid',
+            'movie',
+            'date',
+            'time',
+            'room',
+            'is_sold_out',
+        )
 
-        read_only_field = fields
+        read_only_fields = fields

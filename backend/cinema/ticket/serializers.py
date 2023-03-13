@@ -28,4 +28,4 @@ class TicketSerializer(serializers.ModelSerializer):
             'created_at',
         )
 
-        read_only_field = fields
+        read_only_fields = fields
