@@ -28,13 +28,15 @@ def create_showtime(request):
 
     num_days = int(data.get('num_days', 7))
     num_showtimes = int(data.get('num_showtimes', 6))
+    movies = data.get('movies', [])
 
-    scheduling(
+    data = scheduling(
         days=num_days,
         showtimes=num_showtimes,
+        movies_id=movies,
     )
 
-    return 'showtimes'
+    return data
 
 
 @api_view(['POST'])
