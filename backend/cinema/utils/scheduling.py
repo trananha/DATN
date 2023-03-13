@@ -7,6 +7,7 @@ from movie.models import Movie
 from branch.models import Branch
 from room.models import Room
 from showtime.models import Showtime
+from showtime.serializers import ShowtimeSerializer
 
 
 class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
@@ -54,20 +55,33 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
             showtimes
         )
 
+        self.data = ShowtimeSerializer(
+            instance=schedule,
+            many=True,
+        ).data
+
         if self._solution_count >= self._solution_limit:
             self.StopSearch()
+
+    def schedule_data(self):
+        return self.data
 
     def solution_count(self):
         return self._solution_count
 
 
-def scheduling(days, showtimes):
-    movies = list(Movie.objects.filter(
-        publish_date__lte=datetime.datetime.now(),
-    ).values_list(
-        'name',
-        'num_save',
-    ))
+def scheduling(days, showtimes, movies_id):
+    movies = []
+
+    for id in movies_id:
+        movie = list(Movie.objects.filter(
+            id=id,
+        ).values_list(
+            'name',
+            'num_save',
+        ))
+
+        movies.append(movie[0])
 
     num_showtimes = showtimes
     all_showtimes = range(num_showtimes)
@@ -154,6 +168,8 @@ def scheduling(days, showtimes):
         )
 
         solver.Solve(model, solution_printer)
+
+    return solution_printer.schedule_data()
 
         # Statistics.
         # print('\nStatistics')
