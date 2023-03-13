@@ -61,3 +61,27 @@ export const edit_branch = async (data) => {
         )
     return res;
 }
+
+export const getAllBranchs = async () => {
+    const url = API_URL + 'branch/all/';
+    let res
+    
+    await fetch(url, {
+        method: 'GET',
+        mode: 'cors',
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}

@@ -61,6 +61,12 @@ function AddBranch({isModalVisible, onClose, type, branch}) {
                 <Form.Item
                     label="Số điện thoại"
                     name="phone_number"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng nhập số điện thoại!'
+                        }
+                    ]}
                 >
                     <Input placeholder="Số điện thoại"/>
                 </Form.Item>

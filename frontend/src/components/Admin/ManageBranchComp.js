@@ -1,14 +1,16 @@
-import React, {memo, useState, useCallback} from "react";
+import React, {memo, useState, useCallback, useEffect} from "react";
 import {Table, Button, Space, Input} from "antd";
 import DeleteBranch from "../Modal/DeleteBranch";
 import AddBranch from "../Modal/AddBranch";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../../utils/routeConstants";
+import { getAllBranchs } from "../../services/BranchService";
 const {Search} = Input
 
 
 function ManageBranchComp () {
     const navigate = useNavigate();
+    const [data, setData] = useState([]);
     const [nameBranch, setNameBranch] = useState('');
     const [branch, setBranch] = useState({})
 
@@ -27,7 +29,9 @@ function ManageBranchComp () {
         setDeleteBranchVisible(false);
     }, [])
 
-
+    const setKey = text => {
+        return text.id
+    }
     const columns = [
         {
             title: 'Tên chi nhánh',
@@ -35,9 +39,9 @@ function ManageBranchComp () {
             key: 'name',
         },
         {
-            title: 'Tình trạng',
-            dataIndex: 'status',
-            key: 'status',
+            title: 'Địa chỉ',
+            dataIndex: 'address',
+            key: 'address',
         },
         {
             title: 'Hành động',
@@ -58,14 +62,14 @@ function ManageBranchComp () {
             </Space>
         }
     ]
-    const fakeData = [
-        {
-            key: '1',
-            name: 'Chi nhánh 1',
-            status: 'Đang hoạt động',
-        },
-
-    ]
+    useEffect(() => {
+        getAllBranchs()
+            .then(result => {
+                if (result.isSuccess) setData(result.data)
+            })
+    }, [])
+    console.log(data)
+   
     return (
         <div className="main-content manage">
             <div className="name-title">
@@ -89,8 +93,12 @@ function ManageBranchComp () {
             
             <Table
                 columns={columns}
-                dataSource={fakeData}
+                dataSource={data.map((item, index) => ({
+                    ...item,
+                    id: index
+                }))}
                 clasName="table"
+                rowKey={setKey}
             />
             <AddBranch
                 onClose={handleCloseAddBranch}
