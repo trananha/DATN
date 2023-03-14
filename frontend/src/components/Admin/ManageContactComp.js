@@ -1,7 +1,6 @@
 import React, {memo, useState, useCallback, useEffect, useContext} from "react";
-import {Table, Button, Space, Input, Switch} from "antd";
+import {Table, Button, Space, Input} from "antd";
 import ReplyContact from "../Modal/ReplyContact";
-import {CheckOutlined, CloseOutlined} from "@ant-design/icons";
 import { getContacts } from "../../services/ContactService";
 import { UserContext } from "../UserProvider";
 const {Search} = Input

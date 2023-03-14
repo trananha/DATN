@@ -33,6 +33,12 @@ class Contact(models.Model):
         blank=False,
     )
 
+    reply = models.TextField(
+        max_length=10000,
+        null=True,
+        blank=True,
+    )
+
     is_replied = models.BooleanField(
         default=False,
         null=False,

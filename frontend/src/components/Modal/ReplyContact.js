@@ -1,12 +1,26 @@
-import React, {memo} from "react";
-import { Button, Form, Input, Modal } from 'antd';
+import React, {memo, useContext} from "react";
+import { Button, Form, Input, Modal, notification } from 'antd';
+import { reply_contact } from "../../services/ContactService";
+import { UserContext } from "../UserProvider";
+
 function ReplyContact({isModalVisible, onClose, data}) {
-    const handleSendContact = (values) => {
+    const {user } = useContext(UserContext);
+    const token = user.token
+    console.log(data)
+    const handleSendContact = (reply) => {
         const submitValues = {
-            ...values,
-            data,
+            ...reply,
+            ...data,
         }
-        console.log(submitValues);
+        reply_contact(submitValues, token)
+            .then(result => {
+                if (result.isSuccess) {
+                    notification.success({message: "Phản hồi liên hệ thành công"})
+                    onClose();
+                }
+            });
+
+        
     }
     return (
         <Modal
