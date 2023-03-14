@@ -1,6 +1,7 @@
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
-
+from django.conf import settings
+from django.core.mail import send_mail
 from utils.api_decorator import json_response
 from utils.validate_input import (
     validate_email,
@@ -16,6 +17,7 @@ from .serializers import ContactSerializer
 @json_response
 def create_contact(request):
     data = request.data.copy()
+
     name = data.get('name', None)
     if name is None:
         raise ValidationError(CONTACT_NAME_EMPTY)
@@ -49,7 +51,7 @@ def create_contact(request):
 @api_view(['GET'])
 @json_response
 def get_contacts(request):
-    user=request.user
+    user = request.user
     print(user)
 
     validate_user(
@@ -63,3 +65,59 @@ def get_contacts(request):
         instance=contacts,
         many=True,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def reply_contact(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    contact_id = data.get('id', None)
+    if contact_id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    contact = Contact.objects.get(
+        id=contact_id,
+    )
+
+    reply = data.get('reply', None)
+    if reply is None:
+        raise ValidationError(CONTACT_REPLY_EMPTY)
+
+    name = contact.name
+    topic = contact.topic
+    email = contact.email
+
+    subject = """Phản hồi từ BKU CINEMA"""
+    message = "Xin chào {},\nCảm ơn bạn đã gửi liên hệ đến BKU CINEMA.\nVề {},\n{}\nChúc bạn một ngày tốt lành!"\
+    .format(
+        name,
+        topic,
+        reply,
+    )
+
+    email_from = settings.EMAIL_HOST_USER
+
+    recipient_list = [email]
+
+    send_mail(
+        subject=subject,
+        message=message,
+        from_email=email_from,
+        recipient_list=recipient_list,
+    )
+
+    contact.reply = reply
+    contact.is_replied = True
+    contact.save()
+
+    return {
+        message
+    }

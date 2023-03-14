@@ -1,7 +1,6 @@
 import React, {memo, useState, useCallback, useEffect, useContext} from "react";
-import {Table, Button, Space, Input, Switch} from "antd";
+import {Table, Button, Space, Input} from "antd";
 import ReplyContact from "../Modal/ReplyContact";
-import {CheckOutlined, CloseOutlined} from "@ant-design/icons";
 import { getContacts } from "../../services/ContactService";
 import { UserContext } from "../UserProvider";
 const {Search} = Input
@@ -18,6 +17,10 @@ function ManageContactComp () {
     const handleCloseReplyModal = useCallback(() => {
         setReplyModalVisible(false);
     }, [])
+
+    const setKey = text => {
+        return text.id
+    }
 
     const columns = [
         {
@@ -111,10 +114,10 @@ function ManageContactComp () {
                 columns={columns}
                 dataSource={data.filter(item => item.topic.includes(keyword)).map((item, index) => ({
                     ...item,
-                    key: index,
                     status: item.is_replied
                 }))}
                 clasName="table"
+                rowKey={setKey}
             />
             <ReplyContact
                 isModalVisible={replyModalVisible}
