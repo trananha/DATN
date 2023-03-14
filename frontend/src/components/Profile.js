@@ -35,7 +35,7 @@ function Profile({onClose, open}) {
     return (
         <Drawer 
             placement="right"
-            width={280}
+            width={320}
             onClose={onClose}
             open={open}
             title="Thông tin cá nhân"

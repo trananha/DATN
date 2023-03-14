@@ -10,11 +10,7 @@ function Login(props) {
     const handleLogin = (data) => {
         console.log(data);
 
-        if (data.password.length < 6) {
-            notification.error({
-                message: 'Mật khẩu cần ít nhất 6 kí tự hoặc chữ số'
-            })
-        } else if (!data.email.toLowerCase()
+        if (!data.email.toLowerCase()
         .match(
           /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
         ) ) {

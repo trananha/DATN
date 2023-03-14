@@ -7,6 +7,7 @@ function AddRoom({isModalVisible, onClose, idBranch}) {
             ...values,
             branch_id: idBranch
         }
+        console.log(submitValues)
         create_room(submitValues)
             .then(result => {
                 if (result.isSuccess) {
@@ -65,7 +66,7 @@ function AddRoom({isModalVisible, onClose, idBranch}) {
                 </Form.Item>
                 <Form.Item
                     label="Số ghế mỗi hàng"
-                    name="num_col"
+                    name="num_column"
                     rules={[
                         {
                             required: true,

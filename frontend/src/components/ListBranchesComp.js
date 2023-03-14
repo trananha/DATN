@@ -1,6 +1,6 @@
-import {React, memo} from "react";
-import {Menu, Row, Col, Select, Button, DatePicker } from "antd"
-
+import {React, memo, useState, useEffect} from "react";
+import {Row, Col, Select, Button, DatePicker } from "antd"
+import { getInfo, getAllBranchs } from "../services/BranchService";
 
 
 function MovieItem({movie}) {
@@ -23,18 +23,9 @@ function MovieItem({movie}) {
 }
 
 function ListBranchesComp() {
+    const [branchs, setBranchs] = useState([]);
+    const [branch, setBranch] = useState({});
     const fakeData = [
-        {
-            name: 'Conan Movie 6',
-            times: [
-                '09:30',
-                '12:00',
-                '14:30',
-                '17:00',
-                '19:30',
-                '22:00',
-            ]
-        },
         {
             name: 'Conan Movie 6',
             times: [
@@ -53,25 +44,47 @@ function ListBranchesComp() {
             label: 'Chi nhánh 1',
         }
     ]
+    const handleChangeBranch = (value) => {
+        console.log(value)
+        getInfo({id: value})
+            .then(result => {
+                if (result.isSuccess) setBranch(result.data)
+            })
+    }
+
+    useEffect(() => {
+        getAllBranchs()
+            .then(result => {
+                console.log(result);
+                if (result.isSuccess) {
+                    setBranchs(result.data);
+                    if (branchs.length >= 1) handleChangeBranch(branchs[1].id)
+                };
+            })
+    }, [])
+
     return (
         <div className="main-content branches">
             <div className="name-title">
                 <span>Rạp chiếu</span>
                 <Select
-                    defaultValue="1"
                     style={{ minWidth: 160 }}
-                    options={fakeBranchs}
+                    options={branchs.map((item) => ({
+                        value: item.id,
+                        label: item.name
+                    }))}
+                    onChange={handleChangeBranch}
                 />    
             </div>
             <div className="branch-item">
-                <div className="name-branch">Chi nhánh 1</div>
+                <div className="name-branch">{branch.name || ""}</div>
                 <div className="info">
                     <img src="/background.jpg" alt="branch"/>
                     <div className="description">
                         <div className="address">
 
-                            <div>Địa chỉ: <span>1/1 Trường Chinh, Quận Tân Phú, TP Hồ Chí Minh</span></div>
-                            <div>Số điện thoại: <span>0123456777</span></div>
+                            <div>Địa chỉ: <span>{branch.address || ""}</span></div>
+                            <div>Số điện thoại: <span>{branch.phone_number || ""}</span></div>
                         </div>
                       
                     </div>
