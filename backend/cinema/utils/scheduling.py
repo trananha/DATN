@@ -8,6 +8,7 @@ from branch.models import Branch
 from room.models import Room
 from showtime.models import Showtime
 from showtime.serializers import ShowtimeSerializer
+from utils.transfer_time import transfer_time
 
 
 class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
@@ -42,9 +43,12 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
                         if self.Value(self._showtimes[(m[0], d, r, s)]):
                             movie = Movie.get_by_name(name=m[0])
 
+                            show_time = transfer_time(time_code=s+1)
+
                             showtime = Showtime(
                                 movie=movie,
                                 date=date,
+                                show_time=show_time,
                                 time=s+1,
                                 room=room,
                             )

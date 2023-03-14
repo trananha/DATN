@@ -22,15 +22,6 @@ class MovieCategorySerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
-class MovieUserSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = MovieUser
-
-        fields = '__all__'
-
-        read_only_fields = fields
-
-
 class MovieSerializer(serializers.ModelSerializer):
     publish_date = serializers.DateField(
         format="%d/%m/%Y",
@@ -57,6 +48,28 @@ class MovieSerializer(serializers.ModelSerializer):
             'num_rating',
             'num_save',
             'tags',
+        )
+
+        read_only_fields = fields
+
+
+class MovieUserSerializer(serializers.ModelSerializer):
+    movie = MovieSerializer(
+        read_only=True,
+        many=False,
+    )
+
+    class Meta:
+        model = MovieUser
+
+        fields = (
+            'id',
+            'movie',
+            'user',
+            'saved',
+            'hidden',
+            'point',
+            'recommend',
         )
 
         read_only_fields = fields

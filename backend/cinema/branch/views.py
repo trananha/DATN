@@ -79,10 +79,10 @@ def edit_branch(request):
 def get_info_branch(request):
     data = request.data.copy()
 
-    branch_name = data.pop("name", "")
+    branch_id = int(data.get('id', ''))
 
-    branch = Branch.get_by_name(
-        name=branch_name,
+    branch = Branch.get_by_id(
+        id=branch_id,
     )
 
     return BranchSerializer(

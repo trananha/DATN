@@ -7,6 +7,13 @@ class BranchSerializer(serializers.ModelSerializer):
     class Meta:
         model = Branch
 
-        fields = '__all__'
+        fields = (
+            'id',
+            'name',
+            'address',
+            'phone_number',
+            'num_rooms',
+            'date_start',
+        )
 
         read_only_fields = fields

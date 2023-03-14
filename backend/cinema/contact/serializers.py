@@ -11,6 +11,14 @@ class ContactSerializer(serializers.ModelSerializer):
     class Meta:
         model = Contact
 
-        fields = '__all__'
+        fields = (
+            'id',
+            'name',
+            'email',
+            'topic',
+            'content',
+            'time',
+            'is_replied',
+        )
 
         read_only_fields = fields

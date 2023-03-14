@@ -21,6 +21,7 @@ class Branch(models.Model):
 
     phone_number = models.CharField(
         max_length=10,
+        unique=True,
         null=False,
         blank=False,
     )
@@ -46,6 +47,11 @@ class Branch(models.Model):
             )
         except Branch.DoesNotExist:
             raise NotFound(BRANCH_NOT_EXIST)
+
+    class Meta:
+        unique_together = (
+            ('name', 'phone_number',),
+        )
 
     @staticmethod
     def get_by_id(id):

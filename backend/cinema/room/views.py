@@ -23,10 +23,10 @@ def create_room(request):
 
     data = request.data.copy()
 
-    room_name = data.pop("name", "")
-    branch_id = data.pop("branch_id", "")
-    num_column = data.pop("num_column", "")
-    num_row = data.pop("num_row", "")
+    room_name = data.get("name", "")
+    branch_id = data.get("branch_id", "")
+    num_column = int(data.get("num_column", ""))
+    num_row = int(data.get("num_row", ""))
 
     branch = Branch.get_by_id(
         id=branch_id,

@@ -17,7 +17,16 @@ class ChairSerializer(serializers.ModelSerializer):
     class Meta:
         model = Chair
 
-        fields = '__all__'
+        fields = (
+            'id',
+            'room',
+            'name',
+            'row_no',
+            'column_no',
+            'chair_type',
+            'status',
+        )
+
         read_only_fields = fields
 
 class SeatSerializer(serializers.ModelSerializer):
@@ -35,6 +44,7 @@ class SeatSerializer(serializers.ModelSerializer):
         model = Seat
 
         fields = (
+            'uid',
             'is_booked',
             'chair',
             'showtime',

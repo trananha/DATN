@@ -14,6 +14,7 @@ class RoomSerializer(serializers.ModelSerializer):
     class Meta:
         model = Room
         fields = (
+            'id',
             'name',
             'branch',
             'num_column',

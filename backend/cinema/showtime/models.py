@@ -33,6 +33,14 @@ class Showtime(models.Model):
         blank=True,
     )
 
+    show_time = models.TimeField(
+        auto_now=False,
+        auto_now_add=False,
+        editable=True,
+        null=True,
+        blank=True,
+    )
+
     time = models.CharField(
         max_length=2,
         null=False,

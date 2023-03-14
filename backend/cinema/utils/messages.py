@@ -74,3 +74,6 @@ CONTACT_EMAIL_EMPTY = 'Contact email is empty'
 CONTACT_TOPIC_EMPTY = 'Contact topic is empty'
 CONTACT_CONTENT_EMPTY = 'Contact content is empty'
 CONTACT_REPLY_EMPTY = 'Contact reply is empty'
+
+# Showtime
+TIME_CODE_NOT_EXIST = 'Time code not found'
