@@ -19,6 +19,10 @@ function ManageContactComp () {
         setReplyModalVisible(false);
     }, [])
 
+    const setKey = text => {
+        return text.id
+    }
+
     const columns = [
         {
             title: 'Tên người gửi',
@@ -37,7 +41,7 @@ function ManageContactComp () {
             key: 'status',
             render: (_, text) => <Space size="middle">
                 {
-                    text.status? <span>Đã phản hồi</span>
+                    text.is_replied? <span>Đã phản hồi</span>
                     : <span> Chưa phản hồi</span>
                 }
                 {text.status}
@@ -48,12 +52,16 @@ function ManageContactComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, contact) => <Space size="middle">
-                <span
+                {
+                    contact.is_replied? <></>
+                    : <span
                     onClick={() => {
                         setContact(contact);
                         setReplyModalVisible(true);
                     }}
                 >Trả lời</span>
+                }
+                
                 <span>Xoá</span>
             </Space>
         }
@@ -109,12 +117,9 @@ function ManageContactComp () {
             
             <Table
                 columns={columns}
-                dataSource={data.filter(item => item.topic.includes(keyword)).map((item, index) => ({
-                    ...item,
-                    key: index,
-                    status: item.is_replied
-                }))}
+                dataSource={data.filter(item => item.topic.includes(keyword))}
                 clasName="table"
+                rowKey={setKey}
             />
             <ReplyContact
                 isModalVisible={replyModalVisible}

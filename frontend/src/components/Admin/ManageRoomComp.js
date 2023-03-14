@@ -8,7 +8,7 @@ const {Search} = Input
 
 function ManageRoomComp () {
     const idBranch = useLocation().search;
-    const id = new URLSearchParams(idBranch).get("id");
+    const id = new URLSearchParams(idBranch).get("id_branch");
 
 
     const [addRoomVisible, setAddRoomVisible] = useState(false);

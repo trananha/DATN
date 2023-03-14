@@ -253,8 +253,8 @@ a:hover {
     background-color: transparent;
 }
 .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
-    background-color: $color--primary;
     color: white;
+    background-color: transparent;
 }
 .ant-select-arrow {
     color: $color--white;
