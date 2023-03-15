@@ -17,6 +17,7 @@ const ADMIN_MOVIE_ROUTE = "/admin-movie";
 const ADMIN_BRANCH_ROUTE = "/admin-branch";
 const ADMIN_ROOM_ROUTE = "/admin-room";
 const ADMIN_CONTACT_ROUTE = "/admin-contact";
+const ADMIN_SHOWTIME_ROUTE = "/admin-showtime";
 
 const routeConstants = {
     HOME_ROUTE,
@@ -35,7 +36,8 @@ const routeConstants = {
     ADMIN_MOVIE_ROUTE,
     ADMIN_ROOM_ROUTE,
     ADMIN_BRANCH_ROUTE,
-    ADMIN_CONTACT_ROUTE
+    ADMIN_CONTACT_ROUTE,
+    ADMIN_SHOWTIME_ROUTE,
 };
 
 export default routeConstants;

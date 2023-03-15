@@ -1,4 +1,4 @@
-export const API_URL = "http://172.19.200.213:8000/";
+export const API_URL = "http://192.168.9.157:8000/";
 export const getResponse = (response, error) => {
     return {
         data: response?.data,

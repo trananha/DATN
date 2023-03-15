@@ -58,7 +58,7 @@ function ListBranchesComp() {
                 console.log(result);
                 if (result.isSuccess) {
                     setBranchs(result.data);
-                    if (branchs.length >= 1) handleChangeBranch(branchs[1].id)
+                    if (branchs.length >= 1) setBranch(branchs[1])
                 };
             })
     }, [])

@@ -15,7 +15,7 @@ import ManageBranch from './views/Admin/ManageBranch';
 import ManageContact from './views/Admin/ManageContact';
 import ManageRoom from './views/Admin/ManageRoom';
 import History from './views/History';
-
+import Scheduling from './views/Admin/Scheduling';
 import { UserContext } from './components/UserProvider';
 
 
@@ -38,6 +38,7 @@ function App() {
         <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={user.admin? <ManageBranch/>: <Home/>}/>
         <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={user.admin? <ManageContact/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={user.admin? <ManageRoom/> : <Home/>}/>
+        <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={<Scheduling/>}/>
       </Routes>
     </BrowserRouter>
   );
