@@ -7,12 +7,11 @@ import numpy as np
 
 from utils.filtering import CollaborativeFiltering
 from utils.api_decorator import json_response
-from utils.messages import (
-    UID_REQUIRED, MOVIE_NOT_EXIST,
-    PLEASE_LOGIN,
-)
+from utils.messages import *
 from utils.format_output import *
+from utils.validate_input import validate_user
 from category.serializers import CategorySerializer
+from category.models import Category
 
 from .models import Movie, MovieUser, MovieCategory
 from .serializers import MovieSerializer, MovieUserSerializer
@@ -96,22 +95,32 @@ def get_all_movies(request):
 
 @api_view(['POST'])
 @json_response
-def edit_date_movie(request):
-    data = request.data.copy()
-    movie_name = data.pop("movie_name", None)
+def edit_movie_info(request):
+    user=request.user
 
-    if (movie_name is None):
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+    movie_id = data.get("movie_id", None)
+
+    if (movie_id is None):
         raise ValidationError(
-            message=UID_REQUIRED
+            message=ID_REQUIRED
         )
 
-    movie = Movie.get_by_name(name=movie_name)
+    movie = Movie.get_by_id(id=movie_id)
 
-    day = data.pop('publish_day', datetime.datetime.now().day)
-    month = data.pop('publish_month', datetime.datetime.now().month)
-    year = data.pop('publish_year', datetime.datetime.now().year)
+    date = date.get('publish_date', datetime.datetime.now().date)
+    day, month, year = date.split('-')
 
-    movie.publish_date = datetime.date(year, month, day)
+    movie.publish_date = datetime.date(
+        year=year,
+        month=month,
+        day=day
+    )
     movie.save()
 
     return MovieSerializer(
@@ -125,7 +134,7 @@ def edit_date_movie(request):
 def get_detail_movie(request):
     data = request.data.copy()
 
-    movie_id = data.pop("movie_id", None)
+    movie_id = data.get("movie_id", None)
     movie_id = int(movie_id)
     
     movies = Movie.objects.prefetch_related(
@@ -162,8 +171,7 @@ def get_detail_movie(request):
 def rate_movie(request):
     user = request.user
 
-    if not user.is_authenticated:
-        raise ValidationError(PLEASE_LOGIN)
+    validate_user(user=user)
 
     data = request.data.copy()
 
@@ -250,6 +258,13 @@ def rate_movie(request):
 @api_view(['POST'])
 @json_response
 def create_movies(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
     data = request.data.copy()
 
     name = data.get('name', None)
@@ -258,6 +273,7 @@ def create_movies(request):
     duration = data.get('duration', 120)
     studio = data.get('studio', None)
     description = data.get('description', None)
+    categories = data.get('tags', [])
 
     movie = Movie.objects.create(
         name=name,
@@ -268,10 +284,43 @@ def create_movies(request):
         description=description,
     )
 
-    return MovieSerializer(
-        instance=movie,
-        many=False,
+    if categories != []:
+        movie_tags = []
+        for category in categories:
+            tag = Category.objects.get_or_create(
+                name=category,
+            )
+
+            movie_tag = MovieCategory(
+                movie=movie,
+                tag=tag,
+            )
+            movie_tags.append(movie_tag)
+
+        MovieCategory.objects.bulk_create(
+            objs=movie_tags,
+        )
+
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie.id,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
     ).data
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data[0]
 
 
 @api_view(['POST'])
@@ -279,8 +328,7 @@ def create_movies(request):
 def save_movie(request):
     user = request.user
 
-    if not user.is_authenticated:
-        raise ValidationError(PLEASE_LOGIN)
+    validate_user(user=user)
 
     data = request.data.copy()
 
@@ -345,8 +393,7 @@ def save_movie(request):
 def get_saved_movie(request):
     user = request.user
 
-    if not user.is_authenticated:
-        raise ValidationError(PLEASE_LOGIN)
+    validate_user(user=user)
 
     movies_saved = list(
         MovieUser.objects.filter(
@@ -385,8 +432,7 @@ def get_saved_movie(request):
 def hide_movie(request):
     user = request.user
 
-    if not user.is_authenticated:
-        raise ValidationError(PLEASE_LOGIN)
+    validate_user(user=user)
 
     data = request.data.copy()
 
@@ -445,6 +491,8 @@ def hide_movie(request):
 def get_recommend_movies(request):
     user = request.user
 
+    validate_user(user=user)
+
     if user.is_authenticated:
         data = MovieUser.objects.all().values_list(
             'user_id',
@@ -488,5 +536,3 @@ def get_recommend_movies(request):
             data.append(movie_data)
 
         return data
-    else:
-        raise ValidationError(PLEASE_LOGIN)

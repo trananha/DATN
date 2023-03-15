@@ -6,7 +6,7 @@ urlpatterns = [
     path('publish/', views.get_showing_movies),
     path('all/', views.get_all_movies),
     path('detail/', views.get_detail_movie),
-    path('edit_date/', views.edit_date_movie),
+    path('edit/', views.edit_movie_info),
     path('rate/', views.rate_movie),
     path('create/', views.create_movies),
     path('save/', views.save_movie),
