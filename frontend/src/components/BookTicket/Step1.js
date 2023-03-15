@@ -1,22 +1,12 @@
 import React, {memo, useState} from "react";
-import { Select, DatePicker, Button, Row, Col } from "antd";
+import { DatePicker, Button, Row, Col } from "antd";
 function Step1() {
-   
+    const [date, setDate] = useState('');
+    
+    const handleFilterDate = (date, dateString) => {
+        console.log(dateString);
+    }
 
-    const branchs = [
-        {
-            value: '1',
-            label: 'Chi nhánh 1',
-        },
-        {
-            value: '2',
-            label: 'Chi nhánh 2',
-        },
-        {
-            value: '3',
-            label: 'Tất cả chi nhánh',
-        },
-    ]
     const fakeData = [
         {
             branch: 'Chi nhánh 1',
@@ -50,25 +40,24 @@ function Step1() {
         },
 
     ]
-    
-
     return (
         <Row gutter={12} className="step-1">
             <Col md={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
             
             <Col md={16} xs={24} className="showtime">
+                
                 <div className="filter">
-                    <Select
-                        defaultValue="3"
-                        style={{ width: 160 }}
-                        options={branchs}
-                    />
+
                     <DatePicker
                         placeholder="Chọn ngày"
                         className="select-date"
+                        onChange={handleFilterDate}
+                        format="DD-MM-YYYY"
+
                     />
                     <Button
                         type="primary"
+                        onClick={handleFilterDate}
 
                     >Áp dụng</Button>
 
