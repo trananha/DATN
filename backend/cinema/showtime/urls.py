@@ -6,4 +6,5 @@ urlpatterns = [
     path('get/', views.get_showtime_of_a_movie_today),
     path('filter/', views.filter_showtime_of_a_movie),
     path('create/', views.create_showtime),
+    path('list/', views.get_list_showtime),
 ]

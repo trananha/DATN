@@ -1,4 +1,5 @@
 import datetime
+from datetime import timedelta
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.utils import timezone
@@ -53,7 +54,7 @@ def get_showtime_of_a_movie_today(request):
             message=ID_REQUIRED
         )
 
-    movie = Movie.objects.get(id=movie_id)
+    movie = Movie.objects.get(id=int(movie_id))
 
     showtime = Showtime.objects.filter(
         movie=movie,
@@ -80,7 +81,7 @@ def filter_showtime_of_a_movie(request):
             message=UID_REQUIRED
         )
 
-    movie = Movie.get_by_id(id=movie_id)
+    movie = Movie.get_by_id(id=int(movie_id))
 
     if branch_id is None:
         if date is None:
@@ -125,5 +126,24 @@ def filter_showtime_of_a_movie(request):
 
     return ShowtimeSerializer(
         instance=showtime,
+        many=True,
+    ).data
+
+@api_view(['GET'])
+@json_response
+def get_list_showtime(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    showtimes = Showtime.objects.filter(
+        deleted=False,
+    )
+
+    return ShowtimeSerializer(
+        instance=showtimes,
         many=True,
     ).data

@@ -7,8 +7,8 @@ from movie.models import Movie
 from branch.models import Branch
 from room.models import Room
 from showtime.models import Showtime
+from seat.models import Chair, Seat
 from showtime.serializers import ShowtimeSerializer
-from utils.transfer_time import transfer_time
 
 
 class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
@@ -25,11 +25,13 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
         self._num_showtimes = num_showtimes
         self._solution_count = 0
         self._solution_limit = limit
+        self.data = []
 
     def on_solution_callback(self):
         self._solution_count += 1
 
         showtimes = []
+        seats = []
 
         for d in range(self._num_days):
             start_date = timezone.now() + timedelta(days=7)
@@ -43,20 +45,33 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
                         if self.Value(self._showtimes[(m[0], d, r, s)]):
                             movie = Movie.get_by_name(name=m[0])
 
-                            show_time = transfer_time(time_code=s+1)
-
                             showtime = Showtime(
                                 movie=movie,
                                 date=date,
-                                show_time=show_time,
                                 time=s+1,
                                 room=room,
                             )
 
+                            chairs = Chair.objects.filter(
+                                room=room,
+                            )
+
+                            for chair in chairs:
+                                seat = Seat(
+                                    chair=chair,
+                                    showtime=showtime,
+                                )
+
+                                seats.append(seat)
+
                             showtimes.append(showtime)
 
         self.data = Showtime.objects.bulk_create(
-            showtimes
+            objs=showtimes,
+        )
+
+        Seat.objects.bulk_create(
+            objs=seats,
         )
 
         if self._solution_count >= self._solution_limit:
