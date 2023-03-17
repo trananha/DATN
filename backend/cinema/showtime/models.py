@@ -33,16 +33,8 @@ class Showtime(models.Model):
         blank=True,
     )
 
-    show_time = models.TimeField(
-        auto_now=False,
-        auto_now_add=False,
-        editable=True,
-        null=False,
-        blank=False,
-    )
-
     time = models.CharField(
-        max_length=2,
+        max_length=1,
         null=False,
         blank=False,
     )
@@ -59,6 +51,12 @@ class Showtime(models.Model):
     )
 
     is_sold_out = models.BooleanField(
+        default=False,
+        null=False,
+        blank=False,
+    )
+
+    deleted = models.BooleanField(
         default=False,
         null=False,
         blank=False,

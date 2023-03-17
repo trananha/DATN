@@ -29,7 +29,6 @@ class ShowtimeSerializer(serializers.ModelSerializer):
             'movie',
             'date',
             'time',
-            'show_time',
             'room',
             'is_sold_out',
         )
