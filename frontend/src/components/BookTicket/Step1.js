@@ -1,38 +1,27 @@
 import React, {memo, useState} from "react";
 import { DatePicker, Button, Row, Col } from "antd";
-function Step1() {
-    const [date, setDate] = useState('');
+import { filterShowtimes } from "../../services/ShowtimeService";
+function Step1({data}) {
+
+    const step1Data = useState({});
     
     const handleFilterDate = (date, dateString) => {
         console.log(dateString);
+        const filterData = {
+            movie_id: data.id,
+            date: dateString
+        }
+        filterShowtimes(filterData)
+            .then(result => {
+                if (result.isSuccess) console.log(result.data)
+            })
+
     }
 
     const fakeData = [
         {
             branch: 'Chi nhánh 1',
             showtimes: [
-                '17:00',
-                '19:30',
-                '22:00',
-            ]
-        },
-        {
-            branch: 'Chi nhánh 2',
-            showtimes: [
-                '09:30',
-                '12:00',
-                '14:30',
-                '17:00',
-                '19:30',
-                '22:00',
-            ]
-        },
-        {
-            branch: 'Chi nhánh 3',
-            showtimes: [
-                '09:30',
-                '12:00',
-                '14:30',
                 '17:00',
                 '19:30',
                 '22:00',

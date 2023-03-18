@@ -29,11 +29,6 @@ function ManageShowtimeComp () {
     }
     const columns = [
         {
-            title: 'Phim',
-            dataIndex: 'movie',
-            key: 'movie',
-        },
-        {
             title: 'Ngày chiếu',
             dataIndex: 'date',
             key: 'date',
