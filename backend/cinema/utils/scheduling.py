@@ -1,7 +1,9 @@
 import datetime
+from datetime import time
 from datetime import timedelta
 from django.utils import timezone
 from ortools.sat.python import cp_model
+from django.forms import ValidationError
 
 from movie.models import Movie
 from branch.models import Branch
@@ -9,7 +11,24 @@ from room.models import Room
 from showtime.models import Showtime
 from seat.models import Chair, Seat
 from showtime.serializers import ShowtimeSerializer
+from utils.messages import *
 
+
+def transfer_time(time_code):
+    if time_code == 1:
+        return time(hour=9, minute=30, second=0)
+    elif time_code == 2:
+        return time(hour=12, minute=0, second=0)
+    elif time_code == 3:
+        return time(hour=14, minute=30, second=0)
+    elif time_code == 4:
+        return time(hour=17, minute=0, second=0)
+    elif time_code == 5:
+        return time(hour=19, minute=30, second=0)
+    elif time_code == 6:
+        return time(hour=22, minute=0, second=0)
+    else:
+        raise ValidationError(TIME_CODE_NOT_EXIST)
 
 class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
     """Create Showtime object from solutions"""
@@ -35,10 +54,17 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
 
         for d in range(self._num_days):
             start_date = timezone.now() + timedelta(days=7)
-            date = start_date + timedelta(days=d)
+            datetime = start_date + timedelta(days=d)
+            date = datetime.date()
 
             for r in self._num_rooms:
                 room = Room.objects.get(id=r)
+
+                if Showtime.objects.filter(
+                    date=date,
+                    room=room,
+                ).exists():
+                    continue
 
                 for s in range(self._num_showtimes):
                     for m in self._all_movies:
@@ -48,7 +74,7 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
                             showtime = Showtime(
                                 movie=movie,
                                 date=date,
-                                time=s+1,
+                                show_time=transfer_time(time_code=s+1),
                                 room=room,
                             )
 
@@ -84,7 +110,7 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
         return self._solution_count
 
 
-def scheduling(days, showtimes, movies_id):
+def scheduling(days, movies_id, showtimes=6):
     movies = []
 
     for id in movies_id:
@@ -185,7 +211,12 @@ def scheduling(days, showtimes, movies_id):
 
     showtimes = solution_printer.schedule_data()
 
-    return showtimes
+    data = ShowtimeSerializer(
+        instance=showtimes,
+        many=True,
+    ).data
+
+    return data
 
         # Statistics.
         # print('\nStatistics')

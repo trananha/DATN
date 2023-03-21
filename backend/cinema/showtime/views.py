@@ -1,8 +1,6 @@
 import datetime
-from datetime import timedelta
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
-from django.utils import timezone
 
 from branch.models import Branch
 from movie.models import Movie
@@ -28,17 +26,32 @@ def create_showtime(request):
     data = request.data.copy()
 
     num_days = int(data.get('num_days', 7))
-    num_showtimes = int(data.get('num_showtimes', 6))
     movies = data.get('movies', [])
 
     data = scheduling(
         days=num_days,
-        showtimes=num_showtimes,
         movies_id=movies,
     )
 
+    return data
+
+
+@api_view(['GET'])
+@json_response
+def get_list_showtime(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    showtimes = Showtime.objects.filter(
+        deleted=False,
+    )
+
     return ShowtimeSerializer(
-        instance=data,
+        instance=showtimes,
         many=True,
     ).data
 
@@ -78,7 +91,7 @@ def filter_showtime_of_a_movie(request):
 
     if (movie_id is None):
         raise ValidationError(
-            message=UID_REQUIRED
+            message=ID_REQUIRED
         )
 
     movie = Movie.get_by_id(id=int(movie_id))
@@ -126,24 +139,5 @@ def filter_showtime_of_a_movie(request):
 
     return ShowtimeSerializer(
         instance=showtime,
-        many=True,
-    ).data
-
-@api_view(['GET'])
-@json_response
-def get_list_showtime(request):
-    user = request.user
-
-    validate_user(
-        user=user,
-        admin_required=True,
-    )
-
-    showtimes = Showtime.objects.filter(
-        deleted=False,
-    )
-
-    return ShowtimeSerializer(
-        instance=showtimes,
         many=True,
     ).data
