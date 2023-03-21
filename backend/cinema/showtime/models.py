@@ -33,10 +33,9 @@ class Showtime(models.Model):
         blank=True,
     )
 
-    time = models.CharField(
-        max_length=1,
-        null=False,
-        blank=False,
+    show_time = models.TimeField(
+        null=True,
+        blank=True,
     )
 
     room = models.ForeignKey(

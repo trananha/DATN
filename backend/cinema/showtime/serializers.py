@@ -28,9 +28,10 @@ class ShowtimeSerializer(serializers.ModelSerializer):
             'uid',
             'movie',
             'date',
-            'time',
+            'show_time',
             'room',
             'is_sold_out',
+            'deleted',
         )
 
         read_only_fields = fields
