@@ -94,12 +94,8 @@ function HomeComp() {
                     {
                         fakeData.map((item, key) =>
                             <MovieItem 
+                                movie={item}
                                 key={key}
-                                name={item.name}
-                                type={"publish"}
-                                id={item.id}
-                                duration= {item.duration}
-                                isSaved={item.isSaved}
                             />
                         )   
                     }
@@ -115,11 +111,7 @@ function HomeComp() {
                         fakeData.map((item, key) =>
                             <MovieItem 
                                 key={key}
-                                name={item.name}
-                                type={"publish"}
-                                id={item.id}
-                                duration= {item.duration}
-                                isSaved={item.isSaved}
+                                movie={item}
                             />
                         )   
                     }

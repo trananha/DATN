@@ -78,7 +78,7 @@ function HeaderComp() {
                     key: '9'
                 },
                 {
-                    label:<NavLink to={routeConstants.ADMIN_SHOWTIME_ROUTE}>LẬP LỊCH CHIẾU</NavLink>,
+                    label:<NavLink to={routeConstants.ADMIN_SCHEDULING_ROUTE}>LẬP LỊCH CHIẾU</NavLink>,
                     key: '10'
                 },
 

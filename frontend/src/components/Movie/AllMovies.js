@@ -35,7 +35,7 @@ function AllMovie({type}) {
             num_ticket: '12121',
         },
     ]
-    const [data, setData] = useState(fakeData);
+    const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
 
 
@@ -76,13 +76,9 @@ function AllMovie({type}) {
                 {   
                 
                     data.filter(item => item.name.includes(keyword)).map((item, key) =>
-                    <Col xl={6} lg={8} sm={8} xs={12} key={key}>
+                    <Col xl={6} lg={8} sm={12} xs={12} key={key}>
                         <MovieItem 
-                            name={item.name}
-                            type={type}
-                            id={item.id}
-                            duration= {item.duration}
-                            isSaved={item.isSaved}
+                            movie={item}
                         />
                     </Col>
                     )   

@@ -39,8 +39,8 @@ function App() {
         <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={user.admin? <ManageBranch/>: <Home/>}/>
         <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={user.admin? <ManageContact/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={user.admin? <ManageRoom/> : <Home/>}/>
-        <Route path={routeConstants.ADMIN_SCHEDULING_ROUTE} element={<Scheduling/>}/>
-        <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={<ManageShowtime/>}/>
+        <Route path={routeConstants.ADMIN_SCHEDULING_ROUTE} element={user.admin? <Scheduling/> : <Home/>}/>
+        <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={user.admin? <ManageShowtime/> : <Home/>}/>
       </Routes>
     </BrowserRouter>
   );

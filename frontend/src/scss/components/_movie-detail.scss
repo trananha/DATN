@@ -1,8 +1,9 @@
 .movie-detail {
     color: $color--white;
     .main-info {
+        background-color: $color--background-trans;
         .poster{
-            margin-bottom: 12px;
+            margin: 12px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -27,8 +28,6 @@
             }
         }
         .desc {
-            background-color: $color--background;
-            border-radius: 12px;
             display: flex;
             flex-direction: column;
             flex: 1;
@@ -59,19 +58,46 @@
                 }
             }
             .title {
-                text-transform: uppercase;
-                font-weight: 600;
-                font-size: 28px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                button {
-                    font-size: 16px;
-                    margin: 4px;
+                .name {
+
+                    text-transform: uppercase;
+                    font-weight: 600;
+                    font-size: 28px;
+                    color: white;
+                    @include mobile-old {
+                        font-size: 20px;
+                    }
+                }
+                .sub-title {
+                    span {
+                        line-height: 14px;
+                        position: relative;
+                    }
+                    .country::after {
+                        content: '|';
+                        margin: 0 8px;
+
+                    }
+                    span:last-child {
+                        border: none;
+                    }
+                    
                 }
             }
             .detail {
                 color: $color--secondary;
+                .desc-item, .sub-desc {
+                    margin: 4px 0;
+                }
+                .sub-desc {
+                    display: flex;
+                    justify-content: space-around;
+                    div {
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                    }
+                }
                 .value {
                     color: $color--white;
                 }

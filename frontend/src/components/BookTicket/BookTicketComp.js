@@ -8,18 +8,11 @@ import { getShowtimesOfAMovie } from "../../services/ShowtimeService";
 function BookTicketComp(props) {
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id");
-    const data = {
-        name: 'Conan Movie 6',
+    const [data, setData] = useState({
         id: id
-    }
-
-
-
+    })
 
     const [step, setStep] = useState(0);
-    const handleChangeStep = useCallback((next) => {
-        setStep(next);
-    })
     const next = () => {
         setStep(step + 1);
     }
@@ -27,26 +20,36 @@ function BookTicketComp(props) {
         setStep(step - 1);
     }
 
-    useEffect(() => {
-        getShowtimesOfAMovie(id)
-            .then(result => {
-                if (result.isSuccess) console.log(result.data)
-            })
-    })
+    // useEffect(() => {
+    //     getShowtimesOfAMovie(id)
+    //         .then(result => {
+    //             if (result.isSuccess) setData(result.data)
+    //         })
+    // })
 
-    
+    const handleChooseShowtime = useCallback ((showtime) => {
+        setData({
+            ...data,
+            showtime
+        })
+        next();
+    })
+    console.log(data)
 
     return (
         <div className="main-content book-ticket">
-            <div className="name-title">ĐẶT VÉ: {data.name}</div>
+            <div className="name-title">ĐẶT VÉ</div>
             <div className="step-content">
 
                 {(step === 0)? <Step1 
                     data={data}
-                    changeStep={handleChangeStep}
+                    chooseShowtime={handleChooseShowtime}
                 />
-                :(step === 1)? <Step2 changeStep={handleChangeStep}/>
-                :(step === 2)? <Step3 changeStep={handleChangeStep}/>: <></>}
+                :(step === 1)? <Step2 
+                    data={data}
+
+                />
+                :(step === 2)? <Step3 />: <></>}
             </div>
             <div className="switch-button">
                 

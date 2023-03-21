@@ -1,7 +1,9 @@
-import React, {memo, useState} from "react";
+import React, {memo, useEffect, useState} from "react";
 import { DatePicker, Button, Row, Col } from "antd";
-import { filterShowtimes } from "../../services/ShowtimeService";
-function Step1({data}) {
+import { filterShowtimes, getShowtimesOfAMovie } from "../../services/ShowtimeService";
+import { groupShowtimes } from "../../utils/function";
+function Step1({data, chooseShowtime}) {
+    const [showtimes, setShowtimes] = useState([])
 
     const step1Data = useState({});
     
@@ -13,10 +15,17 @@ function Step1({data}) {
         }
         filterShowtimes(filterData)
             .then(result => {
-                if (result.isSuccess) console.log(result.data)
+                if (result.isSuccess){
+                    setShowtimes(result.data.map(item => ({
+                        ...item,
+                        branch: item.room.branch.name
+                    })))
+                    
+                }
             })
 
     }
+
 
     const fakeData = [
         {
@@ -29,6 +38,7 @@ function Step1({data}) {
         },
 
     ]
+
     return (
         <Row gutter={12} className="step-1">
             <Col md={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
@@ -53,13 +63,20 @@ function Step1({data}) {
                 </div>
                 <div className="list-showtime border">
                     {
-                        fakeData? <div className="showtimes">
+                        showtimes? <div className="showtimes">
                             {
-                                fakeData.map((item, index) => 
+                                groupShowtimes(showtimes).map((branch, index) => 
                                     <div className="branch-item list-times" key={index}>
-                                        <div className="branch-name">{item.branch}</div>
+                                        <div className="branch-name">{branch.name}</div>
                                         <ul className="time">
-                                            {item.showtimes.map((item, index) => <li key={index}>{item}</li>)}
+                                            {branch[branch.name].map((item, index) => 
+                                                <li 
+                                                    key={index}
+                                                    onClick={() => chooseShowtime(item)}
+                                                >
+                                                    {item.time}
+                                                </li>
+                                            )}
                                         </ul>
                                     </div>
                                 )

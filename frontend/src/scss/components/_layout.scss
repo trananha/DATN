@@ -19,16 +19,20 @@
 .header-wrapper {
     display: flex;
     padding: 0 5%;
+    background-color: $color--background-trans;
     @include mobile {
         padding: 0 2%;
     }
     .header {
+        background-color: $color--background-trans;
         padding: 0;
         flex: 1;
         img {
             float: left;
         }
         .menu {
+            
+            background-color: $color--background-trans;
             font-size: 16px;
             //flex: 1;
             .ant-menu-item:hover {
@@ -102,7 +106,7 @@
 }
 
 .footer {
-    background-color: #001529;
+    background-color: $color--background-trans;
     color: white;
     display: flex;
     flex-direction: column;
@@ -127,4 +131,8 @@
             margin-left: 12px;
         }
     }
+}
+
+.ant-menu.ant-menu-dark, .ant-menu-dark .ant-menu-sub, .ant-menu.ant-menu-dark .ant-menu-sub {
+    background-color: $color--background-trans;
 }

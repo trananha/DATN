@@ -1,10 +1,9 @@
 import React, {memo} from "react";
 import {Row, Col} from "antd"
-function Step2() {
+function Step2({data}) {
+    const showtime = data.showtime
     const row = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
     const col = [...Array(10).keys()]
-    console.log(col)
-   
 
 
     return (
@@ -14,7 +13,12 @@ function Step2() {
                     <div className="seat">
                         {
                             row.map((index, key) => <div className="seat-row" key={key}>
-                                {col.map((item, key) => <div className="seat-item" key={key}>{index}{item}</div>)}
+                                {col.map((item, key) => 
+                                    <div 
+                                        className="seat-item" 
+                                        key={key}
+                                    
+                                    >{index}{item}</div>)}
                             </div>)
                         }
                     </div>
@@ -44,34 +48,28 @@ function Step2() {
                     </div>
                     <div className="bill-temp border">
                         <div className="header">
-
-                            <div className="logo">
-                                <img src="/logo.png" alt="logo"/>
-                                
-                            </div>
-                            <div className="name">Conan Movie 6</div>
+                            <div className="name">{showtime.movie.name || ""}</div>
                         </div>
                         <div className="content">
                             <div className="content-item">
                                 <span>Chi nhánh</span>
-                                <h4>Chi nhánh 1</h4>
+                                <h4>{showtime.branch || ""}</h4>
                             </div>
                             <div className="content-item">
                                 <span>Phòng chiếu</span>
-                                <h4>Phòng chiếu 1</h4>
+                                <h4>{showtime.room.name || ""}</h4>
                             </div>
                             <div className="content-item">
                                 <span>Suất chiếu</span>
-                                <h4>19:30 - 06/02/2023</h4>
+                                <h4>{showtime.time | ""} - {showtime.date || ""}</h4>
                             </div>
                             <div className="list-seats">
-                                <span>Ghế đã chọn:</span>
                                 <div className="seats">
-                                    <div className="content-item">
+                                    <div className="content-item seat">
                                         <span>B6 - Ghế thường</span>
                                         <h4>60 000đ</h4>
                                     </div>
-                                    <div className="content-item">
+                                    <div className="content-item seat">
                                         <span>A5 - Ghế VIP</span>
                                         <h4>100 000đ</h4>
                                     </div>

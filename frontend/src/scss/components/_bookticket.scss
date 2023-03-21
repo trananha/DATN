@@ -163,16 +163,27 @@
                     .content {
                         .content-item {
                             width: 100%;
-                            margin-bottom: 4px;
+                            margin-bottom: 8px;
                             display: flex;
                             justify-content: space-between;
                             
+                            
+                        }
+                        .list-seats {
+                            margin: 0 -6px;
+                            .seat {
+                                border: 1px solid $color--primary;
+                                padding: 6px;
+                                margin-bottom: 2px;
+                                background-color: $color--background;
+                            }
                         }
                         span {
                             color: $color--secondary;
                         }
                         h4 {
                             color: white;
+                            margin: 0;
                         }
                       
                         .total {
@@ -249,7 +260,7 @@
         }
     }
     .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after {
-        background-color: $color--primary;
+        background-color: white;
     }
     .switch-button{
         margin: 12px;

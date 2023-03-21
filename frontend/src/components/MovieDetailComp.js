@@ -59,41 +59,7 @@ function MovieDetailComp() {
             director: 'ABC',
             num_ticket: '12121',
         },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
+    
     ]
 
     const [movie, setMovie] = useState({});
@@ -174,6 +140,7 @@ function MovieDetailComp() {
     useEffect(() => {
         getDetail(id);
     }, [id, getDetail])
+    console.log(movie)
     return (
         <div className="main-content movie-detail">
             <Row gutter={24} className="main-info">
@@ -217,67 +184,72 @@ function MovieDetailComp() {
                     xl={16} 
                     sm={12}
                     xs={24}
-                    className="desc border">
+                    className="desc">
                     
                     <div className="detail">
-                        <div className="title">{movie.name || "No data"}</div>
-                            <div className="desc-item">
-                                Ngày công chiếu: <span className="value">{movie.publish_date || "No data"}</span>
+                        <div className="title">
+                            <div className="name">
+                                {movie.name || "No data"}
                             </div>
-                            <div className="desc-item">
-                                Quốc gia: <span className="value">{movie.country || "No data"}</span>
+                            <div className="sub-title">
+                                <span className="country">{movie.country || ""}</span>
+                                <span>{movie.duration || ""} phút</span>
+                                
                             </div>
-                            <div className="desc-item">
-                                Đánh giá:   
-                                {
-                                    movie.rating? <>
-                                        <Rate
-                                            disabled
-                                            count={10}
-                                            value={Math.round(movie.rating)}
-                                        /> ({movie.num_rating} lượt đánh giá)
-                                    </>
-                                    :   <>
-                                        <Rate
-                                            disabled
-                                            count={10}
-                                            defaultValue={0}
-                                        /> (Chưa có lượt đánh giá)
-                                    </>
-                                }   
-                            </div>
-                            {/* <div className="desc-item">
-                                Hình thức: <span className="value">Lồng tiếng, Thuyết minh, Phụ đề</span>
-                            </div> */}
-                            <div className="desc-item">
-                                Hãng sản suất: <span className="value">{movie.studio || "No data"}</span>
-                            </div>
-                            <div className="desc-item">
-                                <span className="tags">Tags:</span>  
-                                { movie.tags?
-                                    movie.tags.map((item, key) => <Tag color='#eaaf19' key={key}>{item.tag.name.toUpperCase()}</Tag>)
-                                    : <></>
-                                }
-                            </div>
-                            <div className="desc-item">
-                                Diễn viên: <span className="value">Vladilena Milize, Shinei Nouzen, Anju Emma</span>
-                            </div>
-                            <div className="desc-item">
-                                Đạo diễn: <span className="value">{movie.director || "No data"}</span>
-                            </div>
-                            <div className="desc-item">
-                                Thời lượng: <span className="value">{movie.duration || "No data"} phút</span>
-                            </div>
-                            {(movie.user_rating && movie.user_rating > 0)? 
-                                <div className="desc-item">
-                                    Điểm đánh giá của bạn: <span className="value">{movie.user_rating || "No data"}</span>
-                                </div>
-                            : <></>
+                            
+                        </div>
+                        <div className="desc-item">
+                            Đánh giá:   
+                           
+                            {
+                                movie.rating? <>
+                                    <Rate
+                                        disabled
+                                        count={10}
+                                        value={Math.round(movie.rating)}
+                                    /> ({movie.num_rating} lượt đánh giá)
+                                </>
+                                :   <>
+                                    <Rate
+                                        disabled
+                                        count={10}
+                                        defaultValue={0}
+                                    /> (Chưa có lượt đánh giá)
+                                </>
+                            }   
+                        </div>
+                       
+                        <div className="desc-item">
+                            <span className="tags">Tags:</span>  
+                            { movie.tags?
+                                movie.tags.map((item, key) => <Tag color='#eaaf19' key={key}>{item.tag.name.toUpperCase()}</Tag>)
+                                : <></>
                             }
+                        </div>
+                        <div className="desc-item">
+                            Diễn viên: <span className="value">Vladilena Milize, Shinei Nouzen, Anju Emma</span>
+                        </div>
+                        <div className="sub-desc">
                             <div className="desc-item">
-                                <div>Nội dung:</div>
-                                <span className="value story">{movie.description || "No data"}</span>
+                                <span>Hãng sản xuất:</span>
+                                <span className="value">{movie.studio || "No data"}</span>
                             </div>
+                            <div className="desc-item">
+                                <span>Đạo diễn</span>
+                                <span className="value">{movie.director || "No data"}</span>
+                            </div>
+
+                        </div>
+                        {(movie.user_rating && movie.user_rating > 0)? 
+                            <div className="desc-item">
+                                Điểm đánh giá của bạn: <span className="value">{movie.user_rating || "No data"}</span>
+                            </div>
+                        : <></>
+                        }
+                        <div className="desc-item">
+                            <div>Nội dung:</div>
+                            <span className="value story">{movie.description || "No data"}</span>
+                        </div>
                     </div>
                     <div className="action-btn">
                         <Button 
@@ -312,11 +284,7 @@ function MovieDetailComp() {
                         fakeData.map((item, key) =>
                             <MovieItem 
                                 key={key}
-                                name={item.name}
-                                type={"publish"}
-                                id={item.id}
-                                duration= {item.duration}
-                                isSaved={item.isSaved}
+                                movie={item}
                             />
                         )   
                     }

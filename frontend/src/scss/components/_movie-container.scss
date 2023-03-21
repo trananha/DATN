@@ -64,29 +64,46 @@
                     font-size: 12px;
                 }
             }
-            span {
-                padding: 4px 0;
-                text-align: justify;
-                span {
-                    color: $color--secondary;
-                } 
-                @include tablet-above {
-                    padding: 0;
-                    font-size: 14px;
-                }
-                @include mobile-old {
-                    display: none;
-                }
+            .sub-desc {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                margin: 8px 0;
+                .left {
+                    span {
+                        margin-right: 8px;
+                        span {
+                            margin: 0;
+                            
+                        }
+                    }
 
-            } 
+                
+                }
+                .right {
+                    span {
+                        margin-left: 8px;
+                    }
+                }
+                span {
+                    @include mobile-old {
+                        display: none;
+                    }
+                   
+                } 
+            }
+          
         }
         .action {
             display: flex;
             justify-content: center;
             button {
-                margin: 4px;
+                margin-top: 4px;
+                width: 100%;
             }
             .booking-button {
+                margin-left: 6px;
                 @include mobile-old {
                     display: none;
                 }
