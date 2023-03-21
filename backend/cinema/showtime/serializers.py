@@ -21,6 +21,10 @@ class ShowtimeSerializer(serializers.ModelSerializer):
         format='%d/%m/%Y',
     )
 
+    show_time = serializers.TimeField(
+        format='%H:%M',
+    )
+
     class Meta:
         model = Showtime
 
