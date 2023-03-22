@@ -283,7 +283,7 @@ def create_movies(request):
     studio = data.pop('studio', None)[0]
     description = data.pop('description', None)[0]
     movie_categories = data.pop('tags', [])[0]
-    categories = movie_categories.split(',')
+    categories = movie_categories.split(', ')
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,
