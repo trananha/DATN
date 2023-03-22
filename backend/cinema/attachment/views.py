@@ -16,7 +16,7 @@ def create_attachment(request):
     user = request.user
     file = request.FILES.pop('file')[0]
 
-    file_storage = FileSystemStorage(location='static/')
+    file_storage = FileSystemStorage(location='../../static/')
     fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.now()}"
 

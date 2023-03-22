@@ -2,6 +2,7 @@ from rest_framework import serializers
 
 from user_account.serializers import UserSerializer
 from category.serializers import CategorySerializer
+from attachment.serializers import AttachmentSerializer
 
 from .models import Movie, MovieUser, MovieCategory
 
@@ -32,11 +33,17 @@ class MovieSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    attachment = AttachmentSerializer(
+        many=False,
+        read_only=True,
+    )
+
     class Meta:
         model = Movie
 
         fields = (
             'id',
+            'attachment',
             'name',
             'country',
             'publish_date',

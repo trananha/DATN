@@ -5,9 +5,21 @@ from utils.messages import MOVIE_NOT_EXIST
 from user_account.models import User
 from category.models import Category
 from actor.models import Actor
+from attachment.models import Attachment
 
 
 class Movie(models.Model):
+    attachment = models.ForeignKey(
+        to=Attachment,
+        on_delete=models.CASCADE,
+        to_field='uid',
+        related_name='movie_fk_attachment',
+        db_column='attachment_uid',
+        db_constraint=False,
+        null=True,
+        blank=True,
+    )
+
     name = models.CharField(
         max_length=255,
         unique=True,
