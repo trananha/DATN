@@ -35,10 +35,10 @@ class SeatSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
-    showtime = ShowtimeSerializer(
-        many=False,
-        read_only=True,
-    )
+    # showtime = ShowtimeSerializer(
+    #     many=False,
+    #     read_only=True,
+    # )
 
     class Meta:
         model = Seat
@@ -47,7 +47,7 @@ class SeatSerializer(serializers.ModelSerializer):
             'uid',
             'is_booked',
             'chair',
-            'showtime',
+            # 'showtime',
         )
 
         read_only_fields = fields
