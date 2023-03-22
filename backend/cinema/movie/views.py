@@ -3,6 +3,7 @@ from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
+from django.core.files.storage import FileSystemStorage
 import numpy as np
 
 from utils.filtering import CollaborativeFiltering
@@ -12,6 +13,7 @@ from utils.format_output import *
 from utils.validate_input import validate_user
 from category.serializers import CategorySerializer
 from category.models import Category
+from attachment.models import Attachment
 
 from .models import Movie, MovieUser, MovieCategory
 from .serializers import MovieSerializer, MovieUserSerializer
@@ -265,17 +267,33 @@ def create_movies(request):
         admin_required=True,
     )
 
-    data = request.data.copy()
+    data = request.POST.copy()
 
-    name = data.get('name', None)
-    country = data.get('country', None)
-    director = data.get('director', None)
-    duration = data.get('duration', 120)
-    studio = data.get('studio', None)
-    description = data.get('description', None)
-    categories = data.get('tags', [])
+    """Create attachment for movie image"""
+    file = request.FILES.pop('file')[0]
+
+    file_storage = FileSystemStorage(location='../../static/')
+    fname = file_storage.save(file.name, file)
+    file_name = f"{file.name}{datetime.datetime.now()}"
+
+    name = data.pop('name', None)[0]
+    country = data.pop('country', None)[0]
+    director = data.pop('director', None)[0]
+    duration = data.pop('duration', 120)[0]
+    studio = data.pop('studio', None)[0]
+    description = data.pop('description', None)[0]
+    categories = data.pop('tags', [])[0]
+
+    new_attachment = Attachment.objects.create(
+        file_name=file_name,
+        display_name=file.name,
+        file_path=file_storage.url(fname), 
+        **data,
+        user=user,
+    )
 
     movie = Movie.objects.create(
+        attachment=new_attachment,
         name=name,
         country=country,
         director=director,
