@@ -1,6 +1,13 @@
+from django.forms import ValidationError
+from rest_framework.decorators import api_view
 from django.shortcuts import render
 
+from showtime.models import Showtime
+from utils.api_decorator import json_response
+from utils.messages import *
+
 from .models import Chair, Seat
+from .serializers import SeatSerializer
 
 
 def create_chair(room, num_column, num_row):
@@ -44,3 +51,24 @@ def create_seat(showtime, num_column, num_row):
     showtime_seats = Seat.objects.bulk_create(
         seats
     )
+
+
+@api_view(['POST'])
+@json_response
+def get_seats_showtime(request):
+    data = request.data.copy()
+
+    showtime_uid = data.get('showtime_uid', None)
+    if showtime_uid is None:
+        raise ValidationError(UID_REQUIRED)
+
+    showtime = Showtime.objects.get(uid=showtime_uid)
+
+    seats = Seat.objects.filter(
+        showtime=showtime,
+    )
+
+    return SeatSerializer(
+        instance=seats,
+        many=True,
+    ).data
