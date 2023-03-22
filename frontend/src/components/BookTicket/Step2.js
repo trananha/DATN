@@ -5,7 +5,6 @@ function Step2({data}) {
     const row = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
     const col = [...Array(10).keys()]
 
-
     return (
         <div className="step-2">
             <Row gutter={12} className="seat-wrapper">
@@ -61,7 +60,7 @@ function Step2({data}) {
                             </div>
                             <div className="content-item">
                                 <span>Suất chiếu</span>
-                                <h4>{showtime.time | ""} - {showtime.date || ""}</h4>
+                                <h4>{showtime.show_time || ""} - {showtime.date}</h4>
                             </div>
                             <div className="list-seats">
                                 <div className="seats">

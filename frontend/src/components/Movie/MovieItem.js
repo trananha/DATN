@@ -28,7 +28,6 @@ function MovieItem({movie}) {
             message: 'Vui lòng đăng nhập để lưu phim',
         })
     }
-    console.log(data)
 
     return (
         <div className="movie-item">

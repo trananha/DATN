@@ -173,6 +173,8 @@ def scheduling(days, movies_id, showtimes=6):
         sum_marked = 0
         for movie in movies:
             sum_marked += movie[1] if movie[1]!=0 else 1
+        
+        if (sum_marked <= 0): sum_marked = 1
 
 
         # Min of showtimes of a movie is depend on number of mark
