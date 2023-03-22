@@ -23,6 +23,7 @@
     transition: all 0.3s;
     border: 1px solid $color--primary;
     overflow: hidden;
+    background-color: $color--background-trans;
     .poster {
         flex: 1;
         img {
@@ -54,14 +55,19 @@
             align-items: center;
             overflow: hidden;
             h1 {
+                height: 40px;
                 color: $color--white;
                 font-size: 20px;
+                line-height: 20px;
                 margin-bottom: 0;
+                
                 @include mobile {
                     font-size: 18px;
                 }
                 @include mobile-old {
                     font-size: 12px;
+                    height: 24px;
+                    line-height: 12px;
                 }
             }
             .sub-desc {

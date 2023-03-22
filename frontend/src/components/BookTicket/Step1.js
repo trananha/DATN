@@ -8,21 +8,24 @@ function Step1({data, chooseShowtime}) {
     const step1Data = useState({});
     
     const handleFilterDate = (date, dateString) => {
-        console.log(dateString);
+
         const filterData = {
             movie_id: data.id,
             date: dateString
         }
-        filterShowtimes(filterData)
-            .then(result => {
-                if (result.isSuccess){
-                    setShowtimes(result.data.map(item => ({
-                        ...item,
-                        branch: item.room.branch.name
-                    })))
-                    
-                }
-            })
+        if (dateString) {
+
+            filterShowtimes(filterData)
+                .then(result => {
+                    if (result.isSuccess){
+                        setShowtimes(result.data.map(item => ({
+                            ...item,
+                            branch: item.room.branch.name
+                        })))
+                        
+                    }
+                })
+        }
 
     }
 
@@ -38,6 +41,7 @@ function Step1({data, chooseShowtime}) {
         },
 
     ]
+    console.log(showtimes)
 
     return (
         <Row gutter={12} className="step-1">
@@ -74,7 +78,7 @@ function Step1({data, chooseShowtime}) {
                                                     key={index}
                                                     onClick={() => chooseShowtime(item)}
                                                 >
-                                                    {item.time}
+                                                    {item.show_time}
                                                 </li>
                                             )}
                                         </ul>
