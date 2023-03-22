@@ -11,7 +11,7 @@ from attachment.models import Attachment
 class Movie(models.Model):
     attachment = models.ForeignKey(
         to=Attachment,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         to_field='uid',
         related_name='movie_fk_attachment',
         db_column='attachment_uid',

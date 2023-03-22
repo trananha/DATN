@@ -98,7 +98,7 @@ def get_all_movies(request):
 @api_view(['POST'])
 @json_response
 def edit_movie_info(request):
-    user=request.user
+    user = request.user
 
     validate_user(
         user=user,
@@ -115,7 +115,7 @@ def edit_movie_info(request):
 
     movie = Movie.get_by_id(id=movie_id)
 
-    date = date.get('publish_date', datetime.datetime.now().date)
+    date = data.get('publish_date', datetime.datetime.now().date)
     day, month, year = date.split('-')
 
     movie.publish_date = datetime.date(
@@ -282,8 +282,20 @@ def create_movies(request):
     duration = data.pop('duration', 120)[0]
     studio = data.pop('studio', None)[0]
     description = data.pop('description', None)[0]
+
     movie_categories = data.pop('tags', [])[0]
     categories = movie_categories.split(', ')
+
+    date = data.pop('publish_date', None)
+    if date is not None:
+        day, month, year = date[0].split('-')
+
+        publish_date = datetime.date(
+            year=int(year),
+            month=int(month),
+            day=int(day)
+        )
+    else: publish_date = None
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,
@@ -301,6 +313,7 @@ def create_movies(request):
         duration=duration,
         studio=studio,
         description=description,
+        publish_date=publish_date,
     )
 
     if categories != []:
