@@ -10,6 +10,7 @@ import routeConstants from "./utils/routeConstants";
 import Movies from './views/Movies';
 import Upcoming from './views/Upcoming';
 import Wishlist from './views/Wishlist';
+import News from './views/News';
 import ManageMovie from './views/Admin/ManageMovie';
 import ManageBranch from './views/Admin/ManageBranch';
 import ManageContact from './views/Admin/ManageContact';
@@ -34,6 +35,8 @@ function App() {
         <Route path={routeConstants.MOVIE_ROUTE} element={<Movies/>}/>
         <Route path={routeConstants.UPCOMING_ROUTE} element={<Upcoming/>}/>
         <Route path={routeConstants.BOOKTICKET_ROUTE} element={<Booking/>}/>
+        <Route path={routeConstants.NEWS_ROUTE} element={<News/>}/>
+
 
         <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={user.admin? <ManageMovie/>: <Home/>}/>
         <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={user.admin? <ManageBranch/>: <Home/>}/>

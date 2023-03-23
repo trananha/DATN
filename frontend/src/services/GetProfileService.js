@@ -4,7 +4,6 @@ import { API_URL, getResponse} from "./utils";
 
 export const getProfile = async (token) => {
     const url = API_URL + "users/info/";
-    console.log(url)
     let result;
     await fetch(url, {
         method: 'GET',

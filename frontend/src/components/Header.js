@@ -62,24 +62,28 @@ function HeaderComp() {
             key: '5',
         },
         {
-            label: 'QUẢN LÝ',
+            label: <NavLink to={routeConstants.NEWS_ROUTE}>TIN TỨC</NavLink>,
             key: '6',
+        },
+        {
+            label: 'QUẢN LÝ',
+            key: '7',
             children: [
                 {
                     label: <NavLink to={routeConstants.ADMIN_MOVIE_ROUTE}>QUẢN LÝ PHIM</NavLink>,
-                    key: '7'
-                },
-                {
-                    label: <NavLink to={routeConstants.ADMIN_BRANCH_ROUTE}>QUẢN LÝ CHI NHÁNH</NavLink>,
                     key: '8'
                 },
                 {
-                    label:<NavLink to={routeConstants.ADMIN_CONTACT_ROUTE}>QUẢN LÝ LIÊN HỆ</NavLink>,
+                    label: <NavLink to={routeConstants.ADMIN_BRANCH_ROUTE}>QUẢN LÝ CHI NHÁNH</NavLink>,
                     key: '9'
                 },
                 {
-                    label:<NavLink to={routeConstants.ADMIN_SCHEDULING_ROUTE}>LẬP LỊCH CHIẾU</NavLink>,
+                    label:<NavLink to={routeConstants.ADMIN_CONTACT_ROUTE}>QUẢN LÝ LIÊN HỆ</NavLink>,
                     key: '10'
+                },
+                {
+                    label:<NavLink to={routeConstants.ADMIN_SCHEDULING_ROUTE}>LẬP LỊCH CHIẾU</NavLink>,
+                    key: '11'
                 },
 
 

@@ -13,3 +13,12 @@ export const groupShowtimes = showtimes => {
     });
     return res;
 }
+
+export const groupSeats = (seats, cols, rows) => {
+    const res = [];
+    for (let i = 0; i < rows; i++) {
+        res.push(seats.slice(i*rows, i*rows + cols))
+    }
+    return res;
+
+}

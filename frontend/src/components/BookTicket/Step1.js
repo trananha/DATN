@@ -4,8 +4,6 @@ import { filterShowtimes, getShowtimesOfAMovie } from "../../services/ShowtimeSe
 import { groupShowtimes } from "../../utils/function";
 function Step1({data, chooseShowtime}) {
     const [showtimes, setShowtimes] = useState([])
-
-    const step1Data = useState({});
     
     const handleFilterDate = (date, dateString) => {
 
@@ -28,21 +26,6 @@ function Step1({data, chooseShowtime}) {
         }
 
     }
-
-
-    const fakeData = [
-        {
-            branch: 'Chi nhánh 1',
-            showtimes: [
-                '17:00',
-                '19:30',
-                '22:00',
-            ]
-        },
-
-    ]
-    console.log(showtimes)
-
     return (
         <Row gutter={12} className="step-1">
             <Col md={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>

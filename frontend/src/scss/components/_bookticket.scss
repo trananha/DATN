@@ -55,10 +55,12 @@
             .map {
                 width: 100%;
                 margin-bottom: 12px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
                 background-color: $color--background-trans;
-                
-                
                 .seat {
+                    flex: 1;
                     font-size: 14px;
                     display: flex;
                     flex-direction: column;
@@ -93,10 +95,29 @@
 
                             }
                         }
-                        .seat-item:hover{
+                        .seat-item.empty:hover{
                             background-color: $color--button;
                             border: 1px solid $color--button;
                             color: white;
+                        }
+                        .seat-item.checked {
+                            background-color: $color--button;
+                            color: white;
+                            border: none;
+                        }
+                        .seat-item.disabled {
+                            background-color: red;
+                            color: white;
+                            border: none;
+                        }
+                        .seat-item.booked {
+                            background-color: $color--highlight;
+                            color: white;
+                            border: none;
+                        }
+                        .seat-item.VIP {
+                            background-color: aqua;
+                            border: none;
                         }
                     }
                 }
@@ -131,7 +152,7 @@
                             background-color: $color--button;
                         }
                         .book div {
-                            background-color: $color--primary;
+                            background-color: $color--highlight;
                         }
                         .unable div{
                             background-color: red;

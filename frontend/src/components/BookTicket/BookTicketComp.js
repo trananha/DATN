@@ -34,7 +34,6 @@ function BookTicketComp(props) {
         })
         next();
     })
-    console.log(data)
 
     return (
         <div className="main-content book-ticket">
