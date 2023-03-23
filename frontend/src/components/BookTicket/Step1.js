@@ -3,7 +3,9 @@ import { DatePicker, Button, Row, Col } from "antd";
 import { filterShowtimes, getShowtimesOfAMovie } from "../../services/ShowtimeService";
 import { groupShowtimes } from "../../utils/function";
 function Step1({data, chooseShowtime}) {
+    console.log(data)
     const [showtimes, setShowtimes] = useState([])
+    const [date, setDate] = useState('');
     
     const handleFilterDate = (date, dateString) => {
 
@@ -12,7 +14,7 @@ function Step1({data, chooseShowtime}) {
             date: dateString
         }
         if (dateString) {
-
+            setDate(dateString)
             filterShowtimes(filterData)
                 .then(result => {
                     if (result.isSuccess){
@@ -26,6 +28,25 @@ function Step1({data, chooseShowtime}) {
         }
 
     }
+    useEffect(() => {
+        if (data.date) {
+            const filterData = {
+                movie_id: data.id,
+                date: data.date
+            }
+            console.log(filterData)
+            filterShowtimes(filterData)
+                .then(result => {
+                    if (result.isSuccess){
+                        setShowtimes(result.data.map(item => ({
+                            ...item,
+                            branch: item.room.branch.name
+                        })))
+                        
+                    }
+                })
+        }
+    },[])
     return (
         <Row gutter={12} className="step-1">
             <Col md={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
@@ -59,7 +80,7 @@ function Step1({data, chooseShowtime}) {
                                             {branch[branch.name].map((item, index) => 
                                                 <li 
                                                     key={index}
-                                                    onClick={() => chooseShowtime(item)}
+                                                    onClick={() => chooseShowtime(item, date)}
                                                 >
                                                     {item.show_time}
                                                 </li>

@@ -1,8 +1,9 @@
 import React, {memo, useEffect, useState} from "react";
-import {Row, Col} from "antd";
+import {Row, Col, Button} from "antd";
 import { getSeats } from "../../services/SeatService";
 import { groupSeats } from "../../utils/function";
-function Step2({data}) {
+function Step2({data, saveSeat}) {
+    console.log(data)
     const showtime = data.showtime
     const [seats, setSeats] = useState([]);
     const [rowSeats, setRowSeats] = useState([]);
@@ -23,38 +24,40 @@ function Step2({data}) {
     useEffect(() => {
         getSeats(showtime.uid)
             .then(result => {
-                console.log(result.data);
                 setSeats(result.data);
                 setRowSeats(groupSeats(result.data, showtime.room.num_row, showtime.room.num_column));
             })
-    }, [showtime.uid])
+    }, [])
     console.log(seatChecked)
 
     return (
         <div className="step-2">
             <Row gutter={12} className="seat-wrapper">
-                <Col lg={18} md={16} className="map border">
-                    <div className="seat">
-                        {
-                            rowSeats
-                                .map((row, key) => 
-                                    <div className="seat-row" key={key}>
-                                        {row.map((item, key) => 
-                                            <div 
-                                                className={`seat-item ${item.chair.chair_type === "VIP"? 'VIP': ''} ${item.chair.status !== "Bình thường"? 'disabled': ''}  
-                                                ${item.is_booked? 'booked': ''} ${(item.chair.status === 'Bình thường' && !item.is_booked && !seatChecked.includes(item.uid))? 'empty': ''} 
-                                                ${seatChecked.includes(item.uid)? 'checked': ''}`}
-                                                key={key}
-                                                onClick={() => handleSelectSeat(item)}
-                                            >
-                                                {item.chair.name || ""}
-                                            </div>)
-                                        }
-                                    </div>
-                                )
-                        }
+                <Col lg={18} md={16}>
+                    <div className="map border">
+
+                        <div className="seat">
+                            {
+                                rowSeats
+                                    .map((row, key) => 
+                                        <div className="seat-row" key={key}>
+                                            {row.map((item, key) => 
+                                                <div 
+                                                    className={`seat-item ${item.chair.chair_type === "VIP"? 'VIP': ''} ${item.chair.status !== "Bình thường"? 'disabled': ''}  
+                                                    ${item.is_booked? 'booked': ''} ${(item.chair.status === 'Bình thường' && !item.is_booked && !seatChecked.includes(item.uid))? 'empty': ''} 
+                                                    ${seatChecked.includes(item.uid)? 'checked': ''}`}
+                                                    key={key}
+                                                    onClick={() => handleSelectSeat(item)}
+                                                >
+                                                    {item.chair.name || ""}
+                                                </div>)
+                                            }
+                                        </div>
+                                    )
+                            }
+                        </div>
+                        <div className="screen">Màn hình</div>
                     </div>
-                    <div className="screen">Màn hình</div>
                     
                 </Col>
                 <Col lg={6} md={8} className="info">
@@ -78,7 +81,7 @@ function Step2({data}) {
                             </div>
                         </div>
                     </div>
-                    <div className="bill-temp border">
+                    <div className="bill border">
                         <div className="header">
                             <div className="name">{showtime.movie.name || ""}</div>
                         </div>
@@ -115,8 +118,14 @@ function Step2({data}) {
                         </div>
 
                     </div>
+                    <Button
+                        type="primary"
+                        onClick={() => saveSeat(seatChecked)}
+                    >
+                        Xác nhận
+                    </Button>
                 </Col>
-                
+               
             </Row>
         </div>
     )

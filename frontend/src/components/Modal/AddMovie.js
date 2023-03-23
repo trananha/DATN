@@ -1,14 +1,33 @@
-import React, {memo} from "react";
+import React, {memo, useEffect, useState} from "react";
 import tags from "../../utils/tags";
 import { Button, Form, Input, Modal, InputNumber, Select, notification } from 'antd';
 import { addMovie } from "../../services/MoviesService";
-function AddMovie({onClose, isModalVisible, type, movie}) {
-    console.log(movie)
+function AddMovie({onClose, isModalVisible, type, movieData}) {
+    const [movie, setMovie] = useState({})
+    useEffect(() => {
+        if (movieData) {
+            console.log(movieData)
+            setMovie({
+                ...movieData,
+                // tags: movieData.tags.map((item, index) => ({
+                //     label: item.name,
+                //     value: item,
+                //     key: index
+                // }))
+            })
+        }
+    }, [])
+
     const onFinish = (data) => {
-        console.log(data)
-        addMovie(data)
-            .then(result => console.log(result))
+        const dataString = {
+            ...data,
+            tags: data.tags.join(',')
+        }
+        console.log(dataString)
+        // addMovie(data)
+        //     .then(result => console.log(result))
     }
+    console.log(movie)
     return (
         <Modal
             centered
@@ -23,7 +42,10 @@ function AddMovie({onClose, isModalVisible, type, movie}) {
                 labelCol={{span: 6}}
                 className="form-add-movie"
                 onFinish={onFinish}
-                initialValues={movie}
+                initialValues={({
+                    ...movieData,
+                    tags: movieData.tags.map((item) => item.tag.name)
+                })}
            >
                 <Form.Item
                     label="Tên phim"
@@ -43,17 +65,7 @@ function AddMovie({onClose, isModalVisible, type, movie}) {
                 >
                     <Input placeholder="Nhập quốc gia"/>
                 </Form.Item>
-                {/* <Form.Item
-                    label="Hình thức"
-                    name="form"
-                >
-                    <Checkbox.Group>
-
-                        <Checkbox value="phude">Phụ đề</Checkbox>
-                        <Checkbox value="thuyetminh">Thuyết minh</Checkbox>
-                        <Checkbox value="longtieng">Lồng tiếng</Checkbox>
-                    </Checkbox.Group>
-                </Form.Item> */}
+             
 
                 <Form.Item
                     label="Hãng sản xuất"

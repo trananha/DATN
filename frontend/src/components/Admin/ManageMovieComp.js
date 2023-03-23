@@ -121,7 +121,7 @@ function ManageMovieComp () {
                         onClose={handleCloseEditMovie}
                         isModalVisible={editMovieVisible}  
                         type="edit"
-                        movie={movie}
+                        movieData={movie}
                 />)
             }
             <DeleteMovie

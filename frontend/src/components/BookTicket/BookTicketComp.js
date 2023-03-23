@@ -11,14 +11,16 @@ function BookTicketComp(props) {
     const [data, setData] = useState({
         id: id
     })
-
+    const [seats, setSeats] = useState([]);
     const [step, setStep] = useState(0);
-    const next = () => {
-        setStep(step + 1);
-    }
-    const prev = () => {
-        setStep(step - 1);
-    }
+    const next = useCallback(() => {
+        setStep(step + 1)
+    }, [setStep, step])
+
+    const prev = useCallback(() => {
+        setStep(step - 1)
+    }, [setStep, step])
+    
 
     // useEffect(() => {
     //     getShowtimesOfAMovie(id)
@@ -27,13 +29,19 @@ function BookTicketComp(props) {
     //         })
     // })
 
-    const handleChooseShowtime = useCallback ((showtime) => {
+    const handleChooseShowtime = useCallback ((showtime, date) => {
         setData({
             ...data,
-            showtime
+            date: date,
+            showtime,
         })
         next();
-    })
+        console.log(data)
+    }, [])
+
+    const handleSaveSeat = useCallback((seats) => {
+        setSeats(seats)
+    }, [])
 
     return (
         <div className="main-content book-ticket">
@@ -43,12 +51,18 @@ function BookTicketComp(props) {
                 {(step === 0)? <Step1 
                     data={data}
                     chooseShowtime={handleChooseShowtime}
+                    next={next}
                 />
                 :(step === 1)? <Step2 
                     data={data}
+                    saveSeat={handleSaveSeat}
+                    prev={prev}
 
                 />
-                :(step === 2)? <Step3 />: <></>}
+                :(step === 2)? <Step3 
+                    data={data}
+                    prev={prev}
+                />: <></>}
             </div>
             <div className="switch-button">
                 
