@@ -49,9 +49,9 @@ function Step1({data, chooseShowtime}) {
     },[])
     return (
         <Row gutter={12} className="step-1">
-            <Col md={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
+            <Col sm={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
             
-            <Col md={16} xs={24} className="showtime">
+            <Col sm={16} xs={24} className="showtime">
                 
                 <div className="filter">
 

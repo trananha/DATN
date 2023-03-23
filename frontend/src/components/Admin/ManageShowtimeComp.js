@@ -1,80 +1,75 @@
-import React, {memo, useState, useCallback, useEffect} from "react";
-import {Table, Button, Space, Input} from "antd";
-import { useNavigate } from "react-router-dom";
-import routeConstants from "../../utils/routeConstants";
-
-const {Search} = Input
-
+import React, {memo, useState, useEffect, useContext} from "react";
+import {Table, Button, Input} from "antd";
+import { getShowtimes } from "../../services/ShowtimeService";
+import { UserContext } from "../UserProvider";
 
 function ManageShowtimeComp () {
-    const fakeData = [
-        {
-            id: 1,
-            movie: 'Conan Movie 6',
-            date: '20-3-2022',
-            branch: 'Chi nhánh 1',
-            room: 'Phòng 1',
-            time: '20:30',
-            is_soldout: true
-        }
-    ]
+    const {user} = useContext(UserContext)
+    const token = user.token;
+    
   
-    const navigate = useNavigate();
-    const [data, setData] = useState(fakeData);
+    const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
  
 
     const setKey = text => {
-        return text.id
+        return text.uid
     }
     const columns = [
+        {
+            title: 'Phim',
+            dataIndex: 'movie',
+            key: 'movie',
+            render: (_, text) => (
+                <>{text.movie.name || ""}</>
+            )
+        },
         {
             title: 'Ngày chiếu',
             dataIndex: 'date',
             key: 'date',
         },
-        {
-            title: 'Chi nhánh',
-            dataIndex: 'branch',
-            key: 'branch',
-        },
+        
         {
             title: 'Phòng chiếu',
             dataIndex: 'room',
             key: 'room',
+            render: (_, text) => (<>{text.room.name || ""} - {text.room.branch.name || ""}</>)
         },
         {
             title: 'Giờ chiếu',
-            dataIndex: 'time',
-            key: 'time',
+            dataIndex: 'show_time',
+            key: 'show_time',
         },
         {
             title: 'Tình trạng',
-            dataIndex: 'is_soldout',
-            key: 'is_soldout',
+            dataIndex: 'is_sold_out',
+            key: 'is_sold_out',
             render: (_, text) => (
                 <>{text.is_soldout? "Đã hết vé": "Còn vé"}</>
             )
         },
     ]
-  
+    useEffect(() => {
+        getShowtimes(token)
+            .then(result => {
+                if (result.isSuccess) setData(result.data)
+            })
+    }, [])
    
     return (
         <div className="main-content manage">
             <div className="name-title">
                 <span>QUẢN LÝ SUẤT CHIẾU</span>
                 <div className="action">
-                    <Button
-                        type="primary"
-                    >Lọc suất chiếu</Button>
-                    
+                   
                     
                 </div>
             </div>
             
             <Table
                 columns={columns}
-                dataSource={fakeData}
+                dataSource={data}
                 clasName="table"
                 rowKey={setKey}
             />

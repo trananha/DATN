@@ -90,3 +90,31 @@ export const filterShowtimes = async (data) => {
         )
     return res;
 }
+
+export const getShowtimes = async (token) => {
+    const url = API_URL + 'showtime/list/';
+    let res
+    
+    await fetch(url, {
+        method: 'GET',
+        mode: 'cors',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        }
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}
