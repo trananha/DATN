@@ -9,12 +9,14 @@ function Step1({data, chooseShowtime}) {
     
     const handleFilterDate = (date, dateString) => {
 
-        const filterData = {
-            movie_id: data.id,
-            date: dateString
-        }
+        
         if (dateString) {
+            const filterData = {
+                movie_id: data.id,
+                date: dateString
+            }
             setDate(dateString)
+
             filterShowtimes(filterData)
                 .then(result => {
                     if (result.isSuccess){
@@ -62,34 +64,31 @@ function Step1({data, chooseShowtime}) {
                         format="DD-MM-YYYY"
 
                     />
-                    <Button
-                        type="primary"
-                        onClick={handleFilterDate}
-
-                    >Áp dụng</Button>
+                   
 
                 </div>
                 <div className="list-showtime border">
                     {
-                        showtimes? <div className="showtimes">
-                            {
-                                groupShowtimes(showtimes).map((branch, index) => 
-                                    <div className="branch-item list-times" key={index}>
-                                        <div className="branch-name">{branch.name}</div>
-                                        <ul className="time">
-                                            {branch[branch.name].map((item, index) => 
-                                                <li 
-                                                    key={index}
-                                                    onClick={() => chooseShowtime(item, date)}
-                                                >
-                                                    {item.show_time}
-                                                </li>
-                                            )}
-                                        </ul>
-                                    </div>
-                                )
-                            }
-                        </div>
+                        (showtimes && showtimes.length > 0)?
+                            <div className="showtimes">
+                                {
+                                    groupShowtimes(showtimes).map((branch, index) => 
+                                        <div className="branch-item list-times" key={index}>
+                                            <div className="branch-name">{branch.name}</div>
+                                            <ul className="time">
+                                                {branch[branch.name].map((item, index) => 
+                                                    <li 
+                                                        key={index}
+                                                        onClick={() => chooseShowtime(item, date)}
+                                                    >
+                                                        {item.show_time}
+                                                    </li>
+                                                )}
+                                            </ul>
+                                        </div>
+                                    )
+                                }
+                            </div>
                         : <span>Hiện chưa có lịch chiếu cho phim</span>
                     }
                 </div>

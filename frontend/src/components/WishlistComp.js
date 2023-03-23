@@ -51,7 +51,7 @@ function WishlistComp() {
           render: (_, {id}) => (
             <Space size="middle">
               <span onClick={() => handleUnsave(id)}>Bỏ quan tâm</span>
-              <span>Đặt vé</span>
+              <NavLink to={routeConstants.BOOKTICKET_ROUTE + `?id=${id}`}>Đặt vé</NavLink>
             </Space>
           ),
         },

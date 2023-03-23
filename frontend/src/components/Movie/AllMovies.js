@@ -52,6 +52,7 @@ function AllMovie({type}) {
     useEffect(() =>{
         handleGetMovies();
     }, [])
+    console.log(keyword)
 
     return (
         <div className="main-content movie-container">
