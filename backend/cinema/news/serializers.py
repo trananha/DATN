@@ -8,6 +8,10 @@ class NewsSerializer(serializers.ModelSerializer):
         format="%d/%m/%Y %H:%M",
     )
 
+    date = serializers.DateField(
+        format="%d/%m/%Y",
+    )
+
     class Meta:
         model = News
 
@@ -16,6 +20,7 @@ class NewsSerializer(serializers.ModelSerializer):
             'title',
             'author',
             'content',
+            'date',
             'created_at',
         )
 

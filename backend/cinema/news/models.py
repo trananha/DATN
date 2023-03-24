@@ -26,3 +26,11 @@ class News(models.Model):
         null=False,
         blank=False,
     )
+
+    date = models.DateField(
+        auto_now=False,
+        auto_now_add=False,
+        editable=True,
+        null=True,
+        blank=True,
+    )
