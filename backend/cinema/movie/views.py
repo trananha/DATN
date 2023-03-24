@@ -284,7 +284,7 @@ def create_movies(request):
     description = data.pop('description', None)[0]
 
     movie_categories = data.pop('tags', [])[0]
-    categories = movie_categories.split(', ')
+    categories = movie_categories.split(',')
 
     date = data.pop('publish_date', None)
     if date is not None:
@@ -320,7 +320,7 @@ def create_movies(request):
         movie_tags = []
         for category in categories:
             tag = Category.objects.get_or_create(
-                name=category[1:-1],
+                name=category,
             )[0]
 
             movie_tag = MovieCategory(
