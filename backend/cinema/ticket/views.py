@@ -1,16 +1,13 @@
-from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
 
-from room.models import Room
-from seat.models import (Seat, Chair,)
-from branch.models import Branch
+from seat.models import Seat
 from showtime.models import Showtime
 from utils.api_decorator import json_response
 from utils.messages import *
 from utils.validate_input import validate_user
 
-from .models import (Ticket,)
+from .models import Ticket
 from .serializers import TicketSerializer
 
 
@@ -23,29 +20,40 @@ def create_ticket(request):
     data = request.data.copy()
 
     showtime = data.pop('showtime_uid', None)
-    seat_uid = data.pop('seat_uid', None)
+    seats_uid = data.pop('seat_uid', '')
 
     showtime = Showtime.objects.get(
         uid=showtime,
     )
 
-    seat = Seat.objects.get(
-        uid=seat_uid,
-        showtime=showtime,
-    )
-
-    if seat.is_booked:
-        raise ValidationError(SEAT_BOOKED)
+    if seats_uid == '':
+        raise ValidationError(SEAT_BOOKED_EMPTY)
     else:
-        seat.is_booked = True
-        seat.save()
+        tickets = []
+        for seat_uid in seats_uid:
+            seat = Seat.objects.get(
+                uid=seat_uid,
+                showtime=showtime,
+            )
 
-        ticket = Ticket.objects.create(
-            user=user,
-            seat=seat,
+            if seat.is_booked:
+                raise ValidationError(SEAT_BOOKED)
+            else:
+                ticket = Ticket(
+                    user=user,
+                    seat=seat,
+                )
+
+                tickets.append(ticket)
+
+                seat.is_booked = True
+                seat.save()
+
+        ticket_booked = Ticket.objects.bulk_create(
+            objs=tickets,
         )
 
         return TicketSerializer(
-            instance=ticket,
-            many=False,
+            instance=ticket_booked,
+            many=True,
         ).data

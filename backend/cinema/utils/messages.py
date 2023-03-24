@@ -67,6 +67,7 @@ ROOM_NAME_EXISTED = 'Room with this name already existed'
 
 # Seat
 SEAT_BOOKED = 'This seat was booked'
+SEAT_BOOKED_EMPTY = 'No seat chosen yet'
 
 # Contact
 CONTACT_NAME_EMPTY = 'Contact name is empty'
