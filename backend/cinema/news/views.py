@@ -1,3 +1,4 @@
+import datetime
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 from django.forms import ValidationError
@@ -25,6 +26,7 @@ def create_news(request):
     title = data.get('title', None)
     author = data.get('author', None)
     content = data.get('content', None)
+    date = data.get('date', datetime.datetime.now())
 
     if title is None:
         raise ValidationError(NEWS_TITLE_IS_EMPTY)
@@ -33,10 +35,19 @@ def create_news(request):
     if content is None:
         raise ValidationError(NEWS_CONTENT_IS_EMPTY)
 
+    if date != datetime.datetime.now():
+        day, month, year = date.split('-')
+        date = datetime.date(
+            year=year,
+            month=month,
+            day=day,
+        )
+
     news = News.objects.create(
         title=title,
         content=content,
         author=author,
+        date=date,
     )
 
     return NewsSerializer(
