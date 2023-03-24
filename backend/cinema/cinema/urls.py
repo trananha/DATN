@@ -31,4 +31,5 @@ urlpatterns = [
     path('attachment/', include('attachment.urls')),
     path('contact/', include('contact.urls')),
     path('seat/', include('seat.urls')),
+    path('news/', include('news.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -78,3 +78,8 @@ CONTACT_REPLY_EMPTY = 'Contact reply is empty'
 
 # Showtime
 TIME_CODE_NOT_EXIST = 'Time code not found'
+
+# News
+NEWS_TITLE_IS_EMPTY = "News's title is empty"
+NEWS_CONTENT_IS_EMPTY = "News's content is empty"
+NEWS_AUTHOR_IS_EMPTY = "News's author is empty"
