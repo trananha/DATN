@@ -18,6 +18,7 @@ const ADMIN_BRANCH_ROUTE = "/admin-branch";
 const ADMIN_ROOM_ROUTE = "/admin-room";
 const ADMIN_CONTACT_ROUTE = "/admin-contact";
 const ADMIN_SHOWTIME_ROUTE = "/admin-showtime";
+const ADMIN_NEWS_ROUTE = "/admin-news";
 const ADMIN_SCHEDULING_ROUTE = "/admin-scheduling";
 
 const routeConstants = {
@@ -40,6 +41,7 @@ const routeConstants = {
     ADMIN_BRANCH_ROUTE,
     ADMIN_CONTACT_ROUTE,
     ADMIN_SHOWTIME_ROUTE,
+    ADMIN_NEWS_ROUTE,
     ADMIN_SCHEDULING_ROUTE,
 };
 

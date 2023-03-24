@@ -1,26 +1,14 @@
-import React, {memo} from "react";
-import {Row, Col, Divider, List} from 'antd'
+import React, {memo, useEffect, useState} from "react";
+import {Row, Col} from 'antd';
+import { getNews } from "../services/NewsService";
 function NewsComp() {
-    const data = [
-        {
-            title: 'Norman Steinberg, ‘Blazing Saddles’ Screenwriter, Dies at 83',
-            date: '22-03-2023',
-            sub_title: 'Netflix’s “Bridgerton” prequel series “Queen Charlotte: A Bridgerton Story” centers on a young Charlotte (India Amarteifio) being wed to King George III (Corey Mylchreest) and causing a stir in society.',
-            author: 'Samantha Bergeson'
-        },
-        {
-            title: 'Norman Steinberg, ‘Blazing Saddles’ Screenwriter, Dies at 83',
-            date: '22-03-2023',
-            sub_title: 'Netflix’s “Bridgerton” prequel series “Queen Charlotte: A Bridgerton Story” centers on a young Charlotte (India Amarteifio) being wed to King George III (Corey Mylchreest) and causing a stir in society.',
-            author: 'Samantha Bergeson'
-        },
-        {
-            title: 'Norman Steinberg, ‘Blazing Saddles’ Screenwriter, Dies at 83',
-            date: '22-03-2023',
-            sub_title: 'Netflix’s “Bridgerton” prequel series “Queen Charlotte: A Bridgerton Story” centers on a young Charlotte (India Amarteifio) being wed to King George III (Corey Mylchreest) and causing a stir in society.',
-            author: 'Samantha Bergeson'
-        },
-      ];
+    const [data, setData] = useState([]);
+    useEffect(() => {
+        getNews()
+            .then(result => {
+                if (result.isSuccess) setData(result.data)
+            })
+    }, [])
     return (
         <div className="main-content news">
             <Row gutter={12}>
@@ -40,7 +28,7 @@ function NewsComp() {
                                         <span className="date">{item.date || ""}</span>
                                         <span>{item.author || ""}</span>
                                     </div>
-                                    <div className="sub-title">{item.sub_title || ""}</div>
+                                    <div className="sub-title">{item.content || ""}</div>
                                 
                                 </div>
                                 <div className="source-link">Xem bài viết gốc</div>

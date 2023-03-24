@@ -89,6 +89,10 @@ function HeaderComp() {
                     label:<NavLink to={routeConstants.ADMIN_SCHEDULING_ROUTE}>LẬP LỊCH CHIẾU</NavLink>,
                     key: '12'
                 },
+                {
+                    label:<NavLink to={routeConstants.ADMIN_NEWS_ROUTE}>QUẢN LÝ TIN TỨC</NavLink>,
+                    key: '13'
+                },
 
 
             ]
