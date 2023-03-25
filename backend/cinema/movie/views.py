@@ -300,7 +300,7 @@ def create_movies(request):
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path=file_storage.url(fname), 
+        file_path='{}{}'.format('../static', file_storage.url(fname)),
         **data,
         user=user,
     )
