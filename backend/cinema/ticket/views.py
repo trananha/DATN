@@ -6,6 +6,7 @@ from showtime.models import Showtime
 from utils.api_decorator import json_response
 from utils.messages import *
 from utils.validate_input import validate_user
+from utils.services.zalopay import *
 
 from .models import Ticket
 from .serializers import TicketSerializer
@@ -30,7 +31,9 @@ def create_ticket(request):
         raise ValidationError(SEAT_BOOKED_EMPTY)
     else:
         tickets = []
-        for seat_uid in seats_uid:
+        seats = seats_uid.split(',')
+
+        for seat_uid in seats:
             seat = Seat.objects.get(
                 uid=seat_uid,
                 showtime=showtime,
@@ -57,3 +60,28 @@ def create_ticket(request):
             instance=ticket_booked,
             many=True,
         ).data
+
+
+@api_view(['POST'])
+@json_response
+def create_order_zalopay(request):
+    data = request.data.copy()
+
+    total = data.get('total', None)
+    if total is None:
+        raise ValidationError(
+            'Total of ticket must be greater than 0'
+        )
+
+    code = data.get('code', None)
+    if code is None:
+        raise ValidationError(
+            'Code must be zalopayapp, CC or bank code'
+        )
+
+    phone_number = data.get('phone_number', None)
+
+    zalopay_create_order(
+        total=100000,
+        phone_number=phone_number,
+    )
