@@ -53,10 +53,10 @@ function HeaderComp() {
             label: <NavLink to={routeConstants.UPCOMING_ROUTE}>PHIM SẮP CHIẾU</NavLink>,
             key: '3',
         },
-        {
-            label: <NavLink to={routeConstants.BRANCH_ROUTE}>RẠP CHIẾU</NavLink>,
-            key: '4',
-        },
+        // {
+        //     label: <NavLink to={routeConstants.BRANCH_ROUTE}>RẠP CHIẾU</NavLink>,
+        //     key: '4',
+        // },
         {
             label: <NavLink to={routeConstants.CONTACT_ROUTE}>LIÊN HỆ</NavLink>,
             key: '5',
@@ -129,7 +129,7 @@ function HeaderComp() {
                         className="menu"
                         mode="horizontal"
                         theme="dark"
-                        items={user.admin? menu : menu.slice(0,6)}
+                        items={user.admin? menu : menu.slice(0,5)}
                     />
                 
             </Header>

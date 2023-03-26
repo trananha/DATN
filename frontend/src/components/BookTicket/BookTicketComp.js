@@ -5,14 +5,17 @@ import Step3 from "./Step3";
 import { Steps, Button } from "antd";
 import { useLocation } from "react-router-dom";
 import { getShowtimesOfAMovie } from "../../services/ShowtimeService";
+import { getDetailMovie } from "../../services/MoviesService";
 function BookTicketComp(props) {
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id");
+    const [movie, setMovie] = useState({})
     const [data, setData] = useState({
         id: id
     })
     const [seats, setSeats] = useState([]);
     const [step, setStep] = useState(0);
+
     const next = useCallback(() => {
         setStep(step + 1)
     }, [setStep, step])
@@ -22,12 +25,15 @@ function BookTicketComp(props) {
     }, [setStep, step])
     
 
-    // useEffect(() => {
-    //     getShowtimesOfAMovie(id)
-    //         .then(result => {
-    //             if (result.isSuccess) setData(result.data)
-    //         })
-    // })
+    useEffect(() => {
+        getDetailMovie(id)
+            .then(result => {
+                if (result.isSuccess) {
+                    setMovie(result.data)
+                    
+                }
+            })
+    }, [])
 
     const handleChooseShowtime = useCallback ((showtime, date) => {
         setData({
@@ -52,6 +58,7 @@ function BookTicketComp(props) {
                     data={data}
                     chooseShowtime={handleChooseShowtime}
                     next={next}
+                    movie={movie}
                 />
                 :(step === 1)? <Step2 
                     data={data}
@@ -62,6 +69,7 @@ function BookTicketComp(props) {
                 :(step === 2)? <Step3 
                     data={data}
                     prev={prev}
+                    seats={seats}
                 />: <></>}
             </div>
             <div className="switch-button">

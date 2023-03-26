@@ -6,22 +6,21 @@ import {StarFilled, HeartFilled, HeartOutlined} from '@ant-design/icons'
 import { save } from "../../services/ActionMovieService";
 
 
-function MovieItem({movie}) {
+function MovieItem({movie, getMovies}) {
     const token = JSON.parse(localStorage.getItem("token"));
-    const [data, setData] = useState(movie)
     const navigate = useNavigate()
     const handleViewDetail = () => {
-        navigate(routeConstants.MOVIEDETAIL_ROUTE + `?id=${data.id}`, {replace: false})
+        navigate(routeConstants.MOVIEDETAIL_ROUTE + `?id=${movie.id}`, {replace: false})
     }
     const handleBookTicket = () => {
-        navigate(routeConstants.BOOKTICKET_ROUTE + `?id=${data.id}`, {replace: false})
+        navigate(routeConstants.BOOKTICKET_ROUTE + `?id=${movie.id}`, {replace: false})
     }
     
     const handleSave = () => {
         if (token) {
-            save(data.id)
+            save(movie.id)
                 .then(result => {
-                    if (result.isSuccess) setData(result.data);
+                    if (result.isSuccess) getMovies();
                 });
         }
         else notification.warning({
@@ -34,17 +33,17 @@ function MovieItem({movie}) {
             <div className="poster"><img src={(movie && movie.attachment && `${movie.attachment.file_path}`) || "/poster.jpg"} alt="movie"/></div>
             <div className="movie-info">
                 <div className="desc">
-                    <h1>{data.name}</h1>
+                    <h1>{movie.name}</h1>
                     <div className="sub-desc">
                         <div className="left">
 
-                            <span><StarFilled style={{color: "#eaaf19"}}/> {data.rating || 0}</span>
+                            <span><StarFilled style={{color: "#eaaf19"}}/> {movie.rating || 0}</span>
                             
-                            <span>{data.country}</span>
+                            <span>{movie.country}</span>
                         </div>
                         <div className="right">
-                            <span>{data.duration || ""} phút</span>
-                            <span onClick={handleSave}>{data.saved? <HeartFilled style={{color: '#eaaf19'}}/> : <HeartOutlined/>}</span>
+                            <span>{movie.duration || ""} phút</span>
+                            <span onClick={handleSave}>{movie.saved? <HeartFilled style={{color: '#eaaf19'}}/> : <HeartOutlined/>}</span>
                             
                         </div>
                         
