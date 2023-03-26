@@ -45,6 +45,11 @@ def create_showtime(request):
                     int(day)
                 ).date()
 
+    if end_date < start_date:
+        raise ValidationError(
+            'End date must be greater or equal to start date'
+        )
+
     num_days = end_date-start_date+timedelta(days=1)
 
     data = scheduling(
