@@ -19,6 +19,7 @@ import History from './views/History';
 import Scheduling from './views/Admin/Scheduling';
 import { UserContext } from './components/UserProvider';
 import ManageShowtime from './views/Admin/ManageShowtime';
+import ManageNews from './views/Admin/ManageNews';
 
 
 function App() {
@@ -44,6 +45,7 @@ function App() {
         <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={user.admin? <ManageRoom/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_SCHEDULING_ROUTE} element={user.admin? <Scheduling/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={user.admin? <ManageShowtime/> : <Home/>}/>
+        <Route path={routeConstants.ADMIN_NEWS_ROUTE} element={user.admin? <ManageNews/> : <Home/>}/>
       </Routes>
     </BrowserRouter>
   );

@@ -1,33 +1,40 @@
 import React, {memo, useEffect, useState} from "react";
 import tags from "../../utils/tags";
-import { Button, Form, Input, Modal, InputNumber, Select, notification } from 'antd';
-import { addMovie } from "../../services/MoviesService";
-function AddMovie({onClose, isModalVisible, type, movieData}) {
+import { Button, Form, Input, Modal, InputNumber, Select, notification, Upload } from 'antd';
+import { addMovie} from "../../services/MoviesService";
+import AddImage from "./AddImage";
+
+function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
     const [movie, setMovie] = useState({})
+    const [attachment, setAttachment] = useState([])
     useEffect(() => {
         if (movieData) {
             console.log(movieData)
             setMovie({
                 ...movieData,
-                // tags: movieData.tags.map((item, index) => ({
-                //     label: item.name,
-                //     value: item,
-                //     key: index
-                // }))
+                tags: movieData.tags.map((item, index) => ({
+                    label: item.name,
+                    value: item,
+                    key: index
+                }))
             })
         }
     }, [])
 
+  
     const onFinish = (data) => {
         const dataString = {
             ...data,
-            tags: data.tags.join(',')
+            tags: data.tags && data.tags.join(','),
+            file: attachment
         }
-        console.log(dataString)
-        // addMovie(data)
-        //     .then(result => console.log(result))
+        addMovie(dataString)
+            .then(result => {
+                console.log(result.data)
+                if (result.isSuccess) notification.success({message:"Thêm phim thành công"});
+                getMovies();
+            })
     }
-    console.log(movie)
     return (
         <Modal
             centered
@@ -38,11 +45,15 @@ function AddMovie({onClose, isModalVisible, type, movieData}) {
             title= {type === "add"? "Thêm phim": "Thông tin phim"}
             footer={null}
         >
+            <AddImage
+                image={attachment}
+                setAttachment={setAttachment}
+            />
            <Form
                 labelCol={{span: 6}}
                 className="form-add-movie"
                 onFinish={onFinish}
-                initialValues={({
+                initialValues={movieData && ({
                     ...movieData,
                     tags: movieData.tags.map((item) => item.tag.name)
                 })}
@@ -74,12 +85,12 @@ function AddMovie({onClose, isModalVisible, type, movieData}) {
                     <Input placeholder="Nhập tên hãng sản xuất"/>
                 </Form.Item>
 
-                <Form.Item
+                {/* <Form.Item
                     label="Diễn viên"
                     name="actors"
                 >
                     <Input placeholder="Nhập tên diễn viên"/>
-                </Form.Item>
+                </Form.Item> */}
 
                 <Form.Item
                     label="Đạo diễn"
@@ -118,6 +129,7 @@ function AddMovie({onClose, isModalVisible, type, movieData}) {
                         }))}
                     />
                 </Form.Item>
+              
                 <Form.Item
                     wrapperCol={{offset: 6}}
                 >

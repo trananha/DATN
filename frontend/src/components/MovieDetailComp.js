@@ -11,13 +11,11 @@ import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import MovieItem from "./Movie/MovieItem";
 import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
+import { API_URL } from "../services/utils";
 
 function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));
     const navigate = useNavigate();
-
-
-
 
     const responsive = {
         lg: {
@@ -85,8 +83,7 @@ function MovieDetailComp() {
         })
         
     }
-
-
+    
     const handleSave = () => {
         if (token) {
             save(id)
@@ -140,7 +137,8 @@ function MovieDetailComp() {
     useEffect(() => {
         getDetail(id);
     }, [id, getDetail])
-    console.log(movie)
+
+
     return (
         <div className="main-content movie-detail">
             <Row gutter={24} className="main-info">
@@ -150,7 +148,7 @@ function MovieDetailComp() {
                     sm={12} 
                     xs={24}
                     className="poster">
-                    <img src="/poster.jpg" alt="pic" className="box-shadow"/>
+                    <img src={(movie && movie.attachment && `${movie.attachment.file_path}`) || "/poster.jpg"} alt="pic" className="box-shadow"/>
                     <div className="action">
                         <Tooltip title="Lưu phim vào danh sách quan tâm">
                             <div 
@@ -226,9 +224,9 @@ function MovieDetailComp() {
                                 : <></>
                             }
                         </div>
-                        <div className="desc-item">
+                        {/* <div className="desc-item">
                             Diễn viên: <span className="value">Vladilena Milize, Shinei Nouzen, Anju Emma</span>
-                        </div>
+                        </div> */}
                         <div className="sub-desc">
                             <div className="desc-item">
                                 <span>Hãng sản xuất:</span>

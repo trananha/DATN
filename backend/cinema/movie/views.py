@@ -259,7 +259,7 @@ def rate_movie(request):
 
 @api_view(['POST'])
 @json_response
-def create_movies(request):
+def create_movie(request):
     user = request.user
 
     validate_user(
@@ -300,7 +300,7 @@ def create_movies(request):
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path='{}{}'.format('../frontend/public/image', file_storage.url(fname)),
+        file_path='{}{}'.format('/image', file_storage.url(fname)),
         **data,
         user=user,
     )

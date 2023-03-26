@@ -36,11 +36,12 @@ def create_news(request):
         raise ValidationError(NEWS_CONTENT_IS_EMPTY)
 
     if date != datetime.datetime.now():
+        print(date)
         day, month, year = date.split('-')
         date = datetime.date(
-            year=year,
-            month=month,
-            day=day,
+            year=int(year),
+            month=int(month),
+            day=int(day),
         )
 
     news = News.objects.create(

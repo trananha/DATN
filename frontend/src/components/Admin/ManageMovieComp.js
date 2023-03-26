@@ -71,11 +71,15 @@ function ManageMovieComp () {
         }
     ]
 
-    useEffect(() => {
+    const getMovies = useCallback(() => {
         getAllMovies()
             .then(result => {
                 if (result.isSuccess) setData(result.data)
             })
+    }, [])
+
+    useEffect(() => {
+        getMovies();
     }, []) 
     console.log(data)
 
@@ -112,6 +116,7 @@ function ManageMovieComp () {
                     <AddMovie
                         onClose={handleCloseAddMovie}
                         isModalVisible={addMovieVisible}  
+                        getMovies={getMovies}
                         type="add"
                 />)
             }
@@ -120,6 +125,7 @@ function ManageMovieComp () {
                     <AddMovie
                         onClose={handleCloseEditMovie}
                         isModalVisible={editMovieVisible}  
+                        getMovies={getMovies}
                         type="edit"
                         movieData={movie}
                 />)

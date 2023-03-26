@@ -2,16 +2,20 @@ import { API_URL, getResponse } from "./utils";
 
 export const getAllMovies = async () => {
     const url = API_URL + 'movies/all/';
-    //const token = JSON.parse(localStorage.getItem("token"));
+    const token = JSON.parse(localStorage.getItem("token"));
     let result;
+    const header = (token)? {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    }: {
+        'Content-Type': 'application/json',
+    }
+   
     await fetch(url, {
         mode: 'cors',
         method: 'GET',
-        // headers: {
-        //     'Authorization': 'Bearer ' + token
-        // }
-    }
-    )
+        headers: header
+    })
         .then(res => {
             return res.json();
         })
@@ -22,6 +26,7 @@ export const getAllMovies = async () => {
             result = getResponse(null, error);
         });
     return result; 
+    
 }
 
 export const getDetailMovie = async (id) => {
@@ -98,9 +103,10 @@ export const getRecommendMovies = async () => {
 }
 
 export const addMovie = async (data) => {
+    console.log(data)
+    const token = JSON.parse(localStorage.getItem("token"))
     const url = API_URL + 'movies/create/';
     const formData = new FormData();
-
     let res
     for (const value in data) {
         formData.append(value, data[value]);
@@ -109,7 +115,11 @@ export const addMovie = async (data) => {
     await fetch(url, {
         method: 'POST',
         mode: 'cors',
-        body: formData
+        body: formData,
+        headers: {
+            'Authorization': 'Bearer ' + token
+        },
+
     })
         .then(res => (res).json())
         .then(
@@ -126,3 +136,32 @@ export const addMovie = async (data) => {
         )
     return res;
 }
+
+
+export const addPicture = async (data) => {
+    const token = JSON.parse(localStorage.getItem("token"))
+    const url = API_URL + "attachment/create/";
+  
+    const formData = new FormData();
+    for (const value in data) {
+      formData.append(value, data[value]);
+    }
+    let res;
+    await fetch(url, {
+      method: "POST",
+      mode: 'cors',
+      headers: {
+        'Authorization': "Bearer " + token,
+      },
+      body: formData,
+    })
+      .then((res) => res.json())
+      .then((results) => {
+        res = getResponse(results, results.error);
+      })
+      .catch((error) => {
+        res = getResponse(null, error);
+      });
+    return res;
+  };
+  

@@ -35,7 +35,7 @@ function AllMovie({type}) {
             num_ticket: '12121',
         },
     ]
-    const [data, setData] = useState([]);
+    const [data, setData] = useState(fakeData);
     const [keyword, setKeyword] = useState('');
 
 
