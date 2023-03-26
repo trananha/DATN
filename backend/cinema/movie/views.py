@@ -272,7 +272,7 @@ def create_movies(request):
     """Create attachment for movie image"""
     file = request.FILES.pop('file')[0]
 
-    file_storage = FileSystemStorage(location='../../static/')
+    file_storage = FileSystemStorage(location='../../frontend/public/image/')
     fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.datetime.now()}"
 
@@ -300,7 +300,7 @@ def create_movies(request):
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path=file_storage.url(fname), 
+        file_path='{}{}'.format('../frontend/public/image', file_storage.url(fname)),
         **data,
         user=user,
     )
