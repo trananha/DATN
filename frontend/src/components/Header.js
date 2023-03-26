@@ -129,7 +129,7 @@ function HeaderComp() {
                         className="menu"
                         mode="horizontal"
                         theme="dark"
-                        items={user.admin? menu : menu.slice(0,5)}
+                        items={user.admin? menu : menu.slice(0,6)}
                     />
                 
             </Header>

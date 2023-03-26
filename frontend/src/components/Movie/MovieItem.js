@@ -31,7 +31,7 @@ function MovieItem({movie}) {
 
     return (
         <div className="movie-item">
-            <div className="poster"><img src="/poster.jpg" alt="movie"/></div>
+            <div className="poster"><img src={(movie && movie.attachment && `${movie.attachment.file_path}`) || "/poster.jpg"} alt="movie"/></div>
             <div className="movie-info">
                 <div className="desc">
                     <h1>{data.name}</h1>

@@ -43,7 +43,7 @@ function NewsComp() {
                 <Col lg={8} md={24} className="newest">
                     <div className="name-title">MỚI NHẤT</div>      
                     <div className="list-newest border">
-                        {data.map((item, index) => (
+                        {data && data.slice(0, 4).map((item, index) => (
                             <div className="news-item" key={index}>
                                 <div className="title">{item.title || ""}</div>
                                 <div className="sub-info">

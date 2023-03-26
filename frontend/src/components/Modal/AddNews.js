@@ -11,6 +11,7 @@ function AddNews({isModalVisible, onClose, getNews}) {
             ...values,
             date: dateString
         }
+        console.log(submitValues)
         addNews(submitValues)
             .then(result => {
                 if (result.isSuccess) {
@@ -73,6 +74,7 @@ function AddNews({isModalVisible, onClose, getNews}) {
                     <DatePicker
                         placeholder="Chọn ngày"
                         onChange={changeDate}
+                        format="DD-MM-YYYY"
                     />
                 </Form.Item>
                 <Form.Item
