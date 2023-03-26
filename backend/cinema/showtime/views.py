@@ -1,4 +1,5 @@
 import datetime
+from datetime import timedelta
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 
@@ -25,12 +26,32 @@ def create_showtime(request):
 
     data = request.data.copy()
 
-    num_days = int(data.get('num_days', 7))
     movies = data.get('movies', [])
 
+    date = data.get('date', None)
+    s_date, e_date = date.split(',')
+
+    day, month, year = s_date.split('-')
+    start_date = datetime.datetime(
+                    int(year),
+                    int(month),
+                    int(day)
+                ).date()
+
+    day, month, year = e_date.split('-')
+    end_date = datetime.datetime(
+                    int(year),
+                    int(month),
+                    int(day)
+                ).date()
+
+    num_days = end_date-start_date+timedelta(days=1)
+
     data = scheduling(
-        days=num_days,
+        days=num_days.days,
         movies_id=movies,
+        start_date=start_date,
+        end_date=end_date,
     )
 
     return data

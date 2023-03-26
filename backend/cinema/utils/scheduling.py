@@ -34,7 +34,8 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
     """Create Showtime object from solutions"""
 
     def __init__(self, showtimes, all_movies, num_days,
-                 num_rooms, num_showtimes, limit):
+                 num_rooms, num_showtimes, limit,
+                 start_date, end_date):
         cp_model.CpSolverSolutionCallback.__init__(self)
         self._showtimes = showtimes
         self._num_movies = len(all_movies)
@@ -44,6 +45,8 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
         self._num_showtimes = num_showtimes
         self._solution_count = 0
         self._solution_limit = limit
+        self.start_date = start_date
+        self.end_date = end_date
         self.data = []
 
     def on_solution_callback(self):
@@ -53,9 +56,8 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
         seats = []
 
         for d in range(self._num_days):
-            start_date = timezone.now() + timedelta(days=7)
-            datetime = start_date + timedelta(days=d)
-            date = datetime.date()
+            start_date = self.start_date
+            date = start_date + timedelta(days=d)
 
             for r in self._num_rooms:
                 room = Room.objects.get(id=r)
@@ -110,7 +112,7 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
         return self._solution_count
 
 
-def scheduling(days, movies_id, showtimes=6):
+def scheduling(days, movies_id, start_date, end_date, showtimes=6):
     movies = []
 
     for id in movies_id:
@@ -207,6 +209,8 @@ def scheduling(days, movies_id, showtimes=6):
             num_rooms=all_rooms,
             num_showtimes=num_showtimes,
             limit=solution_limit,
+            start_date=start_date,
+            end_date=end_date,
         )
 
         solver.Solve(model, solution_printer)
