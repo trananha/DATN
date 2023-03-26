@@ -259,7 +259,7 @@ def rate_movie(request):
 
 @api_view(['POST'])
 @json_response
-def create_movies(request):
+def create_movie(request):
     user = request.user
 
     validate_user(
