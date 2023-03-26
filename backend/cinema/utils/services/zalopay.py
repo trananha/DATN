@@ -12,10 +12,10 @@ config = {
     "app_id": 2554,
     "key1": "sdngKKJmqEMzvh5QQcdD2A9XBSKUNaYn",
     "key2": "trMrHtvjo6myautxDUiAcYsVtaeQ8nhf",
-    "endpoint": "https://sbgateway.zalopay.vn/api/getlistmerchantbanks"
 }
 
-def zalopay_create_order(total, phone_number):
+def zalopay_create_order(total, phone_number, code):
+    config['endpoint'] = "https://sb-openapi.zalopay.vn/v2/create"
     transID = random.randrange(1000000)
     print(random.randrange(1000000))
 
@@ -24,15 +24,14 @@ def zalopay_create_order(total, phone_number):
         "app_trans_id": "{:%y%m%d}_{}".format(datetime.today(), transID), # mã giao dich có định dạng yyMMdd_xxxx
         "app_user": phone_number,
         "app_time": int(round(time() * 1000)), # miliseconds
-        "embed_data": json.dumps({}),
+        "embed_data": json.dumps({
+                "redirecturl": "https://docs.zalopay.vn/result",
+            }),
         "item": json.dumps([{}]),
         "amount": total,
         "description": "BKU Cinema - Thanh toán đơn hàng #{}".format(transID),
-        "bank_code": "zalopayapp"
+        "bank_code": code
     }
-
-    print(order)
-    print('&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&')
 
     # app_id|app_trans_id|app_user|amount|apptime|embed_data|item
     data = "{}|{}|{}|{}|{}|{}|{}".format(
@@ -58,10 +57,10 @@ def zalopay_create_order(total, phone_number):
 
     result = json.loads(response.read())
 
-    for k, v in result.items():
-        print("{}: {}".format(k, v))
+    return result.items()
 
 def get_banks_support():
+    config['endpoint'] = "https://sbgateway.zalopay.vn/api/getlistmerchantbanks"
     reqtime = int(round(time() * 1000))  # miliseconds
     data = "{}|{}".format(config["app_id"], reqtime)  # app_id|reqtime
 
@@ -72,7 +71,9 @@ def get_banks_support():
     }
 
     response = urllib.request.urlopen(
-        url=config["endpoint"], data=urllib.parse.urlencode(params).encode())
+        url=config["endpoint"],
+        data=urllib.parse.urlencode(params).encode()
+    )
     result = json.loads(response.read())
 
     print("returncode: {}".format(result["returncode"]))

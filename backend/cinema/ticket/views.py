@@ -2,10 +2,13 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
 
 from seat.models import Seat
+from seat.serializers import SeatSerializer
 from showtime.models import Showtime
+from showtime.serializers import ShowtimeSerializer
+from movie.models import Movie
 from utils.api_decorator import json_response
 from utils.messages import *
-from utils.validate_input import validate_user
+from utils.validate_input import *
 from utils.services.zalopay import *
 
 from .models import Ticket
@@ -64,6 +67,66 @@ def create_ticket(request):
 
 @api_view(['POST'])
 @json_response
+def cancel_tickets(request):
+    user = request.user
+    validate_user(user=user)
+
+    data = request.data.copy()
+
+    tickets_uid = data.pop('tickets_uid', '')
+    many_uid = tickets_uid.split(',')
+    step = data.get('step', None)
+
+    for uid in many_uid:
+        ticket = Ticket.objects.get(
+            uid=uid,
+            user=user,
+        )
+
+        ticket.seat.is_booked = False
+        ticket.seat.save()
+
+        ticket.delete()
+
+    if step==3:
+        showtime_uid = data.get('showtime_uid', None)
+        if showtime_uid is None:
+            raise ValidationError(UID_REQUIRED)
+
+        showtime = Showtime.objects.get(uid=showtime_uid)
+
+        seats = Seat.objects.filter(
+            showtime=showtime,
+        )
+
+        return SeatSerializer(
+            instance=seats,
+            many=True,
+        ).data
+
+    elif step==2:
+        movie_id = data.pop("movie_id", None)
+
+        if (movie_id is None):
+            raise ValidationError(
+                message=ID_REQUIRED
+            )
+
+        movie = Movie.objects.get(id=int(movie_id))
+
+        showtime = Showtime.objects.filter(
+            movie=movie,
+            date=datetime.datetime.now().date(),
+        )
+
+        return ShowtimeSerializer(
+            instance=showtime,
+            many=True,
+        ).data
+
+
+@api_view(['POST'])
+@json_response
 def create_order_zalopay(request):
     data = request.data.copy()
 
@@ -80,8 +143,16 @@ def create_order_zalopay(request):
         )
 
     phone_number = data.get('phone_number', None)
+    validate_phone_number(phone_number=phone_number)
 
-    zalopay_create_order(
-        total=100000,
+    result = zalopay_create_order(
+        total=total,
         phone_number=phone_number,
+        code=code,
     )
+
+    data = {}
+    for item in result:
+        data[item[0]] = item[1]
+
+    return data
