@@ -61,13 +61,18 @@ def zalopay_create_order(total, phone_number, code):
 
 def get_banks_support():
     config['endpoint'] = "https://sbgateway.zalopay.vn/api/getlistmerchantbanks"
+
     reqtime = int(round(time() * 1000))  # miliseconds
     data = "{}|{}".format(config["app_id"], reqtime)  # app_id|reqtime
 
     params = {
         "app_id": config["app_id"],
         "reqtime": reqtime,
-        "mac": hmac.new(config['key1'].encode(), data.encode(), hashlib.sha256).hexdigest()
+        "mac": hmac.new(
+            config['key1'].encode(),
+            data.encode(),
+            hashlib.sha256
+        ).hexdigest()
     }
 
     response = urllib.request.urlopen(
@@ -82,6 +87,8 @@ def get_banks_support():
     for pmcid, banklist in result["banks"].items():
         for bank in banklist:
             print("{}. {}".format(pmcid, bank))
+
+    return result
 
 @app.route('/redirect-from-zalopay', methods=['GET'])
 def redirect():

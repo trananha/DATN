@@ -156,3 +156,9 @@ def create_order_zalopay(request):
         data[item[0]] = item[1]
 
     return data
+
+
+@api_view(['GET'])
+@json_response
+def get_payment_method_zalopay(request):
+    return get_banks_support()
