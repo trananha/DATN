@@ -42,7 +42,7 @@ def create_ticket(request):
                 showtime=showtime,
             )
 
-            if seat.is_booked:
+            if seat.user == None:
                 raise ValidationError(SEAT_BOOKED)
             else:
                 ticket = Ticket(
@@ -52,7 +52,7 @@ def create_ticket(request):
 
                 tickets.append(ticket)
 
-                seat.is_booked = True
+                seat.user = user
                 seat.save()
 
         ticket_booked = Ticket.objects.bulk_create(
@@ -83,7 +83,7 @@ def cancel_tickets(request):
             user=user,
         )
 
-        ticket.seat.is_booked = False
+        ticket.seat.user = None
         ticket.seat.save()
 
         ticket.delete()

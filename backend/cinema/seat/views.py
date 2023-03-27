@@ -5,6 +5,8 @@ from django.shortcuts import render
 from showtime.models import Showtime
 from utils.api_decorator import json_response
 from utils.messages import *
+from utils.validate_input import validate_user
+from ticket.models import Ticket
 
 from .models import Chair, Seat
 from .serializers import SeatSerializer
@@ -63,6 +65,55 @@ def get_seats_showtime(request):
         raise ValidationError(UID_REQUIRED)
 
     showtime = Showtime.objects.get(uid=showtime_uid)
+
+    seats = Seat.objects.filter(
+        showtime=showtime,
+    )
+
+    return SeatSerializer(
+        instance=seats,
+        many=True,
+    ).data
+
+
+@api_view(['POST'])
+@json_response
+def edit_field_user_in_seat(request):
+    user = request.user
+    validate_user(user=user)
+
+    data = request.data.copy()
+
+    showtime_uid = data.pop('showtime_uid', None)
+    curr_seats = data.pop('seat_uid', '')
+
+    showtime = Showtime.objects.get(uid=showtime_uid)
+
+    past_seats = list(Seat.objects.values_list(
+        'uid',
+        flat=True,
+    ).filter(
+        user=user,
+        showtime=showtime,
+    ))
+
+    for uid in curr_seats:
+        if uid in past_seats:
+            past_seats.remove(uid)
+            continue
+        else:
+            seat = Seat.objects.get(uid=uid)
+
+            if seat.user is None:
+                seat.user = user
+                seat.save()
+            else:
+                raise ValidationError(SEAT_BOOKED)
+
+    for uid in past_seats:
+        seat = Seat.objects.get(uid=uid)
+        seat.user = None
+        seat.save()
 
     seats = Seat.objects.filter(
         showtime=showtime,

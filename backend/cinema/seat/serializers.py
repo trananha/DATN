@@ -47,6 +47,7 @@ class SeatSerializer(serializers.ModelSerializer):
             'uid',
             'is_booked',
             'chair',
+            'user',
             # 'showtime',
         )
 
