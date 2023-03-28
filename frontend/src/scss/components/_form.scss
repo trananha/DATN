@@ -113,3 +113,19 @@
         outline: none;
     }
 }
+
+.dates {
+    background-color: $color--background;
+    color: white;
+    .date-item {
+        padding: 8px;
+        transition: all linear 0.3s;
+        cursor: pointer;
+        span {
+            margin-right: 8px;
+        }
+    }
+    .date-item:hover {
+        opacity: 0.7;
+    }
+}

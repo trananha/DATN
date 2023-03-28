@@ -1,8 +1,11 @@
-import React, {memo, useEffect, useState} from "react";
-import {Row, Col, Button} from "antd";
+import React, {memo, useEffect, useState, useContext} from "react";
+import {Row, Col, Button, notification} from "antd";
 import { getSeats } from "../../services/SeatService";
 import { groupSeats } from "../../utils/function";
+import { createTicket } from "../../services/TicketService";
+import {UserContext} from "./../UserProvider";
 function Step2({data, saveSeat}) {
+    const {user} = useContext(UserContext);
     console.log(data)
     const showtime = data.showtime
     const [seats, setSeats] = useState([]);
@@ -19,6 +22,20 @@ function Step2({data, saveSeat}) {
         } else {
             setSeatChecked(seatChecked.filter(item => item !== seat.uid))
         }
+    }
+
+    const handleCreateTicket = () => {
+        const submit = {
+            showtime_uid: showtime.uid,
+            seat_uid: seatChecked && seatChecked.join(',')
+        }
+        saveSeat(seatChecked);
+        // createTicket(submit, user.token)
+        //     .then(result => {
+        //         console.log(result.data);
+        //         if (result.isSuccess) notification.success({message: "Đã tạo đơn đặt vé"})
+        //     })
+        
     }
 
     useEffect(() => {
@@ -120,7 +137,7 @@ function Step2({data, saveSeat}) {
                     </div>
                     <Button
                         type="primary"
-                        onClick={() => saveSeat(seatChecked)}
+                        onClick={handleCreateTicket}
                     >
                         Xác nhận
                     </Button>

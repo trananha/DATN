@@ -1,9 +1,9 @@
 import React, {memo, useEffect, useState} from "react";
-import { DatePicker, Button, Row, Col } from "antd";
+import { DatePicker, Row, Col } from "antd";
 import { filterShowtimes, getShowtimesOfAMovie } from "../../services/ShowtimeService";
 import { groupShowtimes } from "../../utils/function";
-function Step1({data, chooseShowtime}) {
-    console.log(data)
+function Step1({data, chooseShowtime, movie}) {
+    const link = movie && movie.attachment && movie.attachment.file_path;
     const [showtimes, setShowtimes] = useState([])
     const [date, setDate] = useState('');
     
@@ -51,7 +51,7 @@ function Step1({data, chooseShowtime}) {
     },[])
     return (
         <Row gutter={12} className="step-1">
-            <Col sm={8} xs={24}><img src="/poster.jpg" alt="pic" className="box-shadow"/></Col>
+            <Col sm={8} xs={24}><img src={link || "/poster.jpg"} alt="pic" className="box-shadow"/></Col>
             
             <Col sm={16} xs={24} className="showtime">
                 

@@ -1,7 +1,7 @@
 import React, {memo, useState} from "react";
 import { Radio, Input, Button, Row, Col, Form} from "antd";
-function Step3({data}) {
-    console.log(data)
+function Step3({data, seats}) {
+    console.log(data, seats)
     const showtime = data.showtime
    
     return (
@@ -88,7 +88,7 @@ function Step3({data}) {
                     </Form>
                 </Col>
                 <Col md={12} sm={24}>
-                    {/* <div className="bill border">
+                    <div className="bill border">
                         <div className="header">
                             <div className="name">{showtime.movie.name || ""}</div>
                         </div>
@@ -105,10 +105,9 @@ function Step3({data}) {
                                 <span>Suất chiếu</span>
                                 <h4>{showtime.show_time || ""} - {showtime.date}</h4>
                             </div>
-                            <div className="list-seats">
+                            {/* <div className="list-seats">
                                 <div className="seats">
-                                    {seats.filter(item => seatChecked.includes(item.uid))
-                                        .map((item, index) => 
+                                    {seats.map((item, index) => 
                                             <div className="content-item seat" key={index}>
                                                 <span>{item.chair.name} - {item.chair.chair_type}</span>
                                                 <h4>60 000đ</h4>
@@ -117,14 +116,14 @@ function Step3({data}) {
 
                                 </div>
 
-                            </div>
+                            </div> */}
                             <div className="content-item total">
                                 <span>Tổng</span>
                                 <h4>160 000đ</h4>
                             </div>
                         </div>
 
-                    </div> */}
+                    </div>
                 </Col>
             </Row>
         </div>

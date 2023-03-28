@@ -35,7 +35,7 @@ function AllMovie({type}) {
             num_ticket: '12121',
         },
     ]
-    const [data, setData] = useState(fakeData);
+    const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
 
 
@@ -80,6 +80,7 @@ function AllMovie({type}) {
                     <Col xl={6} lg={8} md={8} sm={12} xs={12} key={key}>
                         <MovieItem 
                             movie={item}
+                            getMovies={handleGetMovies}
                         />
                     </Col>
                     )   
