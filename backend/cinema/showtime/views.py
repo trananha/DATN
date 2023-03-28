@@ -27,6 +27,10 @@ def create_showtime(request):
     data = request.data.copy()
 
     movies = data.get('movies', [])
+    for id in movies:
+        movie = Movie.objects.get(id=id)
+        movie.is_published = True
+        movie.save()
 
     date = data.get('date', None)
     s_date, e_date = date.split(',')

@@ -4,6 +4,7 @@ from movie import views
 
 urlpatterns = [
     path('publish/', views.get_showing_movies),
+    path('upcoming/', views.get_upcoming_movies),
     path('all/', views.get_all_movies),
     path('detail/', views.get_detail_movie),
     path('edit/', views.edit_movie_info),

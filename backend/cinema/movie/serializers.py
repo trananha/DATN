@@ -24,10 +24,6 @@ class MovieCategorySerializer(serializers.ModelSerializer):
 
 
 class MovieSerializer(serializers.ModelSerializer):
-    publish_date = serializers.DateField(
-        format="%d/%m/%Y",
-    )
-    
     tags = MovieCategorySerializer(
         many=True,
         read_only=True,
@@ -46,7 +42,7 @@ class MovieSerializer(serializers.ModelSerializer):
             'attachment',
             'name',
             'country',
-            'publish_date',
+            'is_published',
             'studio',
             'duration',
             'description',

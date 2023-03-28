@@ -52,7 +52,34 @@ def get_showing_movies(request):
             to_attr='tags',
         ),
     ).filter(
-        publish_date__lte=datetime.datetime.now(),
+        is_published=True,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
+
+
+@api_view(['GET'])
+@json_response
+def get_upcoming_movies(request):
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        is_published=False,
     )
 
     movie_data = MovieSerializer(
@@ -115,14 +142,6 @@ def edit_movie_info(request):
 
     movie = Movie.get_by_id(id=movie_id)
 
-    date = data.get('publish_date', datetime.datetime.now().date)
-    day, month, year = date.split('-')
-
-    movie.publish_date = datetime.date(
-        year=year,
-        month=month,
-        day=day
-    )
     movie.save()
 
     return MovieSerializer(
@@ -286,17 +305,6 @@ def create_movie(request):
     movie_categories = data.pop('tags', [])[0]
     categories = movie_categories.split(',')
 
-    date = data.pop('publish_date', None)
-    if date is not None:
-        day, month, year = date[0].split('-')
-
-        publish_date = datetime.date(
-            year=int(year),
-            month=int(month),
-            day=int(day)
-        )
-    else: publish_date = None
-
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
@@ -313,7 +321,6 @@ def create_movie(request):
         duration=duration,
         studio=studio,
         description=description,
-        publish_date=publish_date,
     )
 
     if categories != []:
