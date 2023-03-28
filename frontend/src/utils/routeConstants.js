@@ -11,6 +11,7 @@ const SEARCH_ROUTE = "/search";
 const NEWS_ROUTE = "/news";
 const BOOKTICKET_ROUTE = "/bookticket";
 const BOOKINGHISTORY = "/history";
+const PAYMENT_ROUTE = "/payment";
 
 const ADMIN_ROUTE = "/admin";
 const ADMIN_MOVIE_ROUTE = "/admin-movie";
@@ -35,6 +36,7 @@ const routeConstants = {
     ADMIN_ROUTE,
     BOOKTICKET_ROUTE,
     BOOKINGHISTORY,
+    PAYMENT_ROUTE,
     NEWS_ROUTE,
     ADMIN_MOVIE_ROUTE,
     ADMIN_ROOM_ROUTE,

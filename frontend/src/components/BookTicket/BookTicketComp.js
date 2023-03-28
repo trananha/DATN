@@ -1,19 +1,25 @@
-import React, {memo, useCallback, useEffect, useState} from "react";
+import React, {memo, useCallback, useContext, useEffect, useState} from "react";
 import Step1 from "./Step1";
 import Step2 from "./Step2";
 import Step3 from "./Step3";
-import { Steps, Button } from "antd";
+import { Steps, Button, notification } from "antd";
 import { useLocation } from "react-router-dom";
 import { getShowtimesOfAMovie } from "../../services/ShowtimeService";
+import { addUser, canCelUser } from "../../services/SeatService";
 import { getDetailMovie } from "../../services/MoviesService";
+import { UserContext } from "../UserProvider";
+import { useNavigate } from "react-router-dom";
+
 function BookTicketComp(props) {
+    const navigate = useNavigate();
+    const {user} = useContext(UserContext);
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id");
     const [movie, setMovie] = useState({})
     const [data, setData] = useState({
         id: id
     })
-    const [seats, setSeats] = useState([]);
+    const [seatChecked, setSeatChecked] = useState([]);
     const [step, setStep] = useState(0);
 
     const next = useCallback(() => {
@@ -42,12 +48,23 @@ function BookTicketComp(props) {
             showtime,
         })
         next();
-        console.log(data)
     }, [])
 
-    const handleSaveSeat = useCallback((seats) => {
-        setSeats(seats)
-    }, [])
+    const handleSaveSeat = () => {
+        const submit= {
+            showtime_uid: data.showtime.uid,
+            seat_uid: seatChecked && seatChecked.join(',')
+        }
+        console.log(submit)
+        addUser(submit, user.token)
+            .then(result => {
+                if (result.isSuccess) next();
+            })
+    }
+
+
+
+
 
     return (
         <div className="main-content book-ticket">
@@ -62,14 +79,15 @@ function BookTicketComp(props) {
                 />
                 :(step === 1)? <Step2 
                     data={data}
-                    saveSeat={handleSaveSeat}
                     prev={prev}
+                    seatChecked={seatChecked}
+                    setSeatChecked={setSeatChecked}
 
                 />
                 :(step === 2)? <Step3 
                     data={data}
                     prev={prev}
-                    seats={seats}
+                    seatChecked={seatChecked}
                 />: <></>}
             </div>
             <div className="switch-button">
@@ -85,8 +103,8 @@ function BookTicketComp(props) {
                         Quay lại
                     </Button>
                 )}
-                {step < 2 && (
-                    <Button type="primary" onClick={() => next()}>
+                {step === 1 && (
+                    <Button type="primary" onClick={handleSaveSeat}>
                         Kế tiếp
                     </Button>
                 )}

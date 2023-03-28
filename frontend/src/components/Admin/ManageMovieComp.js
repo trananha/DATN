@@ -42,14 +42,14 @@ function ManageMovieComp () {
             render: (_, {id, name}) => <NavLink to={routeConstants.MOVIEDETAIL_ROUTE + `?id=${id}`}>{name}</NavLink>,
         },
         {
-            title: 'Ngày công chiếu',
-            dataIndex: 'publish_date',
-            key: 'publish_date',
+            title: 'Quốc gia',
+            dataIndex: 'country',
+            key: 'country',
         },
         {
-            title: 'Tình trạng',
-            dataIndex: 'status',
-            key: 'status',
+            title: 'Đạo diễn',
+            dataIndex: 'director',
+            key: 'director',
         },
         {
             title: 'Hành động',

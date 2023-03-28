@@ -2,16 +2,15 @@ import React, {memo, useEffect, useState, useContext} from "react";
 import {Row, Col, Button, notification} from "antd";
 import { getSeats } from "../../services/SeatService";
 import { groupSeats } from "../../utils/function";
-import { createTicket } from "../../services/TicketService";
 import {UserContext} from "./../UserProvider";
-function Step2({data, saveSeat}) {
+function Step2({data, seatChecked, setSeatChecked}) {
     const {user} = useContext(UserContext);
+    const token = user.token;
     console.log(data)
     const showtime = data.showtime
     const [seats, setSeats] = useState([]);
     const [rowSeats, setRowSeats] = useState([]);
     
-    const [seatChecked, setSeatChecked] = useState([]);
 
     const handleSelectSeat = seat => {
         if (!seatChecked.includes(seat.uid)) {
@@ -24,28 +23,16 @@ function Step2({data, saveSeat}) {
         }
     }
 
-    const handleCreateTicket = () => {
-        const submit = {
-            showtime_uid: showtime.uid,
-            seat_uid: seatChecked && seatChecked.join(',')
-        }
-        saveSeat(seatChecked);
-        // createTicket(submit, user.token)
-        //     .then(result => {
-        //         console.log(result.data);
-        //         if (result.isSuccess) notification.success({message: "Đã tạo đơn đặt vé"})
-        //     })
-        
-    }
+   
 
     useEffect(() => {
         getSeats(showtime.uid)
             .then(result => {
+                console.log(result)
                 setSeats(result.data);
                 setRowSeats(groupSeats(result.data, showtime.room.num_row, showtime.room.num_column));
             })
     }, [])
-    console.log(seatChecked)
 
     return (
         <div className="step-2">
@@ -61,7 +48,7 @@ function Step2({data, saveSeat}) {
                                             {row.map((item, key) => 
                                                 <div 
                                                     className={`seat-item ${item.chair.chair_type === "VIP"? 'VIP': ''} ${item.chair.status !== "Bình thường"? 'disabled': ''}  
-                                                    ${item.is_booked? 'booked': ''} ${(item.chair.status === 'Bình thường' && !item.is_booked && !seatChecked.includes(item.uid))? 'empty': ''} 
+                                                    ${item.user? 'booked': ''} ${(item.chair.status === 'Bình thường' && !item.user && !seatChecked.includes(item.uid))? 'empty': ''} 
                                                     ${seatChecked.includes(item.uid)? 'checked': ''}`}
                                                     key={key}
                                                     onClick={() => handleSelectSeat(item)}
@@ -98,7 +85,7 @@ function Step2({data, saveSeat}) {
                             </div>
                         </div>
                     </div>
-                    <div className="bill border">
+                    <div className="bill-temp border">
                         <div className="header">
                             <div className="name">{showtime.movie.name || ""}</div>
                         </div>
@@ -135,12 +122,6 @@ function Step2({data, saveSeat}) {
                         </div>
 
                     </div>
-                    <Button
-                        type="primary"
-                        onClick={handleCreateTicket}
-                    >
-                        Xác nhận
-                    </Button>
                 </Col>
                
             </Row>

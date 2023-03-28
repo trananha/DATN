@@ -1,17 +1,55 @@
-import React, {memo, useState} from "react";
-import { Radio, Input, Button, Row, Col, Form} from "antd";
-function Step3({data, seats}) {
-    console.log(data, seats)
-    const showtime = data.showtime
-   
+import React, {memo, useState, useContext} from "react";
+import { Radio, Input, Button, Row, Col, Form, notification} from "antd";
+import Bill from "./Bill";
+import routeConstants from "../../utils/routeConstants";
+import { UserContext } from "../UserProvider";
+import { useNavigate } from "react-router-dom";
+import { canCelUser } from "../../services/SeatService";
+import { createOrder } from "../../services/TicketService";
+function Step3({data, seatChecked}) {
+    
+    const navigate = useNavigate();
+    const {user} = useContext(UserContext);
+    const showtime = data.showtime;
+    const total = seatChecked.length* 70000;
+
+    const handleCanCelSeat = () => {
+        const submit= {
+            showtime_uid: showtime.uid,
+            seat_uid: seatChecked && seatChecked.join(',')
+        }
+        canCelUser(submit, user.token)
+            .then(result => {
+                if (result.isSuccess) {
+                    notification.success({message: 'Huỷ thanh toán thành công'});
+                    navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
+                }
+            })
+    }
+
+
+    const handlePayment = (value) => {
+        const submit = {
+            ...value,
+            total,
+            code: 'zalopayapp',
+        }
+        createOrder(submit, user.token)
+            .then(result => {
+                console.log(result)
+                if (result.isSuccess) {
+                    window.location.replace(result.data.order_url)
+                }
+            })
+    }
     return (
-        <div className="step-3">
-            <Row gutter={12}>
+            <Row gutter={12} className="step-3">
                 <Col md={12} sm={24} className="info">
                     <Form
                         name="basic"
                         labelCol={{span: 6}}
                         className="form-contact form"
+                        onFinish={handlePayment}
 
                     >
                         <Form.Item
@@ -46,7 +84,7 @@ function Step3({data, seats}) {
 
                         <Form.Item
                             label="Số điện thoại"
-                            name="phone"
+                            name="phone_number"
                             rules={[
                                 {
                                     required: true,
@@ -80,53 +118,29 @@ function Step3({data, seats}) {
                             <Button
                                 type="primary"
                                 htmlType="submit"
-                            >Thanh toán</Button>
+                            >
+                                Thanh toán
+                            </Button>
+                            <Button
+                                type="secondary"
+                                style={{marginLeft: 8}}
+                                onClick={handleCanCelSeat}
+                            >
+                                Hủy thanh toán
+                            </Button>
                         </Form.Item>
 
 
 
                     </Form>
                 </Col>
-                <Col md={12} sm={24}>
-                    <div className="bill border">
-                        <div className="header">
-                            <div className="name">{showtime.movie.name || ""}</div>
-                        </div>
-                        <div className="content">
-                            <div className="content-item">
-                                <span>Chi nhánh</span>
-                                <h4>{showtime.branch || ""}</h4>
-                            </div>
-                            <div className="content-item">
-                                <span>Phòng chiếu</span>
-                                <h4>{showtime.room.name || ""}</h4>
-                            </div>
-                            <div className="content-item">
-                                <span>Suất chiếu</span>
-                                <h4>{showtime.show_time || ""} - {showtime.date}</h4>
-                            </div>
-                            {/* <div className="list-seats">
-                                <div className="seats">
-                                    {seats.map((item, index) => 
-                                            <div className="content-item seat" key={index}>
-                                                <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                                <h4>60 000đ</h4>
-                                            </div>)    
-                                    }
-
-                                </div>
-
-                            </div> */}
-                            <div className="content-item total">
-                                <span>Tổng</span>
-                                <h4>160 000đ</h4>
-                            </div>
-                        </div>
-
-                    </div>
+                <Col md={12} sm={24} className="info-showtime">
+                    <Bill
+                        showtime={showtime}
+                    />
                 </Col>
             </Row>
-        </div>
+        
     )
 }
 

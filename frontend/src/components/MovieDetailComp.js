@@ -274,7 +274,7 @@ function MovieDetailComp() {
                 </Col>
             </Row>
             <div className="trend">
-                <Divider>PHIM TƯƠNG TỰ</Divider>
+                <Divider>XU HƯỚNG</Divider>
                 <Carousel
                     responsive={responsive}
                 >

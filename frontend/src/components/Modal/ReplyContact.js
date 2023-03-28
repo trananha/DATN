@@ -3,7 +3,7 @@ import { Button, Form, Input, Modal, notification } from 'antd';
 import { reply_contact } from "../../services/ContactService";
 import { UserContext } from "../UserProvider";
 
-function ReplyContact({isModalVisible, onClose, data}) {
+function ReplyContact({isModalVisible, onClose, data, getAllContacts}) {
     const {user } = useContext(UserContext);
     const token = user.token
     console.log(data)
@@ -16,11 +16,9 @@ function ReplyContact({isModalVisible, onClose, data}) {
             .then(result => {
                 if (result.isSuccess) {
                     notification.success({message: "Phản hồi liên hệ thành công"})
-                    onClose();
+                    getAllContacts();
                 }
             });
-
-        
     }
     return (
         <Modal

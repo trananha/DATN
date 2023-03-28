@@ -81,6 +81,8 @@ function ManageContactComp () {
       
     ]
 
+    
+
     const getAllContacts = () => {
         getContacts(token)
             .then(result => {
@@ -124,6 +126,7 @@ function ManageContactComp () {
                 isModalVisible={replyModalVisible}
                 onClose={handleCloseReplyModal}
                 data={contact}
+                getContacts={getAllContacts}
             />
         </div>
     )

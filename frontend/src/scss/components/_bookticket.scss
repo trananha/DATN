@@ -169,9 +169,13 @@
         }
         .step-3 {
             .info {
+                width: 100%;
                 img {
                     width: 80px;
                 }
+            }
+            .info-showtime {
+                width: 100%;
             }
             
         }
@@ -218,13 +222,26 @@
         margin: 12px;
         align-self: flex-end;
     }
+
+    .ticket {
+        background-color: $color--background-trans;
+        margin-bottom: 8px;
+        .poster {
+            width: 100%;
+            img {
+                width: 100%;
+            }
+        }
+    }
 }
 
 
-.bill {
+.bill-temp {
+    
     padding: 12px;
-    background-color: $color--background-trans;
-    margin-bottom: 8px;
+    @include mobile-old {
+        padding: 4px;
+    }
     .header {
         display: flex;
         justify-content: center;
@@ -237,6 +254,9 @@
             font-size: 20px;
             font-weight: bold;
             color: $color--secondary;
+            @include mobile-old {
+                font-size: 14px;
+            }
         }
         
     }
