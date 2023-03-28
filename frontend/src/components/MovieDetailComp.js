@@ -250,9 +250,14 @@ function MovieDetailComp() {
                         </div>
                     </div>
                     <div className="action-btn">
-                        <Button 
-                            onClick={handleBookTicket}
-                            type="primary">ĐẶT VÉ</Button>
+                        {
+                            movie.is_published? 
+                            <Button 
+                                onClick={handleBookTicket}
+                                type="primary">ĐẶT VÉ
+                            </Button>: <></>
+                        }
+                        
                         <Button 
                             type="secondary"
                             className="rate-btn"

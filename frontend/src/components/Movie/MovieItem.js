@@ -6,7 +6,7 @@ import {StarFilled, HeartFilled, HeartOutlined} from '@ant-design/icons'
 import { save } from "../../services/ActionMovieService";
 
 
-function MovieItem({movie, getMovies}) {
+function MovieItem({movie, getMovies, type}) {
     const token = JSON.parse(localStorage.getItem("token"));
     const navigate = useNavigate()
     const handleViewDetail = () => {
@@ -56,14 +56,18 @@ function MovieItem({movie, getMovies}) {
                     >
                         Chi tiết
                     </Button>
-                    
+                    {
+                        type === "publish"?
                         <Button
-                        type="secondary"
-                        className="booking-button btn-secondary"
-                        onClick={handleBookTicket}
-                    >
-                        Đặt vé
-                    </Button>
+                            type="secondary"
+                            className="booking-button btn-secondary"
+                            onClick={handleBookTicket}
+                        >
+                            Đặt vé
+                        </Button>
+                        : <></>
+                    }
+                    
                     
                 </div>
             </div>

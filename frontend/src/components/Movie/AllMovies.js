@@ -1,25 +1,11 @@
 import {React, memo, useState, useEffect} from "react";
-import { getAllMovies } from "../../services/MoviesService";
+import { getPublishedMovies, getUpComingMovies } from "../../services/MoviesService";
 import MovieItem from "./MovieItem";
 import {  Row, Col, Input } from 'antd';
 const {Search} = Input
 
 function AllMovie({type}) {
     const fakeData= [
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
         {
             name: 'Tom and Jerry',
             rating: '9.8',
@@ -41,13 +27,23 @@ function AllMovie({type}) {
 
 
     const handleGetMovies = () => {
-        getAllMovies()
-            .then(result => {
-                console.log(result)
-                if (result.isSuccess) {
-                    setData(result.data);
-                }
-            })
+        if (type === "publish") {
+            getPublishedMovies()
+                .then(result => {
+                    console.log(result)
+                    if (result.isSuccess) {
+                        setData(result.data);
+                    }
+                })
+        } else {
+            getUpComingMovies()
+                .then(result => {
+                    console.log(result)
+                    if (result.isSuccess) {
+                        setData(result.data);
+                    }
+                })
+        }
     }
     useEffect(() =>{
         handleGetMovies();
@@ -81,6 +77,7 @@ function AllMovie({type}) {
                         <MovieItem 
                             movie={item}
                             getMovies={handleGetMovies}
+                            type={type}
                         />
                     </Col>
                     )   

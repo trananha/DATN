@@ -29,6 +29,66 @@ export const getAllMovies = async () => {
     
 }
 
+
+export const getPublishedMovies = async () => {
+    const url = API_URL + 'movies/publish/';
+    const token = JSON.parse(localStorage.getItem("token"));
+    let result;
+    const header = (token)? {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    }: {
+        'Content-Type': 'application/json',
+    }
+   
+    await fetch(url, {
+        mode: 'cors',
+        method: 'GET',
+        headers: header
+    })
+        .then(res => {
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
+    
+}
+
+export const getUpComingMovies = async () => {
+    const url = API_URL + 'movies/upcoming/';
+    const token = JSON.parse(localStorage.getItem("token"));
+    let result;
+    const header = (token)? {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    }: {
+        'Content-Type': 'application/json',
+    }
+   
+    await fetch(url, {
+        mode: 'cors',
+        method: 'GET',
+        headers: header
+    })
+        .then(res => {
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
+    
+}
+
+
 export const getDetailMovie = async (id) => {
     const url = API_URL + 'movies/detail/';
     const token = JSON.parse(localStorage.getItem("token"));

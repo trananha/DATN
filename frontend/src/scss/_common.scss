@@ -493,3 +493,12 @@ a:hover {
     background: $color--button;
     border-radius: 10px;
   }
+
+// result
+.ant-result {
+    background: $color--background-trans;
+    border: 1px solid $color--primary;
+    .ant-result-title {
+        color: white;
+    }
+}

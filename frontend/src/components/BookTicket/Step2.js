@@ -108,7 +108,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
                                         .map((item, index) => 
                                             <div className="content-item seat" key={index}>
                                                 <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                                <h4>60 000đ</h4>
+                                                <h4>70 000đ</h4>
                                             </div>)    
                                     }
 
