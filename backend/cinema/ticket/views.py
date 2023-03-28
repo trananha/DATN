@@ -67,71 +67,11 @@ def create_ticket(request):
 
 @api_view(['POST'])
 @json_response
-def cancel_tickets(request):
-    user = request.user
-    validate_user(user=user)
-
-    data = request.data.copy()
-
-    tickets_uid = data.pop('tickets_uid', '')
-    many_uid = tickets_uid.split(',')
-    step = data.get('step', None)
-
-    for uid in many_uid:
-        ticket = Ticket.objects.get(
-            uid=uid,
-            user=user,
-        )
-
-        ticket.seat.user = None
-        ticket.seat.save()
-
-        ticket.delete()
-
-    if step==3:
-        showtime_uid = data.get('showtime_uid', None)
-        if showtime_uid is None:
-            raise ValidationError(UID_REQUIRED)
-
-        showtime = Showtime.objects.get(uid=showtime_uid)
-
-        seats = Seat.objects.filter(
-            showtime=showtime,
-        )
-
-        return SeatSerializer(
-            instance=seats,
-            many=True,
-        ).data
-
-    elif step==2:
-        movie_id = data.pop("movie_id", None)
-
-        if (movie_id is None):
-            raise ValidationError(
-                message=ID_REQUIRED
-            )
-
-        movie = Movie.objects.get(id=int(movie_id))
-
-        showtime = Showtime.objects.filter(
-            movie=movie,
-            date=datetime.datetime.now().date(),
-        )
-
-        return ShowtimeSerializer(
-            instance=showtime,
-            many=True,
-        ).data
-
-
-@api_view(['POST'])
-@json_response
 def create_order_zalopay(request):
     data = request.data.copy()
 
     total = data.get('total', None)
-    if total is None:
+    if (total is None) or (int(total) <= 0):
         raise ValidationError(
             'Total of ticket must be greater than 0'
         )
@@ -151,11 +91,7 @@ def create_order_zalopay(request):
         code=code,
     )
 
-    data = {}
-    for item in result:
-        data[item[0]] = item[1]
-
-    return data
+    return result
 
 
 @api_view(['GET'])

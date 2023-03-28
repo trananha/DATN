@@ -84,8 +84,8 @@ def edit_field_user_in_seat(request):
 
     data = request.data.copy()
 
-    showtime_uid = data.pop('showtime_uid', None)
-    curr_seats = data.pop('seat_uid', '')
+    showtime_uid = data.get('showtime_uid', None)
+    seats = data.get('seat_uid', '')
 
     showtime = Showtime.objects.get(uid=showtime_uid)
 
@@ -97,6 +97,7 @@ def edit_field_user_in_seat(request):
         showtime=showtime,
     ))
 
+    curr_seats = seats.split(',')
     for uid in curr_seats:
         if uid in past_seats:
             past_seats.remove(uid)
@@ -112,6 +113,38 @@ def edit_field_user_in_seat(request):
 
     for uid in past_seats:
         seat = Seat.objects.get(uid=uid)
+        seat.user = None
+        seat.save()
+
+    seats = Seat.objects.filter(
+        showtime=showtime,
+    )
+
+    return SeatSerializer(
+        instance=seats,
+        many=True,
+    ).data
+
+
+@api_view(['POST'])
+@json_response
+def cancel_seat(request):
+    user = request.user
+    validate_user(user=user)
+
+    data = request.data.copy()
+
+    showtime_uid = data.get('showtime_uid', None)
+    seats = data.get('seat_uid', '')
+
+    showtime = Showtime.objects.get(uid=showtime_uid)
+
+    curr_seats = seats.split(',')
+    for uid in curr_seats:
+        seat = Seat.objects.get(
+            uid=uid,
+            showtime=showtime,
+        )
         seat.user = None
         seat.save()
 
