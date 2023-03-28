@@ -33,12 +33,10 @@ class Movie(models.Model):
         null=False,
     )
 
-    publish_date = models.DateField(
-        auto_now=False,
-        auto_now_add=False,
-        editable=True,
-        null=True,
-        blank=True,
+    is_published = models.BooleanField(
+        default=False,
+        null=False,
+        blank=False,
     )
 
     studio = models.CharField(

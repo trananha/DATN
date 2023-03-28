@@ -4,6 +4,7 @@ from django.db import models
 
 from room.models import Room
 from showtime.models import Showtime
+from user_account.models import User
 
 
 class Chair(models.Model):
@@ -57,10 +58,15 @@ class Seat(models.Model):
         primary_key=True,
     )
 
-    is_booked = models.BooleanField(
-        default=False,
-        blank=False,
-        null=False,
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='seat_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=True,
+        blank=True,
     )
 
     chair = models.ForeignKey(
