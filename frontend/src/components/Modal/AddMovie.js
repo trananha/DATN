@@ -1,6 +1,6 @@
 import React, {memo, useEffect, useState} from "react";
 import tags from "../../utils/tags";
-import { Button, Form, Input, Modal, InputNumber, Select, notification, Upload } from 'antd';
+import { Button, Form, Input, Modal, InputNumber, Select, notification} from 'antd';
 import { addMovie} from "../../services/MoviesService";
 import AddImage from "./AddImage";
 

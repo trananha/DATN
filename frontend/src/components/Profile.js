@@ -81,8 +81,9 @@ function Profile({onClose, open}) {
                 <ChangeProfile
                     onClose={handleChangeProfileClose}
                     isModalVisible={isChangeProfileModalVisible}
+                    profile={profile}
                 />
-                    <ChangePassWord
+                <ChangePassWord
                     onClose={handleChangePassWordClose}
                     isModalVisible={isChangePassWordModalVisible}
                 />

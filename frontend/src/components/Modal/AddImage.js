@@ -2,7 +2,7 @@ import { notification } from "antd";
 import React, { memo, useEffect, useState } from "react";
 import { addPicture } from "../../services/MoviesService";
 
-function AddImage({image, setAttachment}) {
+function AddImage({setAttachment}) {
     const [picture, setPicture] = useState();
 
     useEffect(() => {

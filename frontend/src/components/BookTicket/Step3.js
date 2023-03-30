@@ -7,38 +7,34 @@ import { useNavigate } from "react-router-dom";
 import { canCelUser } from "../../services/SeatService";
 import { createOrder } from "../../services/TicketService";
 function Step3({data, seatChecked}) {
-    
+    const [appTransId, setAppTransId] = useState();
     const navigate = useNavigate();
     const {user} = useContext(UserContext);
     const showtime = data.showtime;
     const total = seatChecked.length* 70000;
 
     const handleCanCelSeat = () => {
-        const submit= {
-            showtime_uid: showtime.uid,
-            seat_uid: seatChecked && seatChecked.join(',')
-        }
-        canCelUser(submit, user.token)
-            .then(result => {
-                if (result.isSuccess) {
-                    notification.success({message: 'Huỷ thanh toán thành công'});
-                    navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
-                }
-            })
+        navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
     }
 
 
     const handlePayment = (value) => {
         const submit = {
+            seat_uid: seatChecked && seatChecked.join(','),
             ...value,
             total,
             code: 'zalopayapp',
         }
+        console.log(submit)
         createOrder(submit, user.token)
             .then(result => {
                 console.log(result)
                 if (result.isSuccess) {
+                    setAppTransId(result.data.app_trans_id)
                     window.location.replace(result.data.order_url)
+                }
+                else {
+                    notification.error({message: 'Ghế đã được đặt, vui lòng chọn ghế lại'})
                 }
             })
     }
@@ -133,6 +129,7 @@ function Step3({data, seatChecked}) {
 
 
                     </Form>
+                   
                 </Col>
                 <Col md={12} sm={24} className="info-showtime">
                     <Bill

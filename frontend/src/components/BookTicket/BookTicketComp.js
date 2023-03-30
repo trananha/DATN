@@ -5,7 +5,7 @@ import Step3 from "./Step3";
 import { Steps, Button, notification } from "antd";
 import { useLocation } from "react-router-dom";
 import { getShowtimesOfAMovie } from "../../services/ShowtimeService";
-import { addUser, canCelUser } from "../../services/SeatService";
+import { addUser} from "../../services/SeatService";
 import { getDetailMovie } from "../../services/MoviesService";
 import { UserContext } from "../UserProvider";
 import { useNavigate } from "react-router-dom";
@@ -50,21 +50,17 @@ function BookTicketComp(props) {
         next();
     }, [])
 
-    const handleSaveSeat = () => {
-        const submit= {
-            showtime_uid: data.showtime.uid,
-            seat_uid: seatChecked && seatChecked.join(',')
-        }
-        console.log(submit)
-        addUser(submit, user.token)
-            .then(result => {
-                if (result.isSuccess) next();
-            })
-    }
-
-
-
-
+    // const handleSaveSeat = () => {
+    //     const submit= {
+    //         showtime_uid: data.showtime.uid,
+    //         seat_uid: seatChecked && seatChecked.join(',')
+    //     }
+    //     console.log(submit)
+    //     // addUser(submit, user.token)
+    //     //     .then(result => {
+    //     //         if (result.isSuccess) next();
+    //     //     })
+    // }
 
     return (
         <div className="main-content book-ticket">
@@ -92,7 +88,7 @@ function BookTicketComp(props) {
             </div>
             <div className="switch-button">
                 
-                {step > 0 && (
+                {step === 1 && (
                     <Button
                         type="secondary"
                         style={{
@@ -104,7 +100,7 @@ function BookTicketComp(props) {
                     </Button>
                 )}
                 {step === 1 && (
-                    <Button type="primary" onClick={handleSaveSeat}>
+                    <Button type="primary" onClick={next}>
                         Kế tiếp
                     </Button>
                 )}

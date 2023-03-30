@@ -33,6 +33,9 @@
             border: 1px solid $color--primary;
             background-color: transparent;
         }
+        .ant-picker-input input {
+            border: none;
+        }
         label {
             color: $color--secondary;
         }

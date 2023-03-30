@@ -1,58 +1,44 @@
-import React, {memo, useMemo} from "react";
-import { Modal, notification, Form, Input, Button, DatePicker, Radio } from 'antd';
-import moment from 'moment';
+import React, {memo, useState} from "react";
+import { Modal, notification, Form, Input, Button, Radio } from 'antd';
+import AddImage from "./AddImage";
 
-
-function ChangeProfile(props) {
-    const dateFormat="DD-MM-YYYY"
-    const data = {
-        username: 'Lilly',
-        fullname: 'Thanh Mai',
-        phone: '234567',
-        email: 'abc@gmail.com',
-        birthday: '30-10-2021',
-        gender: 'male',
-        address: 'HCM',
-    }
+function ChangeProfile({onClose, isModalVisible, profile}) {
+    const [attachment, setAttachment] = useState();
     const onFinish = (values) => {
-        values = {
-            ...values,
-            birthday: values['birthdayDate']?.format(dateFormat),
-            birthdayDate: ""
-        }
-
+       
         console.log(values);
-        // props.onClose();
+        // onClose();
         // notification.success({
         //     message: 'Bạn đã chỉnh sửa thông tin thành công!',
         //   });
     }
+    console.log(profile)
     return (
     
         <Modal
             centered
             className="form"
-            open={props.isModalVisible}
-            onCancel={props.onClose}
+            open={isModalVisible}
+            onCancel={onClose}
             width={600}
             title="Chỉnh sửa thông tin"
             footer={null}
         >
+            <AddImage
+                image={attachment}
+                setAttachment={setAttachment}
+            />
             
             <Form
                 labelCol={{span: 6}}
                 className="form-change-profile"
                 onFinish={onFinish}
-                initialValues={{
-                    ...data,
-                    birthdayDate: data['birthday']? moment(data['birthday'], dateFormat) : "" 
-                }
-                }
+                initialValues={profile}
 
             >
                 <Form.Item
                     label="Tên thành viên"
-                    name="fullname"
+                    name="full_name"
                     rules={[
                         {
                             required: true,
@@ -79,6 +65,15 @@ function ChangeProfile(props) {
                         placeholder="Nhập tên đăng nhập"
                     />
                 </Form.Item>
+                <Form.Item
+                    label="Nickname"
+                    name="nick_name"
+                  
+                >
+                    <Input
+                        placeholder="Nhập nickname"
+                    />
+                </Form.Item>
 
                 <Form.Item
                     label="Số điện thoại"
@@ -102,7 +97,7 @@ function ChangeProfile(props) {
                     <Input/>
                 </Form.Item>
 
-                <Form.Item
+                {/* <Form.Item
                     label="Ngày sinh"
                     name="birthdayDate"
                 >
@@ -111,7 +106,7 @@ function ChangeProfile(props) {
                         placeholder="Chọn ngày"
                         format={dateFormat}
                     />
-                </Form.Item>
+                </Form.Item> */}
 
                 <Form.Item
                     label="Giới tính"
@@ -143,7 +138,7 @@ function ChangeProfile(props) {
                     </Button>
                     <Button
                         type="secondary"
-                        onClick={props.onClose}
+                        onClick={onClose}
                         className="cancel-btn"
                         
                     >

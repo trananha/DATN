@@ -13,7 +13,9 @@ function MovieItem({movie, getMovies, type}) {
         navigate(routeConstants.MOVIEDETAIL_ROUTE + `?id=${movie.id}`, {replace: false})
     }
     const handleBookTicket = () => {
-        navigate(routeConstants.BOOKTICKET_ROUTE + `?id=${movie.id}`, {replace: false})
+        if (token) {
+            navigate(routeConstants.BOOKTICKET_ROUTE + `?id=${movie.id}`, {replace: false})
+        } else notification.warning({message: 'Vui lòng đăng nhập để đặt vé'})
     }
     
     const handleSave = () => {
