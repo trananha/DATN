@@ -1,0 +1,51 @@
+.genre {
+    .select {
+        width: 100%;
+    }
+    .list-movies {
+        .movie-item {
+            color: white;
+            background: $color--background-trans;
+            display: flex;
+            border: 1px solid $color--primary;
+            border-radius: 4px;
+            img {
+                height: 160px;
+            }
+            .info {
+                padding: 8px;
+                flex: 1;
+                display: grid;
+                flex-direction: column;
+                .title {
+                    font-size: 20px;
+                    cursor: pointer;
+                    transition: all linear 0.3s;
+                    @include mobile-old {
+                        font-size: 14px;
+                    }
+                }
+                .title:hover {
+                    opacity: 0.7;
+                }
+                .country {
+                    color: $color--highlight;
+                }
+                .description {
+                    justify-self: flex-end;
+                    text-align: justify;
+                    height: 75px;
+                    overflow: hidden;
+                    color: $color--secondary;
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 3;
+                    @include mobile-old {
+                        
+                        -webkit-line-clamp: 4;
+                    }
+                }
+            }
+        }
+    }
+}

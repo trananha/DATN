@@ -11,7 +11,6 @@ import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import MovieItem from "./Movie/MovieItem";
 import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
-import { API_URL } from "../services/utils";
 
 function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));

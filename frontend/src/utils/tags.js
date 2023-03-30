@@ -4,7 +4,6 @@ const tags = [
     'Phiêu lưu',
     'Hoạt hình',
     'Anime',
-    'Chiến tranh',
     'Viễn tưởng',
     'Hài',
     'Trinh thám',

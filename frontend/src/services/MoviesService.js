@@ -88,6 +88,69 @@ export const getUpComingMovies = async () => {
     
 }
 
+export const getMoviesByTag = async (tag, token) => {
+    const url = API_URL + 'movies/tag/';
+    const data = JSON.stringify({
+        tag: tag
+    })
+    let result;
+    const header = (token)? {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    }: {
+        'Content-Type': 'application/json',
+    }
+   
+    await fetch(url, {
+        mode: 'cors',
+        method: 'POST',
+        headers: header,
+        body: data
+    })
+        .then(res => {
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
+    
+}
+
+export const getMoviesSimilar = async (id, token) => {
+    const url = API_URL + 'movies/similar/';
+    const data = JSON.stringify({
+        movie_id: id
+    })
+    let result;
+    const header = (token)? {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    }: {
+        'Content-Type': 'application/json',
+    }
+   
+    await fetch(url, {
+        mode: 'cors',
+        method: 'POST',
+        headers: header,
+        body: data
+    })
+        .then(res => {
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
+    
+}
 
 export const getDetailMovie = async (id) => {
     const url = API_URL + 'movies/detail/';
@@ -225,3 +288,35 @@ export const addPicture = async (data) => {
     return res;
   };
   
+  export const editMovie = async (data, token) => {
+    const url = API_URL + 'movies/edit/';
+    const formData = new FormData();
+    let res
+    for (const value in data) {
+        formData.append(value, data[value]);
+    }
+    
+    await fetch(url, {
+        method: 'POST',
+        mode: 'cors',
+        body: formData,
+        headers: {
+            'Authorization': 'Bearer ' + token
+        },
+
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}
