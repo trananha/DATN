@@ -14,5 +14,6 @@ urlpatterns = [
     path('save/', views.save_movie),
     path('saved/', views.get_saved_movie),
     path('hide/', views.hide_movie),
-    path('recommend/', views.get_recommend_movies)
+    path('recommend/', views.get_recommend_movies),
+    path('similar/', views.get_movies_similar_by_tags),
 ]
