@@ -685,3 +685,54 @@ def get_movies_by_tag(request):
     )
 
     return data
+
+
+@api_view(['POST'])
+@json_response
+def get_movies_similar_by_tags(request):
+    data = request.data.copy()
+
+    movie_id = data.get('movie_id', None)
+    if movie_id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    movie = Movie.objects.get(id=movie_id)
+
+    tags = list(MovieCategory.objects.values_list(
+        'tag__name',
+        flat=True,
+    ).filter(
+        movie=movie,
+    ))
+
+    movies_name = list(MovieCategory.objects.values_list(
+        'movie__name',
+        flat=True,
+    ).filter(
+        tag__name__in=tags,
+    ))
+
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        name__in=movies_name,
+    ).exclude(
+        name=movie.name,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
