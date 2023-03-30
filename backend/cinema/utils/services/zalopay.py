@@ -21,10 +21,12 @@ def zalopay_create_order(total, phone_number, code):
 
     order = {
         "app_id": config["app_id"],
-        "app_trans_id": app_trans_id, # mã giao dich có định dạng yyMMdd_xxxx
+        "app_trans_id": app_trans_id,
         "app_user": phone_number,
         "app_time": int(round(time() * 1000)), # miliseconds
-        "embed_data": json.dumps({}),
+        "embed_data": json.dumps({
+            # "redirecturl": "http://localhost:3000/payment/",
+        }),
         "item": json.dumps([{}]),
         "amount": total,
         "description": "BKU Cinema - Thanh toán đơn hàng #{}".format(transID),
@@ -58,7 +60,7 @@ def zalopay_create_order(total, phone_number, code):
     data = {}
     for item in result.items():
         data[item[0]] = item[1]
-        data['app_trans_id'] = app_trans_id
+    data['app_trans_id'] = app_trans_id
 
     return data
 
@@ -94,32 +96,10 @@ def get_banks_support():
 
     return result
 
-@app.route('/redirect-from-zalopay', methods=['GET'])
-def redirect():
-    data = request.args
-    checksumData = "{}|{}|{}|{}|{}|{}|{}".format(
-        data.get('app_id'),
-        data.get('apptransid'),
-        data.get('pmcid'),
-        data.get('bankcode'),
-        data.get('amount'),
-        data.get('discountamount'),
-        data.get('status')
-    )
-    checksum = hmac.new(
-        config['key2'].encode(),
-        checksumData,
-        hashlib.sha256
-    ).hexdigest()
-
-    if checksum != data.get('checksum'):
-        return "Bad Request", 400
-    else:
-        # kiểm tra xem đã nhận được callback hay chưa, nếu chưa thì tiến hành gọi API truy vấn trạng thái thanh toán của đơn hàng để lấy kết quả cuối cùng
-        return "Ok", 200
-
 
 def callback(app_trans_id):
+    config["endpoint"] = "https://sandbox.zalopay.com.vn/v001/tpe/getstatusbyapptransid"
+
     params = {
         "app_id": config["app_id"],
         "app_trans_id": app_trans_id,
