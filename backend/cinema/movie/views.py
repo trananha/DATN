@@ -643,3 +643,45 @@ def get_recommend_movies(request):
             data.append(movie_data)
 
         return data
+
+
+@api_view(['POST'])
+@json_response
+def get_movies_by_tag(request):
+    data = request.data.copy()
+
+    category = data.get('tag', None)
+    if category is None:
+        raise ValidationError(TAG_NAME_REQUIRED)
+
+    tag = Category.objects.get(name=category)
+
+    movie_categories = list(MovieCategory.objects.values_list(
+        'movie__name',
+        flat=True,
+    ).filter(
+        tag=tag,
+    ))
+
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        name__in=movie_categories,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
