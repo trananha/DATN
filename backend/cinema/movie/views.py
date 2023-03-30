@@ -142,12 +142,80 @@ def edit_movie_info(request):
 
     movie = Movie.get_by_id(id=movie_id)
 
+    name = data.get('name', movie.name)
+    country = data.get('country', movie.country)
+    director = data.get('director', movie.director)
+    duration = data.get('duration', movie.duration)
+    studio = data.get('studio', movie.studio)
+    description = data.get('description', movie.description)
+
+    movie.name = name
+    movie.country = country
+    movie.director = director
+    movie.duration = int(duration)
+    movie.studio = studio
+    movie.description = description
+
     movie.save()
 
-    return MovieSerializer(
-        instance=movie,
-        many=False,
+    movie_categories = data.get('tags', '')
+    curr_categories = movie_categories.split(',') if movie_categories != '' else []
+
+    past_categories = list(MovieCategory.objects.values_list(
+        'tag__name',
+        flat=True,
+    ).filter(
+        movie=movie,
+    ))
+
+    for category in past_categories:
+        if category in curr_categories:
+            curr_categories.remove(category)
+            continue
+        else:
+            movie_category = MovieCategory.objects.get(
+                tag__name=category,
+                movie=movie,
+            )
+            movie_category.delete()
+
+    if curr_categories != []:
+        new_movie_categories = []
+        for category in curr_categories:
+            tag = Category.objects.get_or_create(
+                name=category,
+            )[0]
+
+            movie_category = MovieCategory(
+                movie=movie,
+                tag=tag,
+            )
+            new_movie_categories.append(movie_category)
+
+        MovieCategory.objects.bulk_create(
+            objs=new_movie_categories,
+        )
+
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie.id,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
     ).data
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data[0]
 
 
 @api_view(['POST'])
@@ -302,8 +370,8 @@ def create_movie(request):
     studio = data.pop('studio', None)[0]
     description = data.pop('description', None)[0]
 
-    movie_categories = data.pop('tags', [])[0]
-    categories = movie_categories.split(',')
+    movie_categories = data.pop('tags', '')[0]
+    categories = movie_categories.split(',') if movie_categories != '' else []
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,

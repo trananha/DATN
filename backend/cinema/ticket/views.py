@@ -34,14 +34,13 @@ def create_ticket(request):
         raise ValidationError(SEAT_BOOKED_EMPTY)
     else:
         tickets = []
-        seats = seats_uid.split(',')
+        uids = seats_uid.split(',')
+        seats = Seat.objects.filter(
+            uid__in=uids,
+            showtime=showtime,
+        )
 
-        for seat_uid in seats:
-            seat = Seat.objects.get(
-                uid=seat_uid,
-                showtime=showtime,
-            )
-
+        for seat in seats:
             if seat.user == None:
                 raise ValidationError(SEAT_BOOKED)
             else:
@@ -68,12 +67,42 @@ def create_ticket(request):
 @api_view(['POST'])
 @json_response
 def create_order_zalopay(request):
+    user = request.user
+    validate_user(user=user)
+
     data = request.data.copy()
 
+    seats = data.get('seat_uid', '')
+    if seats == '':
+        raise ValidationError(SEAT_BOOKED_EMPTY)
+
+    seats_uid = seats.split(',')
+    seats = Seat.objects.filter(uid__in=seats_uid)
+
+    for seat in seats:
+        if seat.user is not None:
+            raise ValidationError(SEAT_BOOKED)
+
+    tickets = []
+    for seat in seats:
+        seat.user = user
+        seat.save()
+
+        ticket = Ticket(
+            user=user,
+            seat=seat,
+        )
+
+        tickets.append(ticket)
+
+    ticket_booked = Ticket.objects.bulk_create(
+        objs=tickets,
+    )
+
     total = data.get('total', None)
-    if (total is None) or (int(total) <= 0):
+    if (total is None) or (int(total) < 0):
         raise ValidationError(
-            'Total of ticket must be greater than 0'
+            'Total of ticket must be greater than or equal to 0'
         )
 
     code = data.get('code', None)
@@ -97,4 +126,20 @@ def create_order_zalopay(request):
 @api_view(['GET'])
 @json_response
 def get_payment_method_zalopay(request):
-    return get_banks_support()
+    return callback(app_trans_id="230329_3350")
+
+
+@api_view(['POST'])
+@json_response
+def get_tickets(request):
+    user = request.user
+    validate_user(user=user)
+
+    tickets = Ticket.objects.filter(
+        user=user,
+    )
+
+    return TicketSerializer(
+        instance=tickets,
+        many=True,
+    ).data
