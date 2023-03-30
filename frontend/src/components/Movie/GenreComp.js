@@ -1,5 +1,5 @@
 import React, {memo, useContext, useEffect, useState} from "react"
-import {Row, Col, Select} from "antd";
+import {Row, Col, Select, Tag} from "antd";
 import tags from "../../utils/tags";
 import { useLocation } from "react-router-dom";
 import { getMoviesByTag } from "../../services/MoviesService";
@@ -27,11 +27,14 @@ function GenreComp() {
 
     return (
         <div className="main-content genre">
-            <div className="name-title">THỂ LOẠI</div>
+            <div className="name-title">
+                THỂ LOẠI
+            </div>
             
             <Row gutter={12}>
                 <Col sm={6} xs={24}>
                     <Select
+                        defaultValue={tag? tag: tags[0]}
                         className="select"
                         onChange={value => getMovies(value)}
                         options={tags.map((item) => ({

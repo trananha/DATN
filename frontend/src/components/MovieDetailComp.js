@@ -1,8 +1,7 @@
 import {React, memo, useState, useCallback, useEffect} from "react";
-import Carousel from "react-multi-carousel"
-import "react-multi-carousel/lib/styles.css";
 import RateModal from "./Modal/Rate";
 import HideModal from "./Modal/Hide";
+import MovieCarousel from "./Movie/MovieCarousel";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/MoviesService";
 import { notification, Tag, Tooltip,Button, Rate, Row, Col, Divider } from "antd";
@@ -16,30 +15,6 @@ function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));
     const navigate = useNavigate();
 
-    const responsive = {
-        lg: {
-            breakpoint: {max: 3000, min: 1024 },
-            items: 4
-        },
-        md: {
-            breakpoint: { max: 1024, min: 768 },
-            items: 3
-        },
-        sm: {
-            breakpoint: { max: 768, min: 576 },
-            items: 2
-        },
-        xs: {
-            breakpoint: { max: 576, min: 380 },
-            items: 2
-        },
-        min: {
-            breakpoint: {max: 380, min: 0},
-            items: 1
-        }
-
-       
-      };
 
     const fakeData= [
         {
@@ -219,7 +194,15 @@ function MovieDetailComp() {
                         <div className="desc-item">
                             <span className="tags">Tags:</span>  
                             { movie.tags?
-                                movie.tags.map((item, key) => <Tag color='#eaaf19' key={key}>{item.tag.name.toUpperCase()}</Tag>)
+                                movie.tags.map((item, key) => 
+                                    <Tag 
+                                        color='#eaaf19' 
+                                        key={key}
+                                        style={{cursor: "pointer"}}
+                                        onClick={() => navigate(routeConstants.GENRE_ROUTE+ `?tag=${item.tag.name}`, {replace: false})}
+                                    >
+                                            {item.tag.name.toUpperCase()}
+                                    </Tag>)
                                 : <></>
                             }
                         </div>
@@ -277,21 +260,10 @@ function MovieDetailComp() {
                     
                 </Col>
             </Row>
-            <div className="trend">
-                <Divider>XU HƯỚNG</Divider>
-                <Carousel
-                    responsive={responsive}
-                >
-                    {
-                        fakeData.map((item, key) =>
-                            <MovieItem 
-                                key={key}
-                                movie={item}
-                            />
-                        )   
-                    }
-                </Carousel>
-            </div>
+            <MovieCarousel
+                type="Phim tương tự"
+                id={id}
+            />
             
 
 

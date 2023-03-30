@@ -13,7 +13,7 @@ function NewsComp() {
         <div className="main-content news">
             <Row gutter={12}>
                 <Col lg={16} md={24} className="list-news">
-                    <div className="name-title">TIN TỨC</div>
+                    <div className="name-title">Tin tức</div>
                     <div className="list-news">
                     {
                         data.map((item, index) => 
@@ -41,7 +41,7 @@ function NewsComp() {
                     </div>
                 </Col>
                 <Col lg={8} md={24} className="newest">
-                    <div className="name-title">MỚI NHẤT</div>      
+                    <div className="name-title">Mới nhất</div>      
                     <div className="list-newest border">
                         {data && data.slice(0, 4).map((item, index) => (
                             <div className="news-item" key={index}>

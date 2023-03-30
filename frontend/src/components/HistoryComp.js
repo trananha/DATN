@@ -45,7 +45,7 @@ function HistoryComp() {
       ]
     return (
         <div className="main-content manage">
-            <div className="name-title">LỊCH SỬ ĐẶT VÉ</div>
+            <div className="name-title">Lịch sử đặt vé</div>
             <Table dataSource={fakeData} columns={columns} />;
             <Bill
                 onClose={handleCloseBill}
