@@ -83,3 +83,6 @@ TIME_CODE_NOT_EXIST = 'Time code not found'
 NEWS_TITLE_IS_EMPTY = "News's title is empty"
 NEWS_CONTENT_IS_EMPTY = "News's content is empty"
 NEWS_AUTHOR_IS_EMPTY = "News's author is empty"
+
+# Category
+TAG_NAME_REQUIRED = "Tag's name is required"
