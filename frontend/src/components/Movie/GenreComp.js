@@ -28,7 +28,7 @@ function GenreComp() {
     return (
         <div className="main-content genre">
             <div className="name-title">
-                THỂ LOẠI
+                Thể loại
             </div>
             
             <Row gutter={12}>

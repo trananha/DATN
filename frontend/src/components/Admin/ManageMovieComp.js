@@ -86,7 +86,7 @@ function ManageMovieComp () {
     return (
         <div className="main-content manage-movie manage">
             <div className="name-title">
-                <span>QUẢN LÝ PHIM</span>
+                <span>Quản lý phim</span>
                 <div className="action">
                     <Search
                         placeholder="Nhập tên phim..."

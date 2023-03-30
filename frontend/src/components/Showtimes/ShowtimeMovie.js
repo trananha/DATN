@@ -51,7 +51,7 @@ function ShowTimeMovie () {
     return (
         <div className="box-shadow showtime-movie-wrapper">
             <div className="name-title">
-                <span>LỊCH CHIẾU</span>
+                <span>Lịch chiếu</span>
                 <div className="filter">
                     <Select
                         defaultValue="Tất cả"

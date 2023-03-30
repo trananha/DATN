@@ -56,7 +56,7 @@ function ManageNewsComp () {
     return (
         <div className="main-content manage">
             <div className="name-title">
-                <span>QUẢN LÝ TIN TỨC</span>
+                <span>Quản lý tin tức</span>
                 <div className="action">
                     <Search
                         placeholder="Nhập tên tiêu đề..."

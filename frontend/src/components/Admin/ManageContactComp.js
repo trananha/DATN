@@ -98,7 +98,7 @@ function ManageContactComp () {
     return (
         <div className="main-content manage">
             <div className="name-title">
-                <span>QUẢN LÝ LIÊN HỆ</span>
+                <span>Quản lý liên hệ</span>
                 <div className="action">
                     <Search
                         placeholder="Nhập tên chủ đề..."

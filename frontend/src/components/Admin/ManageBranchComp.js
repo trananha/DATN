@@ -79,7 +79,7 @@ function ManageBranchComp () {
     return (
         <div className="main-content manage">
             <div className="name-title">
-                <span>QUẢN LÝ CHI NHÁNH</span>
+                <span>Quản lý chi nhánh</span>
                 <div className="action">
                     <Search
                         placeholder="Nhập tên chi nhánh..."

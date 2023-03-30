@@ -55,7 +55,7 @@ function AllMovie({type}) {
             <div className="name-title ">
                 <span>
                     {
-                        type === "publish"? 'PHIM ĐANG CHIẾU': 'PHIM SẮP CHIẾU'
+                        type === "publish"? 'Phim đang chiếu': 'Phim sắp chiếu'
                     }
                 </span>
                 <Search

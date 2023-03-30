@@ -38,7 +38,7 @@ function SchedulingComp() {
     
     return (
         <div className="main-content ">
-            <div className="name-title">LẬP LỊCH CHIẾU</div>
+            <div className="name-title">Lập lịch chiếu</div>
     <Form
                 name="basic"
                 labelCol={{span: 6}}

@@ -64,7 +64,7 @@ function BookTicketComp(props) {
 
     return (
         <div className="main-content book-ticket">
-            <div className="name-title">ĐẶT VÉ</div>
+            <div className="name-title">Đặt vé</div>
             <div className="step-content">
 
                 {(step === 0)? <Step1 

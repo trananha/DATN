@@ -60,7 +60,7 @@ function ManageShowtimeComp () {
     return (
         <div className="main-content manage">
             <div className="name-title">
-                <span>QUẢN LÝ SUẤT CHIẾU</span>
+                <span>Quản lý suất chiếu</span>
                 <div className="action">
                    
                     

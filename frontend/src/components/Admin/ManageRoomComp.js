@@ -75,7 +75,7 @@ function ManageRoomComp () {
     return (
         <div className="main-content manage">
             <div className="name-title">
-                <span>QUẢN LÝ PHÒNG CHIẾU: CHI NHÁNH 1</span>
+                <span>Quản lý phòng chiếu</span>
                 <div className="action">
                     <Search
                         placeholder="Nhập tên phòng chiếu..."
