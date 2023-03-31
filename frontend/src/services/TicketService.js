@@ -61,11 +61,11 @@ export const createOrder = async (data, token) => {
 }
 
 export const getTickets = async (token) => {
-    const url = API_URL + 'ticket/get/';
+    const url = API_URL + 'ticket/list/';
     let res
     
     await fetch(url, {
-        method: 'POST',
+        method: 'GET',
         mode: 'cors',       
         headers: {
             'Authorization': 'Bearer ' + token
@@ -86,3 +86,62 @@ export const getTickets = async (token) => {
         )
     return res;
 }
+
+export const getDetailTicket = async (data, token) => {
+    const url = API_URL + 'ticket/detail/';
+    const stringData = JSON.stringify(data)
+    let res
+    
+    await fetch(url, {
+        method: 'GET',
+        mode: 'cors',  
+        body: stringData,     
+        headers: {
+            'Authorization': 'Bearer ' + token
+        }
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}
+
+export const acceptTicket = async (data, token) => {
+    const url = API_URL + 'ticket/accept/';
+    const stringData = JSON.stringify(data)
+    let res
+    
+    await fetch(url, {
+        method: 'GET',
+        mode: 'cors',  
+        body: stringData,     
+        headers: {
+            'Authorization': 'Bearer ' + token
+        }
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}
+

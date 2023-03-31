@@ -63,10 +63,10 @@ function ManageMovieComp () {
                         setEditMovieVisible(true)
                     }}
                 >Thông tin</span>
-                <span onClick={() => {
+                {/* <span onClick={() => {
                     setNameMovie(movie.name)
                     setDeleteMovieVisible(true)
-                }}>Xoá</span>
+                }}>Xoá</span> */}
             </Space>
         }
     ]

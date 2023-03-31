@@ -35,9 +35,10 @@ function WishlistComp() {
           render: (_, {id, name}) => <NavLink to={routeConstants.MOVIEDETAIL_ROUTE + `?id=${id}`}>{name}</NavLink>,
         },
         {
-          title: 'Ngày công chiếu',
-          dataIndex: 'publish_date',
-          key: 'publish_date',
+          title: 'Thời lượng',
+          dataIndex: 'duration',
+          key: 'duration',
+          render: (_, movie) => <span>{movie.duration || 0} phút</span>
         },
         {
           title: 'Quốc gia',

@@ -5,7 +5,7 @@ import routeConstants from "../../utils/routeConstants";
 import { UserContext } from "../UserProvider";
 import { useNavigate } from "react-router-dom";
 import { getSeats } from "../../services/SeatService";
-import { createOrder } from "../../services/TicketService";
+import { createOrder, createTicket } from "../../services/TicketService";
 function Step3({data, seatChecked}) {
     const [appTransId, setAppTransId] = useState();
     const navigate = useNavigate();
@@ -26,18 +26,31 @@ function Step3({data, seatChecked}) {
             total,
             code: 'zalopayapp',
         }
-        console.log(submit)
-        createOrder(submit, user.token)
-            .then(result => {
-                console.log(result)
-                if (result.isSuccess) {
-                    setAppTransId(result.data.app_trans_id)
-                    window.location.replace(result.data.order_url)
-                }
-                else {
-                    notification.error({message: 'Ghế đã được đặt, vui lòng chọn ghế lại'})
-                }
-            })
+        if (value.payment === "zalopay") {
+            createOrder(submit, user.token)
+                .then(result => {
+                    console.log(result)
+                    if (result.isSuccess) {
+                        setAppTransId(result.data.app_trans_id)
+                        window.location.replace(result.data.order_url)
+                    }
+                    else {
+                        notification.error({message: 'Ghế đã được đặt, vui lòng chọn ghế lại'})
+                    }
+                })
+        } else {
+            const dataSubmit = {
+                showtime_uid: showtime.uid,
+                seat_uid: seatChecked && seatChecked.join(',')
+            }
+            createOrder(dataSubmit, user.token)
+                .then(result => {
+                    console.log(result)
+                    if (result.isSuccess) 
+                        notification.success({message: 'Đặt vé thành công!'})
+                    else notification.error({message: 'Ghế đã được đặt, vui lòng chọn lại'})
+                })
+        }
     }
 
     useEffect(() => {
@@ -122,6 +135,9 @@ function Step3({data, seatChecked}) {
                             <Radio.Group>
                                 <Radio value="zalopay">
                                     <img src="/Zalopay-ngang.png" alt="zalopay"/>
+                                </Radio>
+                                <Radio value="cash">
+                                    Thanh toán trực tiếp
                                 </Radio>
                             </Radio.Group>
                         </Form.Item>
