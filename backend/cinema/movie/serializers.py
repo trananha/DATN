@@ -73,7 +73,6 @@ class MovieUserSerializer(serializers.ModelSerializer):
             'saved',
             'hidden',
             'point',
-            'recommend',
         )
 
         read_only_fields = fields

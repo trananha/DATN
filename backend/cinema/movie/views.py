@@ -5,6 +5,8 @@ from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 from django.core.files.storage import FileSystemStorage
 import numpy as np
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 from utils.filtering import CollaborativeFiltering
 from utils.api_decorator import json_response
@@ -419,49 +421,30 @@ def get_recommend_movies(request):
 
     validate_user(user=user)
 
-    if user.is_authenticated:
-        data = MovieUser.objects.all().values_list(
-            'user_id',
-            'movie_id',
-            'point'
-        )
+    recommend_id = user.recommend
+    movies_id = recommend_id.split(' ')
 
-        list_data = list(data)
+    data = []
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id__in=movies_id
+    )
 
-        Y_data = np.array(list_data)
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
 
-        rs = CollaborativeFiltering(Y_data, k=2, uuCF=0)
-        rs.fit()
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
 
-        movies_id = rs.get_recommend_movies(user_id=user.id)
-
-        data = []
-        for id in movies_id:
-            movie = Movie.objects.get(id=id)
-
-            movie_data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            movie_tags = MovieCategory.objects.filter(
-                movie=movie,
-            )
-
-            movie_data['tags'] = []
-            for movie_tag in movie_tags:
-                tag = movie_tag.tag
-
-                movie_data['tags'].append(
-                    CategorySerializer(
-                        instance=tag,
-                        many=False,
-                    ).data
-                )
-
-            data.append(movie_data)
-
-        return data
+    return data
 
 
 @api_view(['POST'])

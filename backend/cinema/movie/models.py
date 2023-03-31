@@ -214,11 +214,6 @@ class MovieUser(models.Model):
         blank=True,
     )
 
-    recommend = models.TextField(
-        null=True,
-        blank=True,
-    )
-
     created_at = models.DateTimeField(
         auto_now_add=True,
     )
