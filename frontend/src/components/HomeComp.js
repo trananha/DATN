@@ -1,35 +1,12 @@
-import {React, memo} from "react";
-import Carousel from "react-multi-carousel"
-import "react-multi-carousel/lib/styles.css";
-import { Divider} from 'antd';
+import {React, memo, useContext} from "react";
 import MovieItem from "./Movie/MovieItem";
 import Slider from "./Slider";
+import MovieCarousel from "./Movie/MovieCarousel";
+import { UserContext } from "./UserProvider";
 
 function HomeComp() {
-    const responsive = {
-        lg: {
-            breakpoint: {max: 3000, min: 1024 },
-            items: 4
-        },
-        md: {
-            breakpoint: { max: 1024, min: 768 },
-            items: 3
-        },
-        sm: {
-            breakpoint: { max: 768, min: 576 },
-            items: 2
-        },
-        xs: {
-            breakpoint: { max: 576, min: 380 },
-            items: 2
-        },
-        min: {
-            breakpoint: {max: 380, min: 0},
-            items: 1
-        }
-
-       
-      };
+    const {user} = useContext(UserContext)
+   
 
     const fakeData= [
         {
@@ -86,37 +63,21 @@ function HomeComp() {
     return (
         <div className="main-content home">
             <Slider/>
-            <div className="trend">
-                <Divider>Xu hướng</Divider>
-                <Carousel
-                    responsive={responsive}
-                >
-                    {
-                        fakeData.map((item, key) =>
-                            <MovieItem 
-                                movie={item}
-                                key={key}
-                            />
-                        )   
-                    }
-                </Carousel>
-            </div>
-            <div className="recommend">
-                <Divider>DÀNH CHO BẠN</Divider>
-                <Carousel
-                    responsive={responsive}
+            {
+                user && user.token?
+                <MovieCarousel
+                    type="Dành cho bạn"
+                />: <></>
+               
 
-                >
-                    {
-                        fakeData.map((item, key) =>
-                            <MovieItem 
-                                key={key}
-                                movie={item}
-                            />
-                        )   
-                    }
-                </Carousel>
-            </div>
+            }
+            <MovieCarousel
+                type="Xu hướng"
+            />
+            <MovieCarousel
+                type="Được xếp hạng cao nhất"
+            />
+           
         </div>
     )
 }

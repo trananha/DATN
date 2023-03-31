@@ -1,14 +1,15 @@
-import React, {memo, useState, useContext} from "react";
+import React, {memo, useState, useContext, useEffect} from "react";
 import { Radio, Input, Button, Row, Col, Form, notification} from "antd";
 import Bill from "./Bill";
 import routeConstants from "../../utils/routeConstants";
 import { UserContext } from "../UserProvider";
 import { useNavigate } from "react-router-dom";
-import { canCelUser } from "../../services/SeatService";
+import { getSeats } from "../../services/SeatService";
 import { createOrder } from "../../services/TicketService";
 function Step3({data, seatChecked}) {
     const [appTransId, setAppTransId] = useState();
     const navigate = useNavigate();
+    const [seats, setSeats] = useState([]);
     const {user} = useContext(UserContext);
     const showtime = data.showtime;
     const total = seatChecked.length* 70000;
@@ -38,6 +39,22 @@ function Step3({data, seatChecked}) {
                 }
             })
     }
+
+    useEffect(() => {
+        
+        const data = {
+            showtime_uid: showtime.uid,
+            seats_uid: seatChecked && seatChecked.join(',')
+        }
+        getSeats(data)
+            .then(result => {
+                if (result.isSuccess) {
+                    setSeats(result.data)
+                }
+            })
+    }, [])
+
+
     return (
             <Row gutter={12} className="step-3">
                 <Col md={12} sm={24} className="info">
@@ -134,6 +151,7 @@ function Step3({data, seatChecked}) {
                 <Col md={12} sm={24} className="info-showtime">
                     <Bill
                         showtime={showtime}
+                        seats={seats}
                     />
                 </Col>
             </Row>

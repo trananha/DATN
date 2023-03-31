@@ -3,7 +3,7 @@ import {Row, Col} from "antd"
 
 
 
-function Bill({showtime}) {
+function Bill({showtime, seats}) {
     const movie = showtime.movie;
     const link = movie && movie.attachment && movie.attachment.file_path
 
@@ -32,7 +32,7 @@ function Bill({showtime}) {
                         <span>Suất chiếu</span>
                         <h4>{showtime.show_time || ""} - {showtime.date}</h4>
                     </div>
-                    {/* <div className="list-seats">
+                    <div className="list-seats">
                         <div className="seats">
                             {seats.map((item, index) => 
                                     <div className="content-item seat" key={index}>
@@ -43,10 +43,10 @@ function Bill({showtime}) {
 
                         </div>
 
-                    </div> */}
+                    </div>
                     <div className="content-item total">
                         <span>Tổng</span>
-                        <h4>160 000đ</h4>
+                        <h4>{(seats && seats.length * 60000 ) || 0} đ</h4>
                     </div>
                 </div>
             </Col>

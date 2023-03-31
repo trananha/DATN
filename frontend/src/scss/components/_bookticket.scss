@@ -2,16 +2,8 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    .name-title {
-        text-transform: uppercase;
-    }
     .step-content {
         flex: 1;
-        margin-top: 24px;
-        //overflow: scroll;
-        
-
-
         .step-1 {
             display: flex;
             img {

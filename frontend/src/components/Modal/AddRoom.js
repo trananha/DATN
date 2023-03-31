@@ -1,20 +1,24 @@
 import React, {memo} from "react";
 import { Button, Form, Input, Modal, InputNumber, notification} from 'antd';
 import { create_room } from "../../services/RoomService";
-function AddRoom({isModalVisible, onClose, idBranch}) {
+function AddRoom({isModalVisible, onClose, idBranch, type, room}) {
+    console.log(room)
     const onFinish = (values) => {
         const submitValues = {
             ...values,
             branch_id: idBranch
         }
         console.log(submitValues)
-        create_room(submitValues)
-            .then(result => {
-                if (result.isSuccess) {
-                    notification.success({message: "Thêm phòng chiếu thành công"})
-                    onClose();
-                }
-            })
+        if (type==="add") {
+            create_room(submitValues)
+                .then(result => {
+                    if (result.isSuccess) {
+                        notification.success({message: "Thêm phòng chiếu thành công"})
+                        onClose();
+                    }
+                })
+
+        }
     }
     return (
         <Modal
@@ -23,13 +27,15 @@ function AddRoom({isModalVisible, onClose, idBranch}) {
             open={isModalVisible}
             onCancel={onClose}
             width={600}
-            title="Thêm phòng chiếu"
+            title={(type === "add")? "Thêm phòng chiếu": "Thông tin phòng chiếu"}
             footer={null}
         >
            <Form
                 labelCol={{span: 6}}
                 className="form-add-Room"
                 onFinish={onFinish}
+                initialValues={room}
+
            >
                 <Form.Item
                     label="Tên phòng chiếu"

@@ -1,15 +1,13 @@
 import {React, memo, useState, useCallback, useEffect} from "react";
 import RateModal from "./Modal/Rate";
-import HideModal from "./Modal/Hide";
 import MovieCarousel from "./Movie/MovieCarousel";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/MoviesService";
-import { notification, Tag, Tooltip,Button, Rate, Row, Col, Divider } from "antd";
+import { notification, Tag, Tooltip,Button, Rate, Row, Col } from "antd";
 import { save, hide } from "../services/ActionMovieService";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
-import MovieItem from "./Movie/MovieItem";
-import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
+import { HeartFilled, HeartOutlined} from "@ant-design/icons";
 
 function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));
@@ -69,23 +67,7 @@ function MovieDetailComp() {
             message: 'Vui lòng đăng nhập để lưu phim',
         })
     }
-    const handleHide = () => {
-        if (token) {
-            if (movie.hidden) {
-                hide(id)
-                    .then(result => {
-                        if (result.isSuccess) setMovie(result.data)
-                        else notification.error({
-                            message: 'Bỏ ẩn phim thất bại'
-                        })
-                    })
-            }
-            else setHideModalVisible(true)
-        }
-        else notification.warning({
-            message: 'Vui lòng đăng nhập để ẩn phim',
-        })
-    }
+    
 
     const handleRate = () => {
         if (token) setIsRateModalVisible(true);
@@ -124,15 +106,8 @@ function MovieDetailComp() {
                     className="poster">
                     <img src={(movie && movie.attachment && `${movie.attachment.file_path}`) || "/poster.jpg"} alt="pic" className="box-shadow"/>
                     <div className="action">
-                        <Tooltip title="Lưu phim vào danh sách quan tâm">
-                            <div 
-                                onClick={handleSave}
-                            >
-                                {movie.saved? <HeartFilled/> : <HeartOutlined/>}
-                            </div>
-
-                        </Tooltip>
-                        <Tooltip title="Ẩn phim">
+                        
+                        {/* <Tooltip title="Ẩn phim">
                             <div 
                                 className="hide-movie"
                                 onClick={handleHide}
@@ -140,13 +115,8 @@ function MovieDetailComp() {
                                 {movie.hidden? <EyeInvisibleOutlined/> : <EyeOutlined/>}
                             </div>
 
-                        </Tooltip>
-                        <HideModal
-                            onClose={handleHideClose}
-                            isModalVisible={isHideModalVisible}
-                            id={id}
-                            setMovie={setMovie}
-                        />
+                        </Tooltip> */}
+                     
                     </div>
                 </Col>
                 
@@ -160,8 +130,19 @@ function MovieDetailComp() {
                     
                     <div className="detail">
                         <div className="title">
-                            <div className="name">
-                                {movie.name || "No data"}
+                            <div className="title-header">
+                                <div className="name">
+                                    {movie.name || "No data"}
+                                </div>
+                                <Tooltip title="Lưu phim vào danh sách quan tâm">
+                                    <div className="save"
+                                        onClick={handleSave}
+                                    >
+                                        {movie.saved? <HeartFilled style={{color: '#Fa7de3'}}/> : <HeartOutlined/>}
+                                    </div>
+
+                                </Tooltip>
+
                             </div>
                             <div className="sub-title">
                                 <span className="country">{movie.country || ""}</span>

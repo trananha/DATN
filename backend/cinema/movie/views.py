@@ -631,7 +631,7 @@ def get_recommend_movies(request):
 
             movie_data['tags'] = []
             for movie_tag in movie_tags:
-                tag = movie_tag.category
+                tag = movie_tag.tag
 
                 movie_data['tags'].append(
                     CategorySerializer(

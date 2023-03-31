@@ -27,23 +27,14 @@ function AllMovie({type}) {
 
 
     const handleGetMovies = () => {
-        if (type === "publish") {
-            getPublishedMovies()
-                .then(result => {
-                    console.log(result)
-                    if (result.isSuccess) {
-                        setData(result.data);
-                    }
-                })
-        } else {
-            getUpComingMovies()
-                .then(result => {
-                    console.log(result)
-                    if (result.isSuccess) {
-                        setData(result.data);
-                    }
-                })
-        }
+        const is_published = (type==="publish")? "true": "false"
+        getPublishedMovies(is_published)
+        .then(result => {
+            console.log(result)
+            if (result.isSuccess) {
+                setData(result.data);
+            }
+        })
     }
     useEffect(() =>{
         handleGetMovies();

@@ -33,7 +33,7 @@ function SchedulingComp() {
                 if (result.isSuccess) setMovies(result.data);
             })
     }, [])
-    
+    console.log(movies)
    
     
     return (
@@ -84,7 +84,7 @@ function SchedulingComp() {
                     name="movies"
                 >
                     <Select
-                        options={movies.map(item => ({
+                        options={movies.filter(item => item.num_save > 50).map(item => ({
                             value: item.id,
                             label: item.name
                         }))}

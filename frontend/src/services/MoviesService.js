@@ -30,39 +30,13 @@ export const getAllMovies = async () => {
 }
 
 
-export const getPublishedMovies = async () => {
+export const getPublishedMovies = async (is_published) => {
     const url = API_URL + 'movies/publish/';
     const token = JSON.parse(localStorage.getItem("token"));
     let result;
-    const header = (token)? {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + token
-    }: {
-        'Content-Type': 'application/json',
-    }
-   
-    await fetch(url, {
-        mode: 'cors',
-        method: 'GET',
-        headers: header
+    const data = JSON.stringify({
+        is_published
     })
-        .then(res => {
-            return res.json();
-        })
-        .then(res => {
-            result = getResponse(res, res.error);
-        })
-        .catch(error => {
-            result = getResponse(null, error);
-        });
-    return result; 
-    
-}
-
-export const getUpComingMovies = async () => {
-    const url = API_URL + 'movies/upcoming/';
-    const token = JSON.parse(localStorage.getItem("token"));
-    let result;
     const header = (token)? {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + token
@@ -72,8 +46,9 @@ export const getUpComingMovies = async () => {
    
     await fetch(url, {
         mode: 'cors',
-        method: 'GET',
-        headers: header
+        method: 'POST',
+        headers: header,
+        body: data
     })
         .then(res => {
             return res.json();
@@ -124,6 +99,38 @@ export const getMoviesSimilar = async (id, token) => {
     const url = API_URL + 'movies/similar/';
     const data = JSON.stringify({
         movie_id: id
+    })
+    let result;
+    const header = (token)? {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+    }: {
+        'Content-Type': 'application/json',
+    }
+   
+    await fetch(url, {
+        mode: 'cors',
+        method: 'POST',
+        headers: header,
+        body: data
+    })
+        .then(res => {
+            return res.json();
+        })
+        .then(res => {
+            result = getResponse(res, res.error);
+        })
+        .catch(error => {
+            result = getResponse(null, error);
+        });
+    return result; 
+    
+}
+
+export const getSortedMovies = async (sort_by, token) => {
+    const url = API_URL + 'movies/sorted/';
+    const data = JSON.stringify({
+        sort_by
     })
     let result;
     const header = (token)? {

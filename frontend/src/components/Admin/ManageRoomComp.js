@@ -1,7 +1,8 @@
-import React, {memo, useState, useCallback} from "react";
+import React, {memo, useState, useCallback, useEffect} from "react";
 import {Table, Button, Space, Input} from "antd";
 import DeleteRoom from "../Modal/DeleteRoom";
 import AddRoom from "../Modal/AddRoom";
+import { getRooms } from "../../services/RoomService";
 import { useLocation } from "react-router-dom";
 const {Search} = Input
 
@@ -10,6 +11,10 @@ function ManageRoomComp () {
     const idBranch = useLocation().search;
     const id = new URLSearchParams(idBranch).get("id_branch");
 
+    
+    const [data, setData] = useState([]);
+    const [keyword, setKeyword] = useState('');
+    const [room, setRoom] = useState({})
 
     const [addRoomVisible, setAddRoomVisible] = useState(false);
     const [nameRoom, setNameRoom] = useState('');
@@ -17,12 +22,20 @@ function ManageRoomComp () {
         setAddRoomVisible(false);
     }, [])
 
+
+    const [editRoomVisible, setEditRoomVisible] = useState(false);
+    const handleCloseEditRoom = useCallback(() => {
+        setEditRoomVisible(false);
+    }, [])
+
     const [deleteRoomVisible, setDeleteRoomVisible] = useState(false);
     const handleCloseDeleteRoom = useCallback(() => {
         setDeleteRoomVisible(false);
     }, [])
 
-
+    const setKey = text => {
+        return text.id
+    }
     const columns = [
         {
             title: 'Tên phòng chiếu',
@@ -33,45 +46,42 @@ function ManageRoomComp () {
             title: 'Số ghế',
             dataIndex: 'seat',
             key: 'seat',
-        },
-        {
-            title: 'Tình trạng',
-            dataIndex: 'status',
-            key: 'status',
+            render: (_, room) => <span>{room.num_column * room.num_row}</span>
         },
         {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',
-            render: (_, Room) => <Space size="middle">
-                <span>Thông tin</span>
-                <span onClick={() => {
-                    setNameRoom(Room.name)
+            render: (_, room) => <Space size="middle">
+                <span
+                    onClick={() => {
+                        setEditRoomVisible(true);
+                        setRoom(room)
+                    }}
+                >Thông tin</span>
+                {/* <span onClick={() => {
+                    setNameRoom(room.name)
                     setDeleteRoomVisible(true)
-                }}>Xoá</span>
+                }}>Xoá</span> */}
             </Space>
         }
     ]
-    const fakeData = [
-        {
-            key: '1',
-            name: 'Phòng chiếu 1',
-            seat: '100',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '2',
-            name: 'Phòng chiếu 1',
-            seat: '100',
-            status: 'Đang hoạt động',
-        },
-        {
-            key: '3',
-            name: 'Phòng chiếu 1',
-            seat: '100',
-            status: 'Đang hoạt động',
-        },
-    ]
+    
+
+    const getAllRooms = useCallback(() => {
+        getRooms(id)
+            .then(result => {
+                if (result.isSuccess) {
+                    setData(result.data)
+                }
+            })
+    }, [])
+
+    useEffect(() => {
+        getAllRooms();
+    }, [])
+
+
     return (
         <div className="main-content manage">
             <div className="name-title">
@@ -82,6 +92,8 @@ function ManageRoomComp () {
                         allowClear
                         enterButton="Tìm kiếm"
                         style={{width: '240px'}}
+                        onSearch={word => setKeyword(word)}
+                        onPressEnter={e => setKeyword(e.target.value)}
                     />
                     <Button 
                         type="primary"
@@ -92,6 +104,15 @@ function ManageRoomComp () {
                         onClose={handleCloseAddRoom}
                         isModalVisible={addRoomVisible}
                         idBranch={id}
+                        type="add"
+                    />
+                    <AddRoom
+                        onClose={handleCloseEditRoom}
+                        isModalVisible={editRoomVisible}
+                        idBranch={id}
+                        type="edit"
+                        room={room}
+                        
                     />
                     
                 </div>
@@ -99,8 +120,9 @@ function ManageRoomComp () {
             
             <Table
                 columns={columns}
-                dataSource={fakeData}
+                dataSource={data.filter(item => item.name.includes(keyword))}
                 clasName="table"
+                rowKey={setKey}
             />
             <DeleteRoom
                 onClose={handleCloseDeleteRoom}

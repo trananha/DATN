@@ -58,6 +58,19 @@
                 }
             }
             .title {
+                .title-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    .save {
+                        display: flex;
+                        justify-content: center;
+                        background-color: $color--primary;
+                        border-radius: 50%;
+                        padding: 8px;
+                        font-size: 20px;
+                    }
+                }
                 .name {
 
                     text-transform: uppercase;

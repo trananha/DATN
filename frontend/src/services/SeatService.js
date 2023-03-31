@@ -1,9 +1,7 @@
 import {API_URL, getResponse} from './utils'
 export const getSeats = async (data) => {
     const url = API_URL + 'seat/get_from_showtime/';
-    const stringData = JSON.stringify({
-        showtime_uid: data
-    })
+    const stringData = JSON.stringify(data)
     let res
     
     await fetch(url, {

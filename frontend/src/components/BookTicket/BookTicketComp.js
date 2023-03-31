@@ -5,7 +5,7 @@ import Step3 from "./Step3";
 import { Steps, Button, notification } from "antd";
 import { useLocation } from "react-router-dom";
 import { getShowtimesOfAMovie } from "../../services/ShowtimeService";
-import { addUser} from "../../services/SeatService";
+import { addUser, canCelUser} from "../../services/SeatService";
 import { getDetailMovie } from "../../services/MoviesService";
 import { UserContext } from "../UserProvider";
 import { useNavigate } from "react-router-dom";
@@ -22,9 +22,11 @@ function BookTicketComp(props) {
     const [seatChecked, setSeatChecked] = useState([]);
     const [step, setStep] = useState(0);
 
-    const next = useCallback(() => {
-        setStep(step + 1)
-    }, [setStep, step])
+    const next = () => {
+        console.log(seatChecked)
+        if (seatChecked && seatChecked.length == 0) notification.warning({message: 'Vui lòng chọn ghế'})
+        else setStep(step + 1)
+    }
 
     const prev = useCallback(() => {
         setStep(step - 1)
@@ -47,7 +49,7 @@ function BookTicketComp(props) {
             date: date,
             showtime,
         })
-        next();
+        setStep(step + 1)
     }, [])
 
     // const handleSaveSeat = () => {
@@ -70,7 +72,6 @@ function BookTicketComp(props) {
                 {(step === 0)? <Step1 
                     data={data}
                     chooseShowtime={handleChooseShowtime}
-                    next={next}
                     movie={movie}
                 />
                 :(step === 1)? <Step2 

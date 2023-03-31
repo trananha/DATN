@@ -26,7 +26,10 @@ function Step2({data, seatChecked, setSeatChecked}) {
    
 
     useEffect(() => {
-        getSeats(showtime.uid)
+        const data = {
+            showtime_uid: showtime.uid
+        }
+        getSeats(data)
             .then(result => {
                 console.log(result)
                 setSeats(result.data);
@@ -108,7 +111,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
                                         .map((item, index) => 
                                             <div className="content-item seat" key={index}>
                                                 <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                                <h4>70 000đ</h4>
+                                                <h4>60 000đ</h4>
                                             </div>)    
                                     }
 
@@ -117,7 +120,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
                             </div>
                             <div className="content-item total">
                                 <span>Tổng</span>
-                                <h4>160 000đ</h4>
+                                <h4>{seatChecked.length * 60000}</h4>
                             </div>
                         </div>
 

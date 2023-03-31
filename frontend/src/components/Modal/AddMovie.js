@@ -1,39 +1,41 @@
 import React, {memo, useEffect, useState} from "react";
 import tags from "../../utils/tags";
-import { Button, Form, Input, Modal, InputNumber, Select, notification} from 'antd';
-import { addMovie} from "../../services/MoviesService";
+import { Button, Form, Input, Modal, InputNumber, Select, Switch, notification} from 'antd';
+import { addMovie, editMovie} from "../../services/MoviesService";
 import AddImage from "./AddImage";
 
 function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
-    const [movie, setMovie] = useState({})
     const [attachment, setAttachment] = useState([])
-    useEffect(() => {
-        if (movieData) {
-            console.log(movieData)
-            setMovie({
-                ...movieData,
-                tags: movieData.tags.map((item, index) => ({
-                    label: item.name,
-                    value: item,
-                    key: index
-                }))
-            })
-        }
-    }, [])
-
-  
+   
+    console.log(movieData)
     const onFinish = (data) => {
-        const dataString = {
-            ...data,
-            tags: data.tags && data.tags.join(','),
-            file: attachment
+        console.log(data)
+        if (type === "add") {
+            const dataString = {
+                ...data,
+                tags: data.tags && data.tags.join(','),
+                file: attachment
+            }
+            addMovie(dataString)
+                .then(result => {
+                    console.log(result.data)
+                    if (result.isSuccess) notification.success({message:"Thêm phim thành công"});
+                    getMovies();
+                })
         }
-        addMovie(dataString)
-            .then(result => {
-                console.log(result.data)
-                if (result.isSuccess) notification.success({message:"Thêm phim thành công"});
-                getMovies();
-            })
+        else {
+            const dataString = {
+                ...data,
+                tags: data.tags && data.tags.join(',')
+            }
+            console.log(dataString)
+            // editMovie(dataString)
+            //     .then(result => {
+            //         console.log(result.data)
+            //         if (result.isSuccess) notification.success({message:"Cập nhật thông tin phim thành công"});
+            //         getMovies();
+            //     })
+        }
     }
     return (
         <Modal
@@ -55,7 +57,7 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                 onFinish={onFinish}
                 initialValues={movieData && ({
                     ...movieData,
-                    tags: movieData.tags.map((item) => item.tag.name)
+                    tags: movieData.tags.map((item) => item.tag.name),
                 })}
            >
                 <Form.Item
@@ -85,12 +87,14 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                     <Input placeholder="Nhập tên hãng sản xuất"/>
                 </Form.Item>
 
-                {/* <Form.Item
-                    label="Diễn viên"
-                    name="actors"
+                <Form.Item
+                    label="Ngừng công chiếu"
+                    name="deleted"
+                    valuePropName="checked"
                 >
-                    <Input placeholder="Nhập tên diễn viên"/>
-                </Form.Item> */}
+                    <Switch 
+                    />
+                </Form.Item>
 
                 <Form.Item
                     label="Đạo diễn"
