@@ -1,5 +1,5 @@
 import React, {memo, useContext, useEffect, useState} from "react"
-import {Row, Col, Select, Tag} from "antd";
+import {Row, Col, Select, Menu} from "antd";
 import tags from "../../utils/tags";
 import { useLocation } from "react-router-dom";
 import { getMoviesByTag } from "../../services/MoviesService";
@@ -36,12 +36,14 @@ function GenreComp() {
                     <Select
                         defaultValue={tag? tag: tags[0]}
                         className="select"
+                        size="large"
                         onChange={value => getMovies(value)}
                         options={tags.map((item) => ({
                             value: item,
                             label: item
                         }))}
                     />
+                   
                 </Col>
                 <Col sm={18} xs={24} className="list-movies">
                     {

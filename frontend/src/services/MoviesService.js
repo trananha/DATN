@@ -295,8 +295,10 @@ export const addPicture = async (data) => {
     return res;
   };
   
-  export const editMovie = async (data, token) => {
+  export const editMovie = async (data) => {
     const url = API_URL + 'movies/edit/';
+    
+    const token = JSON.parse(localStorage.getItem("token"));
     const formData = new FormData();
     let res
     for (const value in data) {

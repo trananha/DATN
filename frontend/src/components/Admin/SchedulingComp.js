@@ -3,6 +3,7 @@ import { Button, Form, Input, Select, notification, DatePicker} from 'antd';
 import { getAllMovies } from "../../services/MoviesService";
 import { createShowtimes } from "../../services/ShowtimeService";
 import { UserContext } from "../UserProvider";
+import dayjs from 'dayjs';
 function SchedulingComp() {
     const {user} = useContext(UserContext);
     const token = user.token;
@@ -10,9 +11,15 @@ function SchedulingComp() {
     const [movies, setMovies] = useState([]);
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [startDayjs, setStartDayjs] = useState();
+    console.log(startDayjs)
 
-    
-
+    const disabledDateStart = current => {
+        return current && current < dayjs().endOf('day');
+    }
+    const disabledDateEnd = current => {
+        return current && current < dayjs().endOf('day');
+    }
     const handleScheduling = (data) => {
         const date = [startDate, endDate]
         
@@ -57,7 +64,10 @@ function SchedulingComp() {
                 >
                     <DatePicker
                         format="DD-MM-YYYY"
-                        onChange={(date, dateString) => setStartDate(dateString)}
+                        disabledDate={disabledDateStart}
+                        onChange={(date, dateString) => {
+                            setStartDate(dateString);
+                        }}
                     />
                     
                 </Form.Item>
@@ -72,6 +82,7 @@ function SchedulingComp() {
                 >
                     <DatePicker
                         format="DD-MM-YYYY"
+                        disabledDate={disabledDateEnd}
                         onChange={(date, dateString) => setEndDate(dateString)}
                     />
                     

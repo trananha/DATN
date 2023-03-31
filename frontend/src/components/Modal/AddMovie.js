@@ -25,16 +25,17 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
         }
         else {
             const dataString = {
+                movie_id: movieData.id,
                 ...data,
                 tags: data.tags && data.tags.join(',')
             }
             console.log(dataString)
-            // editMovie(dataString)
-            //     .then(result => {
-            //         console.log(result.data)
-            //         if (result.isSuccess) notification.success({message:"Cập nhật thông tin phim thành công"});
-            //         getMovies();
-            //     })
+            editMovie(dataString)
+                .then(result => {
+                    console.log(result.data)
+                    if (result.isSuccess) notification.success({message:"Cập nhật thông tin phim thành công"});
+                    getMovies();
+                })
         }
     }
     return (
@@ -86,15 +87,18 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                 >
                     <Input placeholder="Nhập tên hãng sản xuất"/>
                 </Form.Item>
-
-                <Form.Item
-                    label="Ngừng công chiếu"
-                    name="deleted"
-                    valuePropName="checked"
-                >
-                    <Switch 
-                    />
-                </Form.Item>
+                {
+                    (type==="edit")?
+                    <Form.Item
+                        label="Ngừng công chiếu"
+                        name="deleted"
+                        valuePropName="checked"
+                    >
+                        <Switch 
+                        />
+                    </Form.Item>
+                    : <></>
+                }
 
                 <Form.Item
                     label="Đạo diễn"
