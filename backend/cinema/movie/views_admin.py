@@ -1,22 +1,18 @@
 import datetime
-from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 from django.core.files.storage import FileSystemStorage
-import numpy as np
 
-from utils.filtering import CollaborativeFiltering
 from utils.api_decorator import json_response
 from utils.messages import *
 from utils.format_output import *
 from utils.validate_input import validate_user
-from category.serializers import CategorySerializer
 from category.models import Category
 from attachment.models import Attachment
 
 from .models import Movie, MovieUser, MovieCategory
-from .serializers import MovieSerializer, MovieUserSerializer
+from .serializers import MovieSerializer
 
 
 def detail_movie(data, user):

@@ -25,18 +25,26 @@ class Ticket(models.Model):
         blank=False,
     )
 
-    seat = models.ForeignKey(
-        to=Seat,
-        on_delete=models.CASCADE,
-        to_field='uid',
-        related_name='ticket_fk_seat',
-        db_column='seat_uid',
-        db_constraint=False,
-        null=True,
-        blank=True,
+    movie_name = models.CharField(
+        max_length=255,
+        blank=False,
+        null=False,
+    )
+
+    seat = models.TextField(
+        max_length=500,
+        null=False,
+        blank=False,
+    )
+
+    paid = models.BooleanField(
+        default=False,
+        null=False,
+        blank=False,
     )
 
     created_at = models.DateTimeField(
+        auto_now=False,
         auto_now_add=True,
         null=False,
         blank=False,

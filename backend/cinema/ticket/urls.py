@@ -7,5 +7,6 @@ urlpatterns = [
     path('create/', views.create_ticket),
     path('create_order_zalopay/', views.create_order_zalopay),
     path('payment_method_zalopay/', views.get_payment_method_zalopay),
-    path('get/', views.get_tickets),
+    path('list/', views.get_tickets),
+    path('detail/', views.get_ticket_detail),
 ]
