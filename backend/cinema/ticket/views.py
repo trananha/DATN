@@ -244,3 +244,23 @@ def accept_ticket_payment(request):
     ).data
 
     return data
+
+
+@api_view(['GET'])
+@json_response
+def get_tickets_not_accepted(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    tickets = Ticket.objects.filter(
+        paid=False,
+    )
+
+    return TicketSerializer(
+        instance=tickets,
+        many=True,
+    ).data

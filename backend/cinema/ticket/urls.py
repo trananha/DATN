@@ -10,4 +10,5 @@ urlpatterns = [
     path('list/', views.get_tickets),
     path('detail/', views.get_ticket_detail),
     path('accept/', views.accept_ticket_payment),
+    path('not_accept/', views.get_tickets_not_accepted),
 ]
