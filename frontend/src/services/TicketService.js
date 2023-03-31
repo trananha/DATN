@@ -68,6 +68,7 @@ export const getTickets = async (token) => {
         method: 'GET',
         mode: 'cors',       
         headers: {
+            'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + token
         }
     })
@@ -93,10 +94,11 @@ export const getDetailTicket = async (data, token) => {
     let res
     
     await fetch(url, {
-        method: 'GET',
+        method: 'POST',
         mode: 'cors',  
         body: stringData,     
         headers: {
+            'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + token
         }
     })
@@ -122,10 +124,11 @@ export const acceptTicket = async (data, token) => {
     let res
     
     await fetch(url, {
-        method: 'GET',
+        method: 'POST',
         mode: 'cors',  
         body: stringData,     
         headers: {
+            'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + token
         }
     })
@@ -145,3 +148,31 @@ export const acceptTicket = async (data, token) => {
     return res;
 }
 
+export const getNotAcceptTicket = async (token) => {
+
+    const url = API_URL + 'ticket/not_accept/';
+    let res
+    
+    await fetch(url, {
+        method: 'GET',
+        mode: 'cors',    
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        }
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}

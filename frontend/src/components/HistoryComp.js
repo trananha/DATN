@@ -4,10 +4,11 @@ import Bill from "./Modal/Bill";
 import { UserContext } from "./UserProvider";
 import { getTickets } from "../services/TicketService";
 function HistoryComp() {
-    const {user} = useContext(UserContext)
+    const {user} = useContext(UserContext);
+    const [data, setData] = useState([]);
 
     const [billVisible, setBillVisible] = useState(false);
-    const [nameBill, setNameBill] = useState('');
+    const [uidTicket, setUidTicket] = useState('');
     const handleCloseBill = useCallback(() => {
         setBillVisible(false);
     }, [])
@@ -20,25 +21,36 @@ function HistoryComp() {
           movie: 'Movie Conan 6'
         },
       ];
-      
+    const setKey = text => {
+      return text.uid
+    }
     const columns = [
       {
-        title: 'Đơn đặt vé',
-        dataIndex: 'id',
-        key: 'id',
+        title: 'Ngày đặt vé',
+        dataIndex: 'created_at',
+        key: 'created_at',
       },
       {
         title: 'Phim',
-        dataIndex: 'movie',
-        key: 'movie',
+        dataIndex: 'movie_name',
+        key: 'movie_name',
+      },
+      {
+        title: 'Tình trạng',
+        dataIndex: 'paid',
+        key: 'paid',
+        render: (_, ticket) => <span>{ticket.paid? "Đã thanh toán": "Chưa thanh toán"}</span>
       },
       {
         title: 'Hành động',
         dataIndex: 'action',
         key: 'action',
-        render: () => 
+        render: (_, ticket) => 
           <Space size="middle">
-              <span onClick={() => setBillVisible(true)}>Xem hoá đơn</span>
+              <span onClick={() => {
+                setUidTicket(ticket.uid)
+                setBillVisible(true)
+              }}>Xem hoá đơn</span>
               <span>Xoá</span>
           </Space>
       }
@@ -48,16 +60,23 @@ function HistoryComp() {
     useEffect(() => {
       getTickets(user.token)
         .then(result => {
-          console.log(result);
+          if (result.isSuccess) setData(result.data)
         })
     }, [])
+    console.log(data)
     return (
         <div className="main-content manage">
             <div className="name-title">Lịch sử đặt vé</div>
-            <Table dataSource={fakeData} columns={columns} />;
+            <Table 
+              dataSource={data} 
+              columns={columns} 
+              rowKey={setKey}
+            />;
             <Bill
                 onClose={handleCloseBill}
                 isModalVisible={billVisible}
+                uid={uidTicket}
+                token={user.token}
             />
         </div>
     )

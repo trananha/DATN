@@ -21,6 +21,7 @@ import Scheduling from './views/Admin/Scheduling';
 import { UserContext } from './components/UserProvider';
 import ManageShowtime from './views/Admin/ManageShowtime';
 import ManageNews from './views/Admin/ManageNews';
+import ManageTicket from './views/Admin/ManageTicket';
 import Genre from './views/Genre';
 
 
@@ -50,6 +51,7 @@ function App() {
         <Route path={routeConstants.ADMIN_SCHEDULING_ROUTE} element={user.admin? <Scheduling/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={user.admin? <ManageShowtime/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_NEWS_ROUTE} element={user.admin? <ManageNews/> : <Home/>}/>
+        <Route path={routeConstants.ADMIN_TICKET_ROUTE} element={user.admin? <ManageTicket/> : <Home/>}/>
       </Routes>
     </BrowserRouter>
   );

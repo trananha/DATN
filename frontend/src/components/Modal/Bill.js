@@ -1,6 +1,8 @@
-import React, {memo, useCallback, useState, useContext } from "react";
+import React, {memo, useCallback, useState, useEffect } from "react";
 import {Space, Table, Modal} from "antd"
-function Bill(props) {
+import { getDetailTicket } from "../../services/TicketService";
+function Bill({uid,token, onClose, isModalVisible}) {
+    const [data, setData] = useState({})
     const fakeData = [
         {
           key: '1',
@@ -9,46 +11,56 @@ function Bill(props) {
           id: 'D5',
           price: '60 000đ'
         },
-        {
-          key: '2',
-          stt: '2',
-          seat: 'Ghế VIP',
-          id: 'A3',
-          price: '80 000đ'
-        },
+       
       ];
-      
+      const setKey = text => {
+        return text.id
+      }
       const columns = [
-        {
-          title: 'STT',
-          dataIndex: 'stt',
-          key: 'stt',
-        },
-        {
-          title: 'Loại ghế',
-          dataIndex: 'seat',
-          key: 'seat',
-        },
         {
           title: 'Mã ghế',
           dataIndex: 'id',
           key: 'id',
+        },
+        {
+          title: 'Loại ghế',
+          dataIndex: 'chair_type',
+          key: 'chair_type',
+        },
+        {
+          title: 'Tên ghế',
+          dataIndex: 'name',
+          key: 'name',
         },
       
         {
           title: 'Giá',
           dataIndex: 'price',
           key: 'price',
+          render:(_, seat) => <span>60 000</span>
         },
    
 
       ]
+    useEffect(() => {
+      const submitData = {
+        uid
+      }
+      if (uid) {
+
+        getDetailTicket(submitData, token)
+          .then(result =>{
+            if (result.isSuccess) setData(result.data)
+          })
+      }
+    }, [uid])
+    console.log(data)
     return (
         <Modal
             centered
             className="form bill"
-            open={props.isModalVisible}
-            onCancel={props.onClose}
+            open={isModalVisible}
+            onCancel={onClose}
             width={450}
             footer={null}
         >
@@ -60,38 +72,41 @@ function Bill(props) {
               <span>ĐƠN THANH TOÁN</span>
             </div>
             <div className="content">
+              <div className="uid">
+                <span className="key">Mã: </span> {data?.showtime?.uid || ""}
+              </div>
               <div className="info">
                 <div className="guest">
-                  <span className="name"><span className="key">Tên khách hàng: </span>Nguyễn Thị Thanh Mai</span>
-                  <span className="phone"><span className="key">Số điện thoại: </span>0984 958 955</span>
+                  <span className="name"><span className="key">Tên khách hàng: </span>{(data?.ticket?.user?.full_name) || ""}</span>
                   
                 </div>
                 <div className="info-bill">
-                  <span className="id"><span className="key">Mã hoá đơn: </span>242425</span>
-                  <span className="date"><span className="key">Ngày: </span>09/02/2023</span>
+                  <span className="date"><span className="key">Ngày: </span>{data?.ticket?.created_at || ""}</span>
+                  <span className="phone"><span className="key">Số điện thoại: </span>{data?.ticket?.user?.phone || ""}</span>
                 </div>
               </div>
               <div className="movie">
-                <div className="name">Conan Movie 6</div>
+                <div className="name">{data?.showtime?.movie?.name || ""}</div>
                 <div className="showtime">
-                  <div className="branch"><span className="key">Chi nhánh: </span>Chi nhánh 1</div>
+                  <div className="branch"><span className="key">Chi nhánh: </span>{data?.showtime?.room?.branch?.name || ""}</div>
                   <div>
-                    <div className="times"><span className="key">Suất chiếu: </span>Phòng chiếu 1 - 20:00</div>
-                    <div className="times"><span className="key">Ngày chiếu: </span>29/03/2023</div>
+                    <div className="times"><span className="key">Suất chiếu: </span>{data?.showtime?.room?.name || ""} - {data?.showtime?.show_time || ""}</div>
+                    <div className="times"><span className="key">Ngày chiếu: </span>{data?.showtime?.date || ""}</div>
                   </div>
                 </div>
               </div>
               <Table 
-                dataSource={fakeData} 
+                dataSource={data?.seat?.map(item => item.chair) || []} 
                 columns={columns}
                 pagination={false}
+                rowKey={setKey}
               />
               <div className="transaction">
                 <div className="method">
-                  <span className="key">Phương thức thanh toán: </span> Zalopay
+                  <span className="key">Tình trạng: </span> {data?.ticket?.paid? "Đã thanh toán": "Chưa thanh toán"} 
                 </div>
                 <div className="total">
-                  Total: 200 000đ
+                  {data?.seat?.length * 60000 || 0} đ
                 </div>
               </div>
               <div className="thanks">Thank you for your business!</div>

@@ -43,11 +43,14 @@ function Step3({data, seatChecked}) {
                 showtime_uid: showtime.uid,
                 seat_uid: seatChecked && seatChecked.join(',')
             }
-            createOrder(dataSubmit, user.token)
+            createTicket(dataSubmit, user.token)
                 .then(result => {
                     console.log(result)
-                    if (result.isSuccess) 
-                        notification.success({message: 'Đặt vé thành công!'})
+                    if (result.isSuccess) {
+                        notification.success({message: 'Đặt vé thành công!'});
+                        navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
+                    }
+                        
                     else notification.error({message: 'Ghế đã được đặt, vui lòng chọn lại'})
                 })
         }

@@ -56,7 +56,6 @@ function ManageMovieComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, movie) => <Space size="middle">
-                <span>Xem suất chiếu</span>
                 <span
                     onClick={() => {
                         setMovie(movie);
