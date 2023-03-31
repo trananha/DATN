@@ -1,5 +1,6 @@
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
+from django.db.models import Prefetch
 
 from seat.models import Seat
 from seat.serializers import SeatSerializer
@@ -33,7 +34,6 @@ def create_ticket(request):
     if seats_uid == '':
         raise ValidationError(SEAT_BOOKED_EMPTY)
     else:
-        tickets = []
         uids = seats_uid.split(',')
         seats = Seat.objects.filter(
             uid__in=uids,
@@ -41,33 +41,35 @@ def create_ticket(request):
         )
 
         for seat in seats:
-            if seat.user == None:
+            if seat.user != user:
                 raise ValidationError(SEAT_BOOKED)
-            else:
-                ticket = Ticket(
-                    user=user,
-                    seat=seat,
-                )
 
-                tickets.append(ticket)
-
-                seat.user = user
-                seat.save()
-
-        ticket_booked = Ticket.objects.bulk_create(
-            objs=tickets,
+        ticket_booked = Ticket.objects.create(
+            seat=seats_uid,
+            user=user,
+            movie_name=showtime.movie.name,
         )
 
         data = {}
         data['ticket'] = TicketSerializer(
             instance=ticket_booked,
-            many=True,
+            many=False,
         ).data
 
         data['showtime'] = ShowtimeSerializer(
             instance=showtime,
             many=False,
+        ).data
+
+        seats_uid = ticket_booked.seat.split(',')
+        seats = Seat.objects.filter(
+            uid__in=seats_uid,
         )
+
+        data['seat'] = SeatSerializer(
+            instance=seats,
+            many=True,
+        ).data
 
         return data
 
@@ -137,7 +139,7 @@ def get_payment_method_zalopay(request):
     return callback(app_trans_id="230329_3350")
 
 
-@api_view(['POST'])
+@api_view(['GET'])
 @json_response
 def get_tickets(request):
     user = request.user
@@ -151,3 +153,45 @@ def get_tickets(request):
         instance=tickets,
         many=True,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def get_ticket_detail(request):
+    user = request.user
+    validate_user(user=user)
+
+    data = request.data.copy()
+
+    uid = data.get('uid', None)
+    if uid is None:
+        raise ValidationError(UID_REQUIRED)
+
+    ticket = Ticket.objects.get(
+        uid=uid,
+        user=user,
+    )
+
+    data = {}
+    data['ticket'] = TicketSerializer(
+        instance=ticket,
+        many=False,
+    ).data
+
+    seats_uid = ticket.seat.split(',')
+
+    seats = Seat.objects.filter(
+        uid__in=seats_uid,
+    )
+
+    data['seat'] = SeatSerializer(
+        instance=seats,
+        many=True,
+    ).data
+
+    data['showtime'] = ShowtimeSerializer(
+        instance=seats[0].showtime,
+        many=False,
+    ).data
+
+    return data

@@ -7,14 +7,10 @@ from .models import (Ticket,)
 
 
 class TicketSerializer(serializers.ModelSerializer):
-    created_at = serializers.DateTimeField(format="%d/%m/%Y %H:%M:%S")
+    # created_at = serializers.DateTimeField(format="%d/%m/%Y %H:%M:%S")
+    created_at = serializers.DateTimeField(format="%d/%m/%Y")
 
     user = UserSerializer(
-        many=False,
-        read_only=True,
-    )
-
-    seat = SeatSerializer(
         many=False,
         read_only=True,
     )
@@ -23,8 +19,10 @@ class TicketSerializer(serializers.ModelSerializer):
         model = Ticket
 
         fields = (
+            'uid',
             'user',
-            'seat',
+            'movie_name',
+            'paid',
             'created_at',
         )
 
