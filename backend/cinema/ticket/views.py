@@ -195,3 +195,49 @@ def get_ticket_detail(request):
     ).data
 
     return data
+
+
+@api_view(['POST'])
+@json_response
+def accept_ticket_payment(request):
+    user = request.user
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    uid = data.get('uid', None)
+    if uid is None:
+        raise ValidationError(UID_REQUIRED)
+
+    ticket = Ticket.objects.get(
+        uid=uid,
+    )
+    ticket.paid = True
+    ticket.save()
+
+    data = {}
+    data['ticket'] = TicketSerializer(
+        instance=ticket,
+        many=False,
+    ).data
+
+    seats_uid = ticket.seat.split(',')
+
+    seats = Seat.objects.filter(
+        uid__in=seats_uid,
+    )
+
+    data['seat'] = SeatSerializer(
+        instance=seats,
+        many=True,
+    ).data
+
+    data['showtime'] = ShowtimeSerializer(
+        instance=seats[0].showtime,
+        many=False,
+    ).data
+
+    return data
