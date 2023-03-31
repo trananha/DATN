@@ -41,8 +41,11 @@ def create_ticket(request):
         )
 
         for seat in seats:
-            if seat.user != user:
+            if seat.user != None:
                 raise ValidationError(SEAT_BOOKED)
+            else:
+                seat.user = user
+                seat.save()
 
         ticket_booked = Ticket.objects.create(
             seat=seats_uid,
