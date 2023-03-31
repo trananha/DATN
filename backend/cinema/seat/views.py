@@ -60,15 +60,25 @@ def create_seat(showtime, num_column, num_row):
 def get_seats_showtime(request):
     data = request.data.copy()
 
+    seats_uid = data.get('seats_uid', None)
+
     showtime_uid = data.get('showtime_uid', None)
     if showtime_uid is None:
         raise ValidationError(UID_REQUIRED)
 
     showtime = Showtime.objects.get(uid=showtime_uid)
 
-    seats = Seat.objects.filter(
-        showtime=showtime,
-    )
+    if seats_uid is None:
+        seats = Seat.objects.filter(
+            showtime=showtime,
+        )
+    else:
+        uids = seats_uid.split(',')
+
+        seats = Seat.objects.filter(
+            showtime=showtime,
+            uid__in=uids,
+        )
 
     return SeatSerializer(
         instance=seats,

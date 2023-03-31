@@ -86,3 +86,6 @@ NEWS_AUTHOR_IS_EMPTY = "News's author is empty"
 
 # Category
 TAG_NAME_REQUIRED = "Tag's name is required"
+
+# Field input restriction
+FIELD_INPUT_TRUE_FALSE = 'Field input must be true or false'

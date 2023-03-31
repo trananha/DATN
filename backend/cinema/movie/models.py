@@ -80,6 +80,12 @@ class Movie(models.Model):
         blank=True,
     )
 
+    deleted = models.BooleanField(
+        default=False,
+        null=False,
+        blank=False,
+    )
+
     def save(self, *args, **kwargs):
         self.rating = round(self.rating, 2)
         super(Movie, self).save(*args, **kwargs)
@@ -204,11 +210,6 @@ class MovieUser(models.Model):
     
     point = models.IntegerField(
         default=0,
-        null=True,
-        blank=True,
-    )
-
-    recommend = models.TextField(
         null=True,
         blank=True,
     )
