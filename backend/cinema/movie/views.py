@@ -97,31 +97,6 @@ def get_upcoming_movies(request):
     return data
 
 
-@api_view(['GET'])
-@json_response
-def get_all_movies(request):
-    movies = Movie.objects.prefetch_related(
-        Prefetch(
-            'moviecategory_fk_movie',
-            to_attr='tags',
-        ),
-    ).all()
-
-    movie_data = MovieSerializer(
-        instance=movies,
-        many=True,
-    ).data
-
-    user = request.user
-
-    data = detail_movie(
-        data=movie_data,
-        user=user,
-    )
-
-    return data
-
-
 @api_view(['POST'])
 @json_response
 def get_detail_movie(request):
@@ -449,7 +424,7 @@ def get_recommend_movies(request):
 
             movie_data['tags'] = []
             for movie_tag in movie_tags:
-                tag = movie_tag.category
+                tag = movie_tag.tag
 
                 movie_data['tags'].append(
                     CategorySerializer(
