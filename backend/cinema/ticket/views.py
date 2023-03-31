@@ -23,11 +23,11 @@ def create_ticket(request):
 
     data = request.data.copy()
 
-    showtime = data.pop('showtime_uid', None)
+    showtime_uid = data.pop('showtime_uid', None)
     seats_uid = data.pop('seat_uid', '')
 
     showtime = Showtime.objects.get(
-        uid=showtime,
+        uid=showtime_uid,
     )
 
     if seats_uid == '':
@@ -58,10 +58,18 @@ def create_ticket(request):
             objs=tickets,
         )
 
-        return TicketSerializer(
+        data = {}
+        data['ticket'] = TicketSerializer(
             instance=ticket_booked,
             many=True,
         ).data
+
+        data['showtime'] = ShowtimeSerializer(
+            instance=showtime,
+            many=False,
+        )
+
+        return data
 
 
 @api_view(['POST'])
