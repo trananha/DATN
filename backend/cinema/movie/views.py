@@ -43,16 +43,28 @@ def detail_movie(data, user):
     return data
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 @json_response
-def get_showing_movies(request):
+def get_movies_showing_upcoming(request):
+    data = request.data.copy()
+
+    data_is_published = data.get('is_published')
+    if data_is_published == 'true':
+        is_published = True
+    elif data_is_published == 'false':
+        is_published = False
+    else: raise ValidationError(
+        FIELD_INPUT_TRUE_FALSE
+    )
+
     movies = Movie.objects.prefetch_related(
         Prefetch(
             'moviecategory_fk_movie',
             to_attr='tags',
         ),
     ).filter(
-        is_published=True,
+        is_published=is_published,
+        deleted=False,
     )
 
     movie_data = MovieSerializer(
@@ -70,17 +82,30 @@ def get_showing_movies(request):
     return data
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 @json_response
-def get_upcoming_movies(request):
+def get_movies_sorted_by_type(request):
+    data = request.data.copy()
+
+    sort_by = data.get('sort_by', None)
+
+    if sort_by not in ['num_save', 'rating']:
+        raise ValidationError(
+            'Field input must be num_save or rating'
+        )
+
     movies = Movie.objects.prefetch_related(
         Prefetch(
             'moviecategory_fk_movie',
             to_attr='tags',
         ),
     ).filter(
-        is_published=False,
+        deleted=False,
+    ).order_by(
+        '-{}'.format(sort_by),
     )
+
+    movies = movies[:10] if len(movies)>10 else movies
 
     movie_data = MovieSerializer(
         instance=movies,
@@ -312,6 +337,7 @@ def get_saved_movie(request):
         ),
     ).filter(
         id__in=movies_saved,
+        deleted=False,
     )
 
     movie_data = MovieSerializer(
@@ -463,6 +489,7 @@ def get_movies_by_tag(request):
         ),
     ).filter(
         name__in=movie_categories,
+        deleted=False,
     )
 
     movie_data = MovieSerializer(
@@ -512,6 +539,7 @@ def get_movies_similar_by_tags(request):
         ),
     ).filter(
         name__in=movies_name,
+        deleted=False,
     ).exclude(
         name=movie.name,
     )

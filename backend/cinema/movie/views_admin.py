@@ -95,12 +95,22 @@ def edit_movie_info(request):
     studio = data.get('studio', movie.studio)
     description = data.get('description', movie.description)
 
+    data_deleted = data.get('deleted', movie.deleted)
+    if data_deleted == 'true':
+        deleted = True
+    elif data_deleted == 'false':
+        deleted = False
+    else: raise ValidationError(
+        FIELD_INPUT_TRUE_FALSE
+    )
+
     movie.name = name
     movie.country = country
     movie.director = director
     movie.duration = int(duration)
     movie.studio = studio
     movie.description = description
+    movie.deleted = deleted
 
     movie.save()
 
