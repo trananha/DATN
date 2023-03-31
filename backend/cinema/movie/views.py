@@ -5,6 +5,8 @@ from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 from django.core.files.storage import FileSystemStorage
 import numpy as np
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 from utils.filtering import CollaborativeFiltering
 from utils.api_decorator import json_response
@@ -41,97 +43,6 @@ def detail_movie(data, user):
             movie['user_rating'] = 0
 
     return data
-
-
-@api_view(['GET'])
-@json_response
-def get_showing_movies(request):
-    movies = Movie.objects.prefetch_related(
-        Prefetch(
-            'moviecategory_fk_movie',
-            to_attr='tags',
-        ),
-    ).filter(
-        is_published=True,
-    )
-
-    movie_data = MovieSerializer(
-        instance=movies,
-        many=True,
-    ).data
-
-    user = request.user
-
-    data = detail_movie(
-        data=movie_data,
-        user=user,
-    )
-
-    return data
-
-
-@api_view(['GET'])
-@json_response
-def get_upcoming_movies(request):
-    movies = Movie.objects.prefetch_related(
-        Prefetch(
-            'moviecategory_fk_movie',
-            to_attr='tags',
-        ),
-    ).filter(
-        is_published=False,
-    )
-
-    movie_data = MovieSerializer(
-        instance=movies,
-        many=True,
-    ).data
-
-    user = request.user
-
-    data = detail_movie(
-        data=movie_data,
-        user=user,
-    )
-
-    return data
-
-
-@api_view(['POST'])
-@json_response
-def get_detail_movie(request):
-    data = request.data.copy()
-
-    movie_id = data.get("movie_id", None)
-    movie_id = int(movie_id)
-    
-    movies = Movie.objects.prefetch_related(
-        Prefetch(
-            'moviecategory_fk_movie',
-            to_attr='tags',
-        ),
-    ).filter(
-        id=movie_id,
-    )
-
-    if not movies.exists():
-        raise ValidationError(
-            message=MOVIE_NOT_EXIST
-        )
-
-    movie_data = MovieSerializer(
-        instance=movies,
-        many=True,
-    ).data
-
-    user = request.user
-
-    data = detail_movie(
-        data=movie_data,
-        user=user,
-    )
-
-    return data[0]
 
 
 @api_view(['POST'])
@@ -288,45 +199,6 @@ def save_movie(request):
     return data
 
 
-@api_view(['GET'])
-@json_response
-def get_saved_movie(request):
-    user = request.user
-
-    validate_user(user=user)
-
-    movies_saved = list(
-        MovieUser.objects.filter(
-            user=user,
-            saved=True,
-        ).values_list(
-            'movie__id',
-            flat=True,
-        )
-    )
-
-    movie = Movie.objects.prefetch_related(
-        Prefetch(
-            'moviecategory_fk_movie',
-            to_attr='tags',
-        ),
-    ).filter(
-        id__in=movies_saved,
-    )
-
-    movie_data = MovieSerializer(
-        instance=movie,
-        many=True,
-    ).data
-
-    data = detail_movie(
-        data=movie_data,
-        user=user,
-    )
-
-    return data
-
-
 @api_view(['POST'])
 @json_response
 def hide_movie(request):
@@ -388,54 +260,78 @@ def hide_movie(request):
 
 @api_view(['GET'])
 @json_response
+def get_saved_movie(request):
+    user = request.user
+
+    validate_user(user=user)
+
+    movies_saved = list(
+        MovieUser.objects.filter(
+            user=user,
+            saved=True,
+        ).values_list(
+            'movie__id',
+            flat=True,
+        )
+    )
+
+    movie = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id__in=movies_saved,
+        deleted=False,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movie,
+        many=True,
+    ).data
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
+
+
+@api_view(['GET'])
+@json_response
 def get_recommend_movies(request):
     user = request.user
 
     validate_user(user=user)
 
-    if user.is_authenticated:
-        data = MovieUser.objects.all().values_list(
-            'user_id',
-            'movie_id',
-            'point'
-        )
+    recommend_id = user.recommend
+    if recommend_id is None:
+        return None
+    else:
+        movies_id = recommend_id.split(' ')
 
-        list_data = list(data)
+    data = []
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id__in=movies_id
+    )
 
-        Y_data = np.array(list_data)
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
 
-        rs = CollaborativeFiltering(Y_data, k=2, uuCF=0)
-        rs.fit()
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
 
-        movies_id = rs.get_recommend_movies(user_id=user.id)
-
-        data = []
-        for id in movies_id:
-            movie = Movie.objects.get(id=id)
-
-            movie_data = MovieSerializer(
-                instance=movie,
-                many=False,
-            ).data
-
-            movie_tags = MovieCategory.objects.filter(
-                movie=movie,
-            )
-
-            movie_data['tags'] = []
-            for movie_tag in movie_tags:
-                tag = movie_tag.tag
-
-                movie_data['tags'].append(
-                    CategorySerializer(
-                        instance=tag,
-                        many=False,
-                    ).data
-                )
-
-            data.append(movie_data)
-
-        return data
+    return data
 
 
 @api_view(['POST'])
@@ -463,6 +359,7 @@ def get_movies_by_tag(request):
         ),
     ).filter(
         name__in=movie_categories,
+        deleted=False,
     )
 
     movie_data = MovieSerializer(
@@ -512,6 +409,7 @@ def get_movies_similar_by_tags(request):
         ),
     ).filter(
         name__in=movies_name,
+        deleted=False,
     ).exclude(
         name=movie.name,
     )
@@ -529,3 +427,119 @@ def get_movies_similar_by_tags(request):
     )
 
     return data
+
+
+@api_view(['POST'])
+@json_response
+def get_movies_showing_upcoming(request):
+    data = request.data.copy()
+
+    data_is_published = data.get('is_published')
+    if data_is_published == 'true':
+        is_published = True
+    elif data_is_published == 'false':
+        is_published = False
+    else: raise ValidationError(
+        FIELD_INPUT_TRUE_FALSE
+    )
+
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        is_published=is_published,
+        deleted=False,
+    )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
+
+
+@api_view(['POST'])
+@json_response
+def get_movies_sorted_by_type(request):
+    data = request.data.copy()
+
+    sort_by = data.get('sort_by', None)
+
+    if sort_by not in ['num_save', 'rating']:
+        raise ValidationError(
+            'Field input must be num_save or rating'
+        )
+
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        deleted=False,
+    ).order_by(
+        '-{}'.format(sort_by),
+    )
+
+    movies = movies[:10] if len(movies)>10 else movies
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data
+
+
+@api_view(['POST'])
+@json_response
+def get_detail_movie(request):
+    data = request.data.copy()
+
+    movie_id = data.get("movie_id", None)
+    movie_id = int(movie_id)
+    
+    movies = Movie.objects.prefetch_related(
+        Prefetch(
+            'moviecategory_fk_movie',
+            to_attr='tags',
+        ),
+    ).filter(
+        id=movie_id,
+    )
+
+    if not movies.exists():
+        raise ValidationError(
+            message=MOVIE_NOT_EXIST
+        )
+
+    movie_data = MovieSerializer(
+        instance=movies,
+        many=True,
+    ).data
+
+    user = request.user
+
+    data = detail_movie(
+        data=movie_data,
+        user=user,
+    )
+
+    return data[0]

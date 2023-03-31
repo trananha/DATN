@@ -174,7 +174,9 @@ def scheduling(days, movies_id, start_date, end_date, showtimes=6):
         # Calculate sum of marked numbers of all movies
         sum_marked = 0
         for movie in movies:
-            sum_marked += movie[1] if movie[1]!=0 else 1
+            if movie[1] == 0:
+                movie[1] = num_days
+            sum_marked += movie[1]
         
         if (sum_marked <= 0): sum_marked = 1
 
@@ -189,6 +191,7 @@ def scheduling(days, movies_id, start_date, end_date, showtimes=6):
                         num_showtime_shown.append(showtimes[(movie[0], day, room, showtime)])
 
             min_showtimes_per_movie = movie[1] * sum_showtimes // sum_marked
+            print('{} {}'.format(movie[0], min_showtimes_per_movie))
             model.Add(min_showtimes_per_movie <= sum(num_showtime_shown))
 
 
