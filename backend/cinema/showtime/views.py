@@ -28,13 +28,14 @@ def create_showtime(request):
 
     movies = data.get('movies', [])
     for id in movies:
-        movie = Movie.objects.get(id=id)
+        movie = Movie.get_by_id(id=id)
         movie.is_published = True
         movie.save()
 
     date = data.get('date', None)
     s_date, e_date = date.split(',')
 
+    # Check if date is in the future
     day, month, year = s_date.split('-')
     start_date = datetime.datetime(
                     int(year),
