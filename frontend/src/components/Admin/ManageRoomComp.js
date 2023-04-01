@@ -104,6 +104,7 @@ function ManageRoomComp () {
                         onClose={handleCloseAddRoom}
                         isModalVisible={addRoomVisible}
                         idBranch={id}
+                        getRooms={getAllRooms}
                         type="add"
                     />
                     <AddRoom
@@ -112,6 +113,7 @@ function ManageRoomComp () {
                         idBranch={id}
                         type="edit"
                         room={room}
+                        getRooms={getAllRooms}
                         
                     />
                     

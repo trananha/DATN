@@ -30,7 +30,8 @@ function SchedulingComp() {
         console.log(submit)
         createShowtimes(submit, token)
             .then(result => {
-                if (result.isSuccess) notification({message: 'Lập lịch chiếu thành công!'})
+                if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
+                //notification({message: 'Lập lịch chiếu thành công!'})
             })
     }
 
