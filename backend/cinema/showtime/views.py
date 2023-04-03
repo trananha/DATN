@@ -172,3 +172,32 @@ def filter_showtime_of_a_movie(request):
         instance=showtime,
         many=True,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def get_showtimes_in_a_date(request):
+    data = request.data.copy()
+
+    date = data.pop("date", None)
+
+    if date is None:
+        showtime = Showtime.objects.filter(
+            date=datetime.datetime.now().date(),
+        )
+
+    else:
+        day, month, year = date.split("-")
+
+        showtime = Showtime.objects.filter(
+            date=datetime.datetime(
+                int(year),
+                int(month),
+                int(day)
+            ).date(),
+        )
+
+    return ShowtimeSerializer(
+        instance=showtime,
+        many=True,
+    ).data
