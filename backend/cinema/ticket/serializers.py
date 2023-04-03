@@ -3,7 +3,23 @@ from rest_framework import serializers
 from seat.serializers import SeatSerializer
 from showtime.serializers import ShowtimeSerializer
 from user_account.serializers import UserSerializer
-from .models import (Ticket,)
+from .models import Ticket, TicketSeat
+
+
+class TicketSeatSerializer(serializers.ModelSerializer):
+    seat = SeatSerializer(
+        many=False,
+        read_only=True,
+    )
+
+    class Meta:
+        model = TicketSeat
+
+        fields = (
+            'seat',
+        )
+
+        read_only_fields = fields
 
 
 class TicketSerializer(serializers.ModelSerializer):
@@ -15,15 +31,26 @@ class TicketSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    showtime = ShowtimeSerializer(
+        many=False,
+        read_only=True,
+    )
+
+    seats = TicketSeatSerializer(
+        many=True,
+        read_only=True,
+    )
+
     class Meta:
         model = Ticket
 
         fields = (
             'uid',
             'user',
-            'movie_name',
+            'showtime',
             'paid',
             'created_at',
+            'seats',
         )
 
         read_only_fields = fields
