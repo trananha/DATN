@@ -225,3 +225,35 @@ class MovieUser(models.Model):
 
     def __str__(self):
         return f'{self.user} -> {self.movie}\n- saved: {self.saved} - hidden: {self.hidden} - point: {self.point}'
+
+
+class MovieRecommend(models.Model):
+    movie = models.ForeignKey(
+        to=Movie,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='movierecommend_fk_movie',
+        db_column='movie_id',
+        db_constraint=False,
+        null=False,
+        blank=False,
+    )
+
+    user = models.ForeignKey(
+        to=User,
+        on_delete=models.CASCADE,
+        to_field='id',
+        related_name='movierecommend_fk_user',
+        db_column='user_id',
+        db_constraint=False,
+        null=False,
+        blank=False,
+    )
+
+    class Meta:
+        unique_together = (
+            ('movie', 'user',),
+        )
+
+    def __str__(self):
+        return f'{self.movie} -> {self.user}'

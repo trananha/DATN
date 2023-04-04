@@ -1,24 +1,15 @@
-import datetime
-from django.shortcuts import render
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
-from django.core.files.storage import FileSystemStorage
-import numpy as np
-from django.db.models.signals import post_save
-from django.dispatch import receiver
 
-from utils.filtering import CollaborativeFiltering
 from utils.api_decorator import json_response
 from utils.messages import *
 from utils.format_output import *
 from utils.validate_input import validate_user
-from category.serializers import CategorySerializer
 from category.models import Category
-from attachment.models import Attachment
 
-from .models import Movie, MovieUser, MovieCategory
-from .serializers import MovieSerializer, MovieUserSerializer
+from .models import Movie, MovieUser, MovieCategory, MovieRecommend
+from .serializers import MovieSerializer
 
 
 def detail_movie(data, user):
@@ -305,11 +296,14 @@ def get_recommend_movies(request):
 
     validate_user(user=user)
 
-    recommend_id = user.recommend
-    if recommend_id is None:
-        return None
-    else:
-        movies_id = recommend_id.split(' ')
+    movies_id = list(
+        MovieRecommend.objects.filter(
+            user=user,
+        ).values_list(
+            'movie__id',
+            flat=True,
+        )
+    )
 
     data = []
     movies = Movie.objects.prefetch_related(

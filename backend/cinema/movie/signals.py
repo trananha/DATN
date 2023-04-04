@@ -4,7 +4,7 @@ import numpy as np
 
 from utils.filtering import CollaborativeFiltering
 
-from .models import MovieUser
+from .models import MovieUser, MovieRecommend, Movie
 
 
 @receiver(
@@ -31,7 +31,42 @@ def update_recommended_movie(sender, instance, **kwargs):
         user_id=user.id
     )
 
-    recommend = ' '.join(str(id) for id in movies_id)
+    curr_recommend = list(
+        MovieRecommend.objects.filter(
+            user=user,
+        ).values_list(
+            'movie__id',
+            flat=True,
+        )
+    )
 
-    user.recommend = recommend
-    user.save()
+    movie_recommend = []
+    for id in movies_id:
+        movie = Movie.objects.get(id=id)
+
+        if MovieRecommend.objects.filter(
+            user=user,
+            movie=movie,
+        ).exists:
+            continue
+        else:
+            recommend = MovieRecommend(
+                user=user,
+                movie=movie,
+            )
+
+            movie_recommend.append(recommend)
+
+        curr_recommend.remove(id)
+
+    MovieRecommend.objects.bulk_create(
+        objs=movie_recommend,
+    )
+
+    if len(curr_recommend) > 0:
+        for id in curr_recommend:
+            instance = MovieRecommend.objects.get(
+                user=user,
+                movie__id=id,
+            )
+            instance.delete()
