@@ -160,6 +160,9 @@ def scheduling(days, movies_id, start_date, end_date, showtimes=6):
             for room in all_rooms:
                 for showtime in all_showtimes:
                     model.AddExactlyOne(showtimes[(movie[0], day, room, showtime)] for movie in movies)
+                    
+                    
+        
 
 
         # Each movie is shown at least one showtime per day.
@@ -194,7 +197,22 @@ def scheduling(days, movies_id, start_date, end_date, showtimes=6):
             print('{} {}'.format(movie[0], min_showtimes_per_movie))
             model.Add(min_showtimes_per_movie <= sum(num_showtime_shown))
 
-
+        # 
+        # for movie in movies:
+        #     num_showtime_days = []
+        #     for day in all_days:
+        #         num_showtime_a_day = []
+        #         for room in all_rooms:
+        #             for showtime in all_showtimes:
+        #                 num_showtime_a_day.append(showtimes[(movie[0], day, room, showtime)])
+        #         num_showtime_days += [num_showtime_a_day]
+            
+        #     for day_a in num_showtime_days:
+        #         for day_b in num_showtime_days:
+        #             model.Add(abs(len(day_a) - len(day_b))  <= 2)
+                
+                
+                
 
         # Creates the solver and solve.
         solver = cp_model.CpSolver()

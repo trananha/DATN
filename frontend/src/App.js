@@ -49,7 +49,7 @@ function App() {
         <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={user.admin? <ManageContact/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={user.admin? <ManageRoom/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_SCHEDULING_ROUTE} element={user.admin? <Scheduling/> : <Home/>}/>
-        <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={user.admin? <ManageShowtime/> : <Home/>}/>
+        <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={<ManageShowtime/>}/>
         <Route path={routeConstants.ADMIN_NEWS_ROUTE} element={user.admin? <ManageNews/> : <Home/>}/>
         <Route path={routeConstants.ADMIN_TICKET_ROUTE} element={user.admin? <ManageTicket/> : <Home/>}/>
       </Routes>
