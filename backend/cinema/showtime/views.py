@@ -9,6 +9,7 @@ from utils.api_decorator import json_response
 from utils.messages import *
 from utils.validate_input import validate_user
 from utils.scheduling import scheduling
+from branch.serializers import BranchSerializer
 
 from .models import Showtime
 from .serializers import ShowtimeSerializer
@@ -179,17 +180,27 @@ def filter_showtime_of_a_movie(request):
 def get_showtimes_in_a_date(request):
     data = request.data.copy()
 
-    date = data.pop("date", None)
+    date = data.get("date", None)
+    data_branch_id = data.get("branch_id", None)
+
+    if data_branch_id is None:
+        branch_id = 1
+    else:
+        branch_id = int(data_branch_id)
+
+    branch = Branch.objects.get(id=branch_id)
 
     if date is None:
         showtime = Showtime.objects.filter(
             date=datetime.datetime.now().date(),
+            room__branch=branch,
         )
 
     else:
         day, month, year = date.split("-")
 
         showtime = Showtime.objects.filter(
+            room__branch=branch,
             date=datetime.datetime(
                 int(year),
                 int(month),
@@ -197,7 +208,15 @@ def get_showtimes_in_a_date(request):
             ).date(),
         )
 
-    return ShowtimeSerializer(
+    data = {}
+    data['showtime'] = ShowtimeSerializer(
         instance=showtime,
         many=True,
     ).data
+
+    data['branch'] = BranchSerializer(
+        instance=branch,
+        many=False,
+    ).data
+
+    return data
