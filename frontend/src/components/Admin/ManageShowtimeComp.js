@@ -1,74 +1,45 @@
 import React, {memo, useState, useEffect, useContext} from "react";
-import {Table, Button, Input, Select, DatePicker} from "antd";
-import { getShowtimes } from "../../services/ShowtimeService";
-import { UserContext } from "../UserProvider";
+import {Table, Button, Input, Select, DatePicker, Space} from "antd";
+import { filterAllShowtimes } from "../../services/ShowtimeService";
+import { getAllBranchs } from "../../services/BranchService";
+import Showtimes from "./Showtimes";
+import moment from "moment";
 
 function ManageShowtimeComp () {
-    const {user} = useContext(UserContext)
-    const token = user.token;
-    
+    const [showtimes, setShowtimes] = useState();
+    const [branchs, setBranchs] = useState([]);
+    const [branch, setBranch] = useState();
+    const [date, setDate] = useState();
   
-    const [data, setData] = useState([
-        {
-            movie: 'Nàng tiên cá',
-            show_time: '09:30',
-            is_soldout: false
-        },
-        {
-            movie: 'Conan: Tàu ngầm sắt màu đen',
-            show_time: '09:30',
-            is_soldout: false
-        },
-        {
-            movie: 'Conan: Tàu ngầm sắt màu đen',
-            show_time: '09:30',
-            is_soldout: false
-        },
 
-    ]);
-    const [keyword, setKeyword] = useState('');
- 
-
-    const setKey = text => {
-        return text.uid
-    }
-    const columns = [
-        {
-            title: 'Giờ chiếu',
-            dataIndex: 'show_time',
-            key: 'show_time',
-        },
-        {
-            title: 'Phim',
-            dataIndex: 'movie',
-            key: 'movie',
-            render: (_, text) => (
-                <>{text.movie || ""}</>
-            )
-        },
-      
-        {
-            title: 'Tình trạng',
-            dataIndex: 'is_sold_out',
-            key: 'is_sold_out',
-            render: (_, text) => (
-                <>{text.is_soldout? "Đã hết vé": "Còn vé"}</>
-            )
-        },
-        {
-            title: 'Hành động',
-            dataIndex: 'action',
-            key: 'action',
-            render: () => (<>
-                <Button type="primary">Chỉnh sửa</Button>
-                <Button type="secondary">Xoá</Button>
-            </>)
+    const handleFilterShowtime = () => {
+        const data = {
+            date,
+            branch_id: branch.id
         }
-    ]
-    useEffect(() => {
-        getShowtimes(token)
+        filterAllShowtimes(data)
             .then(result => {
-                if (result.isSuccess) setData(result.data)
+                if (result.isSuccess) {
+                    setShowtimes(result.data.showtime);
+                    setBranch({
+                        ...branch,
+                        name: result.data.branch.name
+                    })
+                }
+            })
+    }
+
+
+    useEffect(() => {
+        getAllBranchs()
+            .then(result => {
+                if (result.isSuccess) {
+                    setBranchs(result.data);
+                    setBranch({
+                        name: result.data[0].name,
+                        id: result.data[0].id
+                    })
+                }
             })
     }, [])
    
@@ -80,29 +51,38 @@ function ManageShowtimeComp () {
                     <DatePicker
                         className="filter-item"
                         placeholder="Chọn ngày"
+                        format="DD-MM-YYYY"
+                        defaultValue={moment()}
+                        onChange={(date, dateString) => setDate(dateString)}
+
                     />
                     <Select
                         className="filter-item"
                         placeholder="Chọn chi nhánh"
+                        style={{width: 180}}
+                        options={branchs.map((item) => ({
+                            label: item.name,
+                            value: item.id
+                        }))}
+                        onChange={value => setBranch({
+                            ...branch,
+                            id: value
+                        })}
+
                     />
                     <Button
                         type="primary"
+                        onClick={handleFilterShowtime}
                     >
                         Áp dụng
                     </Button>
                     
                 </div>
             </div>
-            
-            <Table
-                columns={columns}
-                dataSource={data}
-                clasName="table"
-                rowKey={setKey}
-                bordered
-                title={() => 'Header'}
+            <Showtimes
+                data={showtimes}
+                nameBranch={branch?.name || ""}
             />
-        
         </div>
     )
 }
