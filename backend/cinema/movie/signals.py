@@ -31,42 +31,37 @@ def update_recommended_movie(sender, instance, **kwargs):
         user_id=user.id
     )
 
-    curr_recommend = list(
-        MovieRecommend.objects.filter(
-            user=user,
-        ).values_list(
+    past_recommend = list(
+        MovieRecommend.objects.values_list(
             'movie__id',
             flat=True,
+        ).filter(
+            user=user,
         )
     )
 
-    movie_recommend = []
-    for id in movies_id:
-        movie = Movie.objects.get(id=id)
-
-        if MovieRecommend.objects.filter(
-            user=user,
-            movie=movie,
-        ).exists:
+    for id in past_recommend:
+        if id in movies_id:
+            movies_id.remove(id)
             continue
         else:
-            recommend = MovieRecommend(
-                user=user,
-                movie=movie,
-            )
-
-            movie_recommend.append(recommend)
-
-        curr_recommend.remove(id)
-
-    MovieRecommend.objects.bulk_create(
-        objs=movie_recommend,
-    )
-
-    if len(curr_recommend) > 0:
-        for id in curr_recommend:
-            instance = MovieRecommend.objects.get(
+            movie_recommend = MovieRecommend.objects.get(
                 user=user,
                 movie__id=id,
             )
-            instance.delete()
+            movie_recommend.delete()
+
+    if movies_id != []:
+        new_movie_recommend = []
+        for id in movies_id:
+            movie = Movie.objects.get(id=id)
+
+            movie_recommend = MovieRecommend(
+                user=user,
+                movie=movie,
+            )
+            new_movie_recommend.append(movie_recommend)
+
+        MovieRecommend.objects.bulk_create(
+            new_movie_recommend,
+        )
