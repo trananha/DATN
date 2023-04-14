@@ -143,11 +143,6 @@ class User(AbstractBaseUser):
         blank=True,
     )
 
-    recommend = models.TextField(
-        null=True,
-        blank=True,
-    )
-
     is_superuser = models.BooleanField(default= False)
     is_admin = models.BooleanField(default= False)
 
