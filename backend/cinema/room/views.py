@@ -85,3 +85,24 @@ def get_rooms_branch(request):
         instance=rooms,
         many=True,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def get_room_info(request):
+    user = request.user
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    id = data.get("room_id", "")
+
+    room = Room.objects.get(id=int(id))
+
+    return RoomSerializer(
+        instance=room,
+        many=False,
+    ).data

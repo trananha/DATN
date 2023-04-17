@@ -2,6 +2,8 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
 from django.conf import settings
 from django.core.mail import send_mail
+from django.template.loader import render_to_string
+
 from utils.api_decorator import json_response
 from utils.validate_input import (
     validate_email,
@@ -94,8 +96,17 @@ def reply_contact(request):
     name = contact.name
     topic = contact.topic
     email = contact.email
-
     subject = """Phản hồi từ BKU CINEMA"""
+
+    respond_html = render_to_string(
+        '../templates/reply_contact.html',
+        {
+            'name': name,
+            'topic': topic,
+            'reply': reply,
+        }
+    )
+
     message = "Xin chào {},\nCảm ơn bạn đã gửi liên hệ đến BKU CINEMA.\nVề {},\n{}\nChúc bạn một ngày tốt lành!"\
     .format(
         name,
@@ -112,6 +123,7 @@ def reply_contact(request):
         message=message,
         from_email=email_from,
         recipient_list=recipient_list,
+        html_message=respond_html,
     )
 
     contact.reply = reply

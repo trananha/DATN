@@ -10,6 +10,7 @@ from utils.format_output import *
 from utils.validate_input import validate_user
 from category.models import Category
 from attachment.models import Attachment
+from utils.enums import Attachment_type
 
 from .models import Movie, MovieUser, MovieCategory
 from .serializers import MovieSerializer
@@ -205,6 +206,7 @@ def create_movie(request):
         file_path='{}{}'.format('/image', file_storage.url(fname)),
         **data,
         user=user,
+        type=Attachment_type.POSTER,
     )
 
     movie = Movie.objects.create(
