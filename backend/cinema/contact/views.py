@@ -96,6 +96,7 @@ def reply_contact(request):
     name = contact.name
     topic = contact.topic
     email = contact.email
+    content = contact.content
     subject = """Phản hồi từ BKU CINEMA"""
 
     respond_html = render_to_string(
@@ -104,6 +105,7 @@ def reply_contact(request):
             'name': name,
             'topic': topic,
             'reply': reply,
+            'content': content,
         }
     )
 
