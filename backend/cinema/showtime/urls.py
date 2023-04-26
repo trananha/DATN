@@ -8,4 +8,5 @@ urlpatterns = [
     path('create/', views.create_showtime),
     path('list/', views.get_list_showtime),
     path('list_showtime_date/', views.get_showtimes_in_a_date),
+    path('custom/', views.edit_showtime),
 ]

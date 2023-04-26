@@ -7,7 +7,7 @@ from branch.models import Branch
 from movie.models import Movie
 from utils.api_decorator import json_response
 from utils.messages import *
-from utils.validate_input import validate_user
+from utils.validate_input import validate_user, validate_time
 from utils.scheduling import scheduling
 from branch.serializers import BranchSerializer
 
@@ -220,3 +220,48 @@ def get_showtimes_in_a_date(request):
     ).data
 
     return data
+
+@api_view(['POST'])
+@json_response
+def edit_showtime(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    showtime_uid = data.get('uid', None)
+    if showtime_uid is None:
+        raise ValidationError(UID_REQUIRED)
+    showtime = Showtime.objects.get(uid=showtime_uid)
+
+    movie_id = data.get('movie_id', None)
+    if movie_id is None:
+        movie = showtime.movie
+    else:
+        movie = Movie.get_by_id(id=movie_id)
+
+    show_time = data.get('time', None)
+    if show_time is None:
+        _time = showtime.show_time
+    else:
+        hour, minute = show_time.split(':')
+        hour = int(hour)
+        minute = int(minute)
+        validate_time(
+            hour=hour,
+            minute=minute,
+        )
+        _time = datetime.time(hour, minute, 0)
+
+    showtime.show_time = _time
+    showtime.movie = movie
+    showtime.save()
+
+    return ShowtimeSerializer(
+        instance=showtime,
+        many=False,
+    ).data
