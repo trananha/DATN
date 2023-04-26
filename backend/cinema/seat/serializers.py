@@ -9,17 +9,17 @@ from .models import (
 
 
 class ChairSerializer(serializers.ModelSerializer):
-    room = RoomSerializer(
-        many=False,
-        read_only=True,
-    )
+    # room = RoomSerializer(
+    #     many=False,
+    #     read_only=True,
+    # )
 
     class Meta:
         model = Chair
 
         fields = (
             'id',
-            'room',
+            # 'room',
             'name',
             'row_no',
             'column_no',

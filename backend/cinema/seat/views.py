@@ -7,9 +7,11 @@ from utils.api_decorator import json_response
 from utils.messages import *
 from utils.validate_input import validate_user
 from ticket.models import Ticket
+from room.models import Room
+from room.serializers import RoomSerializer
 
 from .models import Chair, Seat
-from .serializers import SeatSerializer
+from .serializers import SeatSerializer, ChairSerializer
 
 
 def create_chair(room, num_column, num_row):
@@ -166,3 +168,30 @@ def cancel_seat(request):
         instance=seats,
         many=True,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def get_chairs_room(request):
+    data = request.data.copy()
+
+    room_id = data.get('room_id', None)
+    if room_id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    room = Room.objects.get(id=room_id)
+
+    chairs = Chair.objects.filter(room__id=room_id)
+
+    data = {}
+    data['room'] = RoomSerializer(
+        instance=room,
+        many=False,
+    ).data
+
+    data['chair'] = ChairSerializer(
+        instance=chairs,
+        many=True,
+    ).data
+
+    return data
