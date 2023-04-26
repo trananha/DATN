@@ -100,22 +100,30 @@ function ManageRoomComp () {
                         onClick={() => setAddRoomVisible(true)}
                     >Thêm phòng chiếu
                     </Button>
-                    <AddRoom
-                        onClose={handleCloseAddRoom}
-                        isModalVisible={addRoomVisible}
-                        idBranch={id}
-                        getRooms={getAllRooms}
-                        type="add"
-                    />
-                    <AddRoom
-                        onClose={handleCloseEditRoom}
-                        isModalVisible={editRoomVisible}
-                        idBranch={id}
-                        type="edit"
-                        room={room}
-                        getRooms={getAllRooms}
-                        
-                    />
+                    {
+                        addRoomVisible &&
+                        <AddRoom
+                            onClose={handleCloseAddRoom}
+                            isModalVisible={addRoomVisible}
+                            idBranch={id}
+                            getRooms={getAllRooms}
+                            type="add"
+                        />
+
+                    }
+                    {
+                        editRoomVisible &&
+                        <AddRoom
+                            onClose={handleCloseEditRoom}
+                            isModalVisible={editRoomVisible}
+                            idBranch={id}
+                            type="edit"
+                            room={room}
+                            getRooms={getAllRooms}
+                            
+                        />
+
+                    }
                     
                 </div>
             </div>
@@ -126,11 +134,14 @@ function ManageRoomComp () {
                 clasName="table"
                 rowKey={setKey}
             />
-            <DeleteRoom
-                onClose={handleCloseDeleteRoom}
-                isModalVisible={deleteRoomVisible}
-                nameRoom={nameRoom}
-            />
+            {
+                deleteRoomVisible &&
+                <DeleteRoom
+                    onClose={handleCloseDeleteRoom}
+                    isModalVisible={deleteRoomVisible}
+                    nameRoom={nameRoom}
+                />
+            }
 
 
         </div>

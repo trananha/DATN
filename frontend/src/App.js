@@ -24,6 +24,8 @@ import ManageNews from './views/Admin/ManageNews';
 import ManageTicket from './views/Admin/ManageTicket';
 import Genre from './views/Genre';
 
+import Login from './views/User/Login';
+
 
 function App() {
   const {user} = useContext(UserContext)
@@ -42,6 +44,8 @@ function App() {
         <Route path={routeConstants.NEWS_ROUTE} element={<News/>}/>
         <Route path={routeConstants.GENRE_ROUTE} element={<Genre/>}/>
         <Route path={routeConstants.PAYMENT_ROUTE} element={<Payment/>}/>
+
+        <Route path={routeConstants.LOGIN_ROUTE} element={<Login/>}/>
 
 
         <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={user.admin? <ManageMovie/>: <Home/>}/>

@@ -105,24 +105,36 @@ function ManageBranchComp () {
                 clasName="table"
                 rowKey={setKey}
             />
-            <AddBranch
-                onClose={handleCloseAddBranch}
-                isModalVisible={addBranchVisible}
-                type="add"
-                getBranchs={getBranchs}
-            />
-            <AddBranch
-                onClose={handleCloseEditBranch}
-                isModalVisible={editBranchVisible}
-                type="edit"
-                branch={branch}
-                getBranchs={getBranchs}
-            />
-            <DeleteBranch
-                onClose={handleCloseDeleteBranch}
-                isModalVisible={deleteBranchVisible}
-                nameBranch={nameBranch}
-            />
+            {
+                addBranchVisible && 
+                <AddBranch
+                    onClose={handleCloseAddBranch}
+                    isModalVisible={addBranchVisible}
+                    type="add"
+                    getBranchs={getBranchs}
+                />
+            }
+            {
+                editBranchVisible &&
+                <AddBranch
+                    onClose={handleCloseEditBranch}
+                    isModalVisible={editBranchVisible}
+                    type="edit"
+                    branch={branch}
+                    getBranchs={getBranchs}
+                />
+
+            }
+            {
+                deleteBranchVisible &&
+                <DeleteBranch
+                    onClose={handleCloseDeleteBranch}
+                    isModalVisible={deleteBranchVisible}
+                    nameBranch={nameBranch}
+                />
+
+            }
+            
 
 
         </div>
