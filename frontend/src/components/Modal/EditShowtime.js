@@ -1,11 +1,47 @@
-import React, {memo} from "react";
-import {Modal, Form, Input, DatePicker} from "antd";
+import React, {memo, useEffect, useState, usememo} from "react";
+import {Modal, Form, Input, TimePicker, Select, Button, notification} from "antd";
+import { getAllMovies } from "../../services/MoviesService";
+import { customShowtime } from "../../services/ShowtimeService";
+import dayjs from 'dayjs';
+
+function EditShowTime({isModalVisible, onClose, showtime}) {
+    const [timeString, setTimeString] = useState('');
+    const [movies, setMovies] = useState([]);
+    const data = {
+        date: showtime.date,
+        uid: showtime.uid,
+        movie: showtime?.movie?.id || "",
+        show_time: showtime?.show_time || "",
+        is_locked: true,
+        room: showtime?.room?.name || "",
+        branch: showtime?.room?.branch?.name || ""
+    }
+    console.log(data)
+    
+    const handleEditShowtime = (value) => {
+        const submit = {
+            uid: showtime.uid,
+            movie_id: value.movie,
+            time: timeString
+        }
+        customShowtime(submit)
+            .then(result => {
+                if (result.isSuccess) {
+                    notification.success({message: 'Chỉnh sửa suất chiếu thành công'})
+                }
+            })
+    }
 
 
-function EditShowTime({isModalVisible, onClose, data}) {
+    useEffect(() => {
+        getAllMovies()
+            .then(result => {
+                if (result.isSuccess) setMovies(result.data)
+            })
+    }, [])
     return(
         <Modal
-            width={480}
+            width={600}
             footer={null}
             title="Thông tin suất chiếu"
             centered
@@ -16,9 +52,25 @@ function EditShowTime({isModalVisible, onClose, data}) {
             <Form
                 labelCol={{span: 6}}
                 className="form-add-Room"
-                onFinish={onFinish}
-                initialValues={date}
+                onFinish={handleEditShowtime}
+                initialValues={data}
             >
+                <Form.Item
+                    label="Mã suất chiếu"
+                    name="uid"
+
+                >
+                    <Input disabled
+                    />
+                </Form.Item>
+                <Form.Item
+                    label="Ngày chiếu"
+                    name="date"
+
+                >
+                    <Input disabled
+                    />
+                </Form.Item>
                 <Form.Item
                     label="Phim"
                     name="movie"
@@ -29,20 +81,58 @@ function EditShowTime({isModalVisible, onClose, data}) {
                         }
                     ]}
                 >
-                    <Input/>
+                    <Select
+                        options={movies.map(item => ({
+                            value: item.id,
+                            label: item.name
+                        }))}
+                        placeholder="Chọn phim để lập lịch"
+                    />
+                </Form.Item>
+                <Form.Item
+                    label="Giờ chiếu"
+                    name="time"
+                >
+                    <TimePicker
+                        format = 'HH:mm'
+                        onChange={(time, timeString) => setTimeString(timeString)}
+
+                    />
                 </Form.Item>
                 <Form.Item
                     label="Chi nhánh"
                     name="branch"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Vui lòng nhập tê'
-                        }
-                    ]}
+                    
                 >
-                    <Input/>
+                    <Input disabled/>
+                </Form.Item >
+                <Form.Item
+                    label="Phòng chiếu"
+                    name="room"
+                    
+                >
+                    <Input disabled/>
                 </Form.Item>
+                <Form.Item
+                    wrapperCol={{offset: 6}}
+                >
+                    <Button
+                        type="primary"
+                        htmlType="submit"
+                        
+                    >
+                        CẬP NHẬT
+                    </Button>
+                    <Button
+                        type="secondary"
+                        onClick={onClose}
+                        className="cancel-btn"
+                        
+                    >
+                        HỦY
+                    </Button>
+                </Form.Item>
+                
             </Form>
         </Modal>
     )

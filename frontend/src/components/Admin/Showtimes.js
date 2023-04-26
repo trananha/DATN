@@ -1,7 +1,8 @@
-import React, {memo, useEffect, useState} from "react";
+import React, {memo, useCallback, useEffect, useState} from "react";
 import { filterAllShowtimes } from "../../services/ShowtimeService";
-import {Table, Button, Input, Select, DatePicker, Space} from "antd";
-function Showtimes({data, nameBranch}) {
+import {Table, Button, Space} from "antd";
+import EditShowtime from "./../Modal/EditShowtime"
+function Showtimes({data, nameBranch, filter}) {
     const [firstData, setFirstData] = useState([]);
     const setKey = text => {
         return text.uid
@@ -41,12 +42,26 @@ function Showtimes({data, nameBranch}) {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',
-            render: () => (<Space>
-                <Button type="primary">Chỉnh sửa</Button>
+            render: (_, showtime) => (<Space>
+                <Button 
+                    type="primary"
+                    onClick={() => {
+                        setShowtime(showtime);
+                        setIsModalVisible(true);
+                    }}
+                >
+                        Chỉnh sửa
+                </Button>
                 <Button type="secondary">Xoá</Button>
             </Space>)
         }
     ]
+    const [showtime, setShowtime] = useState({});
+    const [isModalVisible, setIsModalVisible] = useState(false);
+    const handleCloseModal = useCallback(() => {
+        setIsModalVisible(false)
+        filter();
+    }, [])
 
     useEffect(() => {
         filterAllShowtimes({})
@@ -57,16 +72,29 @@ function Showtimes({data, nameBranch}) {
             })
     }, [])
 
-
+    console.log(firstData)
     return(
-        <Table
-            columns={columns}
-            dataSource={data? data: firstData}
-            clasName="table"
-            rowKey={setKey}
-            pagination={null}
-            title={() => <span>{nameBranch} </span>}
-        />
+        <>
+            <Table
+                columns={columns}
+                dataSource={data? data: firstData}
+                clasName="table"
+                rowKey={setKey}
+                pagination={null}
+                title={() => <span>{nameBranch} </span>}
+            />
+            {
+                isModalVisible && (
+                    <EditShowtime
+                        showtime={showtime}
+                        onClose={handleCloseModal}
+                        isModalVisible={isModalVisible}
+                    />
+                )
+            }
+            
+        </>
+        
     )
 }
 export default memo(Showtimes)

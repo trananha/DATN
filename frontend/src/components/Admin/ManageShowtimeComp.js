@@ -82,6 +82,7 @@ function ManageShowtimeComp () {
             <Showtimes
                 data={showtimes}
                 nameBranch={branch?.name || ""}
+                filter={handleFilterShowtime}
             />
         </div>
     )

@@ -1,26 +1,26 @@
 const times = [
     {
-        value: 1,
+        value: '09:30',
         label: '09:30',
     },
     {
-        value: 2,
+        value: '12:00',
         label: '12:00',
     },
     {
-        value: 3,
+        value: '14:30',
         label: '14:30',
     },
     {
-        value: 4,
+        value: '17:00',
         label: '17:00',
     },
     {
-        value: 5,
+        value: '19:30',
         label: '19:30',
     },
     {
-        value: 6,
+        value: '22:00',
         label: '22:00',
     },
 ]

@@ -282,7 +282,7 @@ a:hover {
 
 // date picker
 .ant-picker {
-    background-color: inherit;
+    background-color: $color--background-trans;
     border: 1px solid $color--primary;
     color: white;
     
@@ -507,5 +507,16 @@ a:hover {
 
 //
 .react-multiple-carousel__arrow {
+    background-color: $color--button;
+}
+
+// timepicker
+.ant-picker-time-panel-column > li.ant-picker-time-panel-cell .ant-picker-time-panel-cell-inner {
+    color: white;
+}
+.ant-picker-time-panel-column > li.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner {
+    background-color: $color--button;
+}
+.ant-picker-time-panel-column > li.ant-picker-time-panel-cell .ant-picker-time-panel-cell-inner:hover {
     background-color: $color--button;
 }
