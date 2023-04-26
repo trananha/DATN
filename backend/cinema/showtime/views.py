@@ -265,3 +265,23 @@ def edit_showtime(request):
         instance=showtime,
         many=False,
     ).data
+
+@api_view(['POST'])
+@json_response
+def delete_showtime(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    showtime_uid = data.get('uid', None)
+    if showtime_uid is None:
+        raise ValidationError(UID_REQUIRED)
+    showtime = Showtime.objects.get(uid=showtime_uid)
+    showtime.delete()
+
+    return "Success"
