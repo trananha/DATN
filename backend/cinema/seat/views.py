@@ -195,3 +195,27 @@ def get_chairs_room(request):
     ).data
 
     return data
+
+
+@api_view(['POST'])
+@json_response
+def edit_chair_info(request):
+    data = request.data.copy()
+
+    chair_id = data.get('chair_id', None)
+    if chair_id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    chair = Chair.objects.get(id=chair_id)
+
+    chair_type = data.get('type', chair.chair_type)
+    status = data.get('status', chair.status)
+
+    chair.chair_type = chair_type
+    chair.status = status
+    chair.save()
+
+    return ChairSerializer(
+        instance=chair,
+        many=False,
+    ).data
