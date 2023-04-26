@@ -3,9 +3,11 @@ import { Dropdown} from 'antd';
 import UserIcon from "../assets/icon/UserIcon";
 import Login from "./Modal/Login";
 import Signup from "./Modal/Signup";
+import { useNavigate } from "react-router-dom";
 import { UserOutlined, UserAddOutlined } from '@ant-design/icons';
 
 function Guest() {
+    const navigate = useNavigate();
     const [loginModalVisible, setLoginModalVisible] = useState(false);
     const handleCloseLogin = useCallback (() => {
         setLoginModalVisible(false);
@@ -18,9 +20,9 @@ function Guest() {
 
     const onClick = ({key}) => {
         if (key === 'login') {
-            setLoginModalVisible(true);
+            navigate('/login', { replace: false })
         } else if (key === 'signup') {
-            setSignupModalVisible(true);
+            navigate('/signup', { replace: false })
         }
     }
 

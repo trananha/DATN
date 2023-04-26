@@ -42,7 +42,9 @@ function Login() {
             <div className="logo">
                 <img src="./home.png" alt="home"/>
             </div>
-            <div className="form">
+            <div className="form login-modal">
+                <img src="/logo.png" alt="logo" />
+                <h1>ĐĂNG NHẬP</h1>
                 <Form
                     layout="vertical"
                     onFinish={handleLogin}
@@ -92,7 +94,16 @@ function Login() {
                             ĐĂNG NHẬP
                         </Button>
                     </Form.Item>
+                    
                 </Form>
+                <div className="action">
+                    <span>Chưa có tài khoản? 
+                        <span 
+                            className="hightlight"
+                            onClick={() => navigate("/signup", {replace: false})}
+                        >Đăng ký</span>
+                    </span>
+                </div>
             </div>
         </div>
     )
