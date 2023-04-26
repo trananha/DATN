@@ -7,4 +7,5 @@ urlpatterns = [
     path('add_user/', views.edit_field_user_in_seat),
     path('cancel/', views.cancel_seat),
     path('room/', views.get_chairs_room),
+    path('edit/', views.edit_chair_info),
 ]
