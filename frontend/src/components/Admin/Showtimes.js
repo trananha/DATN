@@ -2,6 +2,7 @@ import React, {memo, useCallback, useEffect, useState} from "react";
 import { filterAllShowtimes } from "../../services/ShowtimeService";
 import {Table, Button, Space} from "antd";
 import EditShowtime from "./../Modal/EditShowtime"
+import DeleteShowtime from "../Modal/DeleteShowtime";
 function Showtimes({data, nameBranch, filter}) {
     const [firstData, setFirstData] = useState([]);
     const setKey = text => {
@@ -47,21 +48,37 @@ function Showtimes({data, nameBranch, filter}) {
                     type="primary"
                     onClick={() => {
                         setShowtime(showtime);
-                        setIsModalVisible(true);
+                        setIsCustomModalVisible(true);
                     }}
                 >
                         Chỉnh sửa
                 </Button>
-                <Button type="secondary">Xoá</Button>
+                <Button 
+                    type="secondary"
+                    onClick={() => {
+                        setShowtime(showtime);
+                        setIsDeleteModalVisible(true)
+                    }}
+                >Xoá</Button>
             </Space>)
         }
     ]
     const [showtime, setShowtime] = useState({});
-    const [isModalVisible, setIsModalVisible] = useState(false);
-    const handleCloseModal = useCallback(() => {
-        setIsModalVisible(false)
+    const [isCustomModalVisible, setIsCustomModalVisible] = useState(false);
+    const handleCloseCustomModal = useCallback(() => {
+        setIsCustomModalVisible(false)
         filter();
     }, [])
+
+    const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+    const handleDeleteCloseModal = useCallback(() => {
+        setIsDeleteModalVisible(false)
+        filter();
+    }, [])
+
+
+
+
 
     useEffect(() => {
         filterAllShowtimes({})
@@ -84,11 +101,20 @@ function Showtimes({data, nameBranch, filter}) {
                 title={() => <span>{nameBranch} </span>}
             />
             {
-                isModalVisible && (
+                isCustomModalVisible && (
                     <EditShowtime
                         showtime={showtime}
-                        onClose={handleCloseModal}
-                        isModalVisible={isModalVisible}
+                        onClose={handleCloseCustomModal}
+                        isModalVisible={isCustomModalVisible}
+                    />
+                )
+            }
+            {
+                isDeleteModalVisible && (
+                    <DeleteShowtime
+                        uid={showtime.uid}
+                        onClose={handleDeleteCloseModal}
+                        isModalVisible={isDeleteModalVisible}
                     />
                 )
             }
