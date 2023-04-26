@@ -89,3 +89,5 @@ TAG_NAME_REQUIRED = "Tag's name is required"
 
 # Field input restriction
 FIELD_INPUT_TRUE_FALSE = 'Field input must be true or false'
+HOUR_RESTRICTION = 'Hour must be >=0 and <=23'
+MINUTE_RESTRICTION = 'Hour must be >=0 and <=59'

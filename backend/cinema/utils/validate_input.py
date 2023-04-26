@@ -59,3 +59,9 @@ def validate_user(user, admin_required=False):
 
         if user.is_admin == False and user.is_authenticated:
             raise ValidationError(PERMISSION_NOT_HAVE)
+
+def validate_time(hour, minute):
+    if not (hour>=0 and hour<=23):
+        raise ValidationError(HOUR_RESTRICTION)
+    if not (minute>=0 and minute<=59):
+        raise ValidationError(MINUTE_RESTRICTION)
