@@ -106,3 +106,35 @@ def get_room_info(request):
         instance=room,
         many=False,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def edit_room_info(request):
+    user = request.user
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    id = data.get('room_id', None)
+    if id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    room = Room.objects.get(id=int(id))
+
+    name = data.get("name", room.name)
+    num_column = int(data.get('num_column', room.num_column))
+    num_row = int(data.get('num_column', room.num_row))
+
+    room.name = name
+    room.num_column = num_column
+    room.num_row = num_row
+    room.save()
+
+    return RoomSerializer(
+        instance=room,
+        many=False,
+    ).data
