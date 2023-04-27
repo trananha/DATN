@@ -1,6 +1,6 @@
 import React, {memo, useContext, useEffect, useState} from "react"
 import {Row, Col, Select, Menu, notification} from "antd";
-import { HeartFilled, HeartOutlined, VideoCameraOutlined } from "@ant-design/icons";
+import { ConsoleSqlOutlined, HeartFilled, HeartOutlined, VideoCameraOutlined } from "@ant-design/icons";
 import tags from "../../utils/tags";
 import { useLocation } from "react-router-dom";
 import { getMoviesByTag } from "../../services/MoviesService";
@@ -10,7 +10,7 @@ import { UserContext } from "../UserProvider";
 import routeConstants from "../../utils/routeConstants";
 function GenreComp() {
     const tagURL = useLocation().search;
-    const [tag, setTag] = useState(new URLSearchParams(tagURL).get("tag"));
+    const tag = new URLSearchParams(tagURL).get("tag");
     const [movies, setMovies] = useState([]);
     const {user} = useContext(UserContext);
     const navigate = useNavigate();
@@ -57,18 +57,9 @@ function GenreComp() {
                                 icon: <VideoCameraOutlined/>
                             }))
                         }
-                        onClick={value => setTag(value.key)}
+                        // onClick={value => setTag(value.key)}
+                        onClick={value => navigate("/genre?tag=" + value.key, {replace: false})}
                     />
-                    {/* <Select
-                        defaultValue={tag? tag: tags[0]}
-                        className="select"
-                        size="large"
-                        onChange=
-                        options={tags.map((item) => ({
-                            value: item ,
-                            label: item 
-                        }))}
-                    /> */}
                    
                 </Col>
                 <Col sm={18} xs={24} className="list-movies">

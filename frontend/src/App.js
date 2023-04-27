@@ -26,6 +26,7 @@ import Genre from './views/Genre';
 
 import Login from './views/User/Login';
 import Signup from './views/User/Signup';
+import Activate from './views/User/Activate';
 
 function App() {
   const {user} = useContext(UserContext)
@@ -47,6 +48,7 @@ function App() {
 
         <Route path={routeConstants.LOGIN_ROUTE} element={<Login/>}/>
         <Route path={routeConstants.SIGNUP_ROUTE} element={<Signup/>}/>
+        <Route path={routeConstants.ACTIVATE_ROUTE} element={<Activate/>}/>
 
 
         <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={user.admin? <ManageMovie/>: <Home/>}/>
