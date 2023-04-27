@@ -1,9 +1,9 @@
 import React, {memo} from "react";
 import ManageBranchComp from "../../components/Admin/ManageBranchComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageBranch() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<ManageBranchComp/>}
         />
     )

@@ -136,3 +136,26 @@
 .ant-menu.ant-menu-dark, .ant-menu-dark .ant-menu-sub, .ant-menu.ant-menu-dark .ant-menu-sub {
     background-color: $color--background-trans;
 }
+
+
+.ant-layout-sider-children {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.layout-admin {
+    img {
+        height: 40px;
+        margin: 12px 0;
+    }
+    .ant-btn:hover, .ant-btn:focus, .ant-btn:active {
+        background: transparent;
+    }
+    .ant-btn:hover, .ant-btn:focus {
+        color: $color--button;
+        border-color: $color--button;
+    }
+}
+.ant-layout-sider-children .ant-menu.ant-menu-inline-collapsed {
+    width: 100%;
+}

@@ -1,12 +1,11 @@
 import React, {memo} from "react";
 import SchedulingComp from "../../components/Admin/SchedulingComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageBranch() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<SchedulingComp/>}
         />
     )
 }
-
 export default memo(ManageBranch);

@@ -1,9 +1,9 @@
 import React, {memo} from "react";
 import ManageNewsComp from "../../components/Admin/ManageNewsComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageNews() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<ManageNewsComp/>}
         />
     )

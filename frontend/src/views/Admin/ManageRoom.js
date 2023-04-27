@@ -1,9 +1,9 @@
 import React, {memo} from "react";
 import ManageRoomComp from "../../components/Admin/ManageRoomComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageRoom() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<ManageRoomComp/>}
         />
     )

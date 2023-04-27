@@ -1,9 +1,9 @@
 import React, {memo} from "react";
 import ManageContactComp from "../../components/Admin/ManageContactComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageContact() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<ManageContactComp/>}
         />
     )

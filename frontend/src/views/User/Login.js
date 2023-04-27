@@ -21,7 +21,8 @@ function Login() {
                 .then(data => {
                     console.log(data)
                     if(data.isSuccess) {
-                        navigate('/', { replace: true })
+                        if (data.data?.author?.is_admin) navigate('/admin-movie', {replace: true})
+                        else navigate('/', { replace: true })
                         notification.success({
                             message: 'Đăng nhập thành công!'
                         })

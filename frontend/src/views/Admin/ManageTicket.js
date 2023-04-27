@@ -1,9 +1,9 @@
 import React, {memo} from "react";
 import ManageTicketComp from "../../components/Admin/ManageTicketComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageTicket() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<ManageTicketComp/>}
         />
     )

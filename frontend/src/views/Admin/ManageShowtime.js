@@ -1,9 +1,9 @@
 import React, {memo} from "react";
 import ManageShowtimeComp from "../../components/Admin/ManageShowtimeComp";
-import MainLayout from "../Layout";
+import LayoutAdmin from "../LayoutAdmin";
 function ManageShowtime() {
     return (
-        <MainLayout
+        <LayoutAdmin
             content={<ManageShowtimeComp/>}
         />
     )
