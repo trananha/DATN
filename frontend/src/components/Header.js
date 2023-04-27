@@ -66,40 +66,9 @@ function HeaderComp() {
             key: '6',
         },
         {
-            label: 'QUẢN LÝ',
+            label: <NavLink to="admin/movie">QUẢN LÝ</NavLink>,
             key: '7',
-            children: [
-                {
-                    label: <NavLink to={routeConstants.ADMIN_MOVIE_ROUTE}>QUẢN LÝ PHIM</NavLink>,
-                    key: '8'
-                },
-                {
-                    label: <NavLink to={routeConstants.ADMIN_BRANCH_ROUTE}>QUẢN LÝ CHI NHÁNH</NavLink>,
-                    key: '9'
-                },
-                {
-                    label:<NavLink to={routeConstants.ADMIN_CONTACT_ROUTE}>QUẢN LÝ LIÊN HỆ</NavLink>,
-                    key: '10'
-                },
-                {
-                    label:<NavLink to={routeConstants.ADMIN_SHOWTIME_ROUTE}>QUẢN LÝ SUẤT CHIẾU</NavLink>,
-                    key: '11'
-                },
-                {
-                    label:<NavLink to={routeConstants.ADMIN_SCHEDULING_ROUTE}>LẬP LỊCH CHIẾU</NavLink>,
-                    key: '12'
-                },
-                {
-                    label:<NavLink to={routeConstants.ADMIN_NEWS_ROUTE}>QUẢN LÝ TIN TỨC</NavLink>,
-                    key: '13'
-                },
-                {
-                    label:<NavLink to={routeConstants.ADMIN_TICKET_ROUTE}>QUẢN LÝ VÉ</NavLink>,
-                    key: '14'
-                },
-
-
-            ]
+         
         }
     ]
     const items = [

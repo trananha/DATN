@@ -18,14 +18,14 @@ const SIGNUP_ROUTE = "/signup";
 const ACTIVATE_ROUTE = "/activate";
 
 const ADMIN_ROUTE = "/admin";
-const ADMIN_MOVIE_ROUTE = "/admin-movie";
-const ADMIN_BRANCH_ROUTE = "/admin-branch";
-const ADMIN_ROOM_ROUTE = "/admin-room";
-const ADMIN_CONTACT_ROUTE = "/admin-contact";
-const ADMIN_SHOWTIME_ROUTE = "/admin-showtime";
-const ADMIN_NEWS_ROUTE = "/admin-news";
-const ADMIN_SCHEDULING_ROUTE = "/admin-scheduling";
-const ADMIN_TICKET_ROUTE = "/admin-ticket";
+const ADMIN_MOVIE_ROUTE = "movie";
+const ADMIN_BRANCH_ROUTE = "branch";
+const ADMIN_ROOM_ROUTE = "room";
+const ADMIN_CONTACT_ROUTE = "contact";
+const ADMIN_SHOWTIME_ROUTE = "showtime";
+const ADMIN_NEWS_ROUTE = "news";
+const ADMIN_SCHEDULING_ROUTE = "scheduling";
+const ADMIN_TICKET_ROUTE = "ticket";
 
 const routeConstants = {
     HOME_ROUTE,

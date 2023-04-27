@@ -4,7 +4,7 @@ import { getAllMovies } from "../../services/MoviesService";
 import { createShowtimes } from "../../services/ShowtimeService";
 import { UserContext } from "../UserProvider";
 import dayjs from 'dayjs';
-function SchedulingComp() {
+function Scheduling() {
     const {user} = useContext(UserContext);
     const token = user.token;
    
@@ -121,4 +121,4 @@ function SchedulingComp() {
     )
 }
 
-export default memo(SchedulingComp);
+export default memo(Scheduling);

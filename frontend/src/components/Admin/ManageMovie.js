@@ -7,7 +7,7 @@ import { getAllMovies } from "../../services/MoviesService";
 import routeConstants from "../../utils/routeConstants";
 const {Search} = Input
 
-function ManageMovieComp () {
+function ManageMovie () {
 
     const [data, setData] = useState([]);
     const [movie, setMovie] = useState({});
@@ -139,4 +139,4 @@ function ManageMovieComp () {
         </div>
     )
 }
-export default memo(ManageMovieComp);
+export default memo(ManageMovie);

@@ -5,7 +5,7 @@ import { getAllBranchs } from "../../services/BranchService";
 import Showtimes from "./Showtimes";
 import moment from "moment";
 
-function ManageShowtimeComp () {
+function ManageShowtime () {
     const [showtimes, setShowtimes] = useState();
     const [branchs, setBranchs] = useState([]);
     const [branch, setBranch] = useState();
@@ -87,4 +87,4 @@ function ManageShowtimeComp () {
         </div>
     )
 }
-export default memo(ManageShowtimeComp);
+export default memo(ManageShowtime);

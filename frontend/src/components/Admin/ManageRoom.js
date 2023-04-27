@@ -7,7 +7,7 @@ import { useLocation } from "react-router-dom";
 const {Search} = Input
 
 
-function ManageRoomComp () {
+function ManageRoom () {
     const idBranch = useLocation().search;
     const id = new URLSearchParams(idBranch).get("id_branch");
 
@@ -147,4 +147,4 @@ function ManageRoomComp () {
         </div>
     )
 }
-export default memo(ManageRoomComp);
+export default memo(ManageRoom);

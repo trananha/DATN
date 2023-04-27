@@ -4,7 +4,7 @@ import { getNews } from "../../services/NewsService";
 import AddNews from "../Modal/AddNews";
 import { UserContext } from "../UserProvider";
 const {Search} = Input
-function ManageNewsComp () {
+function ManageNews () {
     const {user} = useContext(UserContext);
     const token = user.token;
     const [data, setData] = useState([]);
@@ -90,4 +90,4 @@ function ManageNewsComp () {
         </div>
     )
 }
-export default memo(ManageNewsComp);
+export default memo(ManageNews);

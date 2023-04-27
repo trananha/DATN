@@ -1,16 +1,24 @@
 import React, { memo, useState } from "react";
 import { Layout, Menu, Button} from 'antd';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Outlet } from "react-router-dom";
 import { MenuFoldOutlined, 
     VideoCameraOutlined,
     MenuUnfoldOutlined,
-    LogoutOutlined
+    LogoutOutlined,
+    BankOutlined,
+    ContactsOutlined,
+    FormOutlined,
+    ReadOutlined,
+    ProfileOutlined,
+    PlaySquareOutlined
+
+
 } from "@ant-design/icons";
 import { logout } from "../services/ProfileService";
 const { Content, Header, Sider} = Layout;
 
 
-function LayoutAdmin(props) {
+function LayoutAdmin() {
     const navigate = useNavigate();
     const [collapsed, setCollapsed] = useState(false);
 
@@ -25,39 +33,39 @@ function LayoutAdmin(props) {
 
     const menu = [
         {
-            key: 'admin-movie',
+            key: 'movie',
             label: 'QUẢN LÝ PHIM',
             icon: <VideoCameraOutlined/>
         },
         {
-            key: 'admin-branch',
+            key: 'branch',
             label: 'QUẢN LÝ CHI NHÁNH',
-            icon: <VideoCameraOutlined/>
+            icon: <BankOutlined/>
         },
         {
-            key: 'admin-contact',
+            key: 'contact',
             label: 'QUẢN LÝ LIÊN HỆ',
-            icon: <VideoCameraOutlined/>
+            icon: <ContactsOutlined/>
         },
         {
-            key: 'admin-showtime',
+            key: 'showtime',
             label: 'QUẢN LÝ SUẤT CHIẾU',
-            icon: <VideoCameraOutlined/>
+            icon: <PlaySquareOutlined/>
         },
         {
-            key: 'admin-news',
+            key: 'news',
             label: 'QUẢN LÝ TIN TỨC',
-            icon: <VideoCameraOutlined/>
+            icon: <ReadOutlined/>
         },
         {
-            key: 'admin-ticket',
+            key: 'ticket',
             label: 'QUẢN LÝ VÉ',
-            icon: <VideoCameraOutlined/>
+            icon: <ProfileOutlined/>
         },
         {
-            key: 'admin-scheduling',
+            key: 'scheduling',
             label: 'LẬP LỊCH CHIẾU',
-            icon: <VideoCameraOutlined/>
+            icon: <FormOutlined/>
         },
 
     ]
@@ -72,9 +80,9 @@ function LayoutAdmin(props) {
                 collapsible
                 collapsed={collapsed}
             >
-                <img src="./logo.png" alt="logo"/>
+                <img src="/logo.png" alt="logo"/>
                 <Menu
-                    onClick={value => navigate("/" + value.key, {replace: false})}
+                    onClick={value => navigate(value.key, {replace: false})}
                     theme="dark"
                     mode="inline"
                     items={menu}
@@ -103,11 +111,11 @@ function LayoutAdmin(props) {
                 </Header>
                 <Content
                     style={{
-                        marginLeft: "5%",
-                        marginRight: "5%"
+                        marginLeft: "2%",
+                        marginRight: "2%"
                     }}
                 >
-                    {props.content}
+                    <Outlet/>
 
                 </Content>
 

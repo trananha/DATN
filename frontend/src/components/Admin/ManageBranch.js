@@ -9,7 +9,7 @@ import { getAllBranchs } from "../../services/BranchService";
 const {Search} = Input
 
 
-function ManageBranchComp () {
+function ManageBranch () {
     const navigate = useNavigate();
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
@@ -50,7 +50,7 @@ function ManageBranchComp () {
             dataIndex: 'action',
             key: 'action',
             render: (_, branch) => <Space size="middle">
-                <span onClick={() => navigate(routeConstants.ADMIN_ROOM_ROUTE + `?id_branch=${branch.id}`, {replace: false})}>Xem phòng chiếu</span>
+                <span onClick={() => navigate("/admin/" + routeConstants.ADMIN_ROOM_ROUTE + `?id_branch=${branch.id}`, {replace: false})}>Xem phòng chiếu</span>
                 <span
                     onClick={() => {
                         setEditBranchVisible(true);
@@ -140,4 +140,4 @@ function ManageBranchComp () {
         </div>
     )
 }
-export default memo(ManageBranchComp);
+export default memo(ManageBranch);

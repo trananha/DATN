@@ -12,21 +12,24 @@ import Upcoming from './views/Upcoming';
 import Wishlist from './views/Wishlist';
 import News from './views/News';
 import Payment from "./views/Payment"
-import ManageMovie from './views/Admin/ManageMovie';
-import ManageBranch from './views/Admin/ManageBranch';
-import ManageContact from './views/Admin/ManageContact';
-import ManageRoom from './views/Admin/ManageRoom';
 import History from './views/History';
-import Scheduling from './views/Admin/Scheduling';
 import { UserContext } from './components/UserProvider';
-import ManageShowtime from './views/Admin/ManageShowtime';
-import ManageNews from './views/Admin/ManageNews';
-import ManageTicket from './views/Admin/ManageTicket';
 import Genre from './views/Genre';
+
+
+import ManageMovie from './components/Admin/ManageMovie';
+import ManageBranch from './components/Admin/ManageBranch';
+import ManageContact from './components/Admin/ManageContact';
+import ManageNews from './components/Admin/ManageNews';
+import ManageRoom from './components/Admin/ManageRoom';
+import ManageShowtime from './components/Admin/ManageShowtime';
+import ManageTicket from './components/Admin/ManageTicket';
+import Scheduling from './components/Admin/Scheduling';
 
 import Login from './views/User/Login';
 import Signup from './views/User/Signup';
 import Activate from './views/User/Activate';
+import LayoutAdmin from './views/LayoutAdmin';
 
 function App() {
   const {user} = useContext(UserContext)
@@ -51,14 +54,17 @@ function App() {
         <Route path={routeConstants.ACTIVATE_ROUTE} element={<Activate/>}/>
 
 
-        <Route path={routeConstants.ADMIN_MOVIE_ROUTE} element={user.admin? <ManageMovie/>: <Home/>}/>
-        <Route path={routeConstants.ADMIN_BRANCH_ROUTE} element={user.admin? <ManageBranch/>: <Home/>}/>
-        <Route path={routeConstants.ADMIN_CONTACT_ROUTE} element={user.admin? <ManageContact/> : <Home/>}/>
-        <Route path={routeConstants.ADMIN_ROOM_ROUTE} element={user.admin? <ManageRoom/> : <Home/>}/>
-        <Route path={routeConstants.ADMIN_SCHEDULING_ROUTE} element={user.admin? <Scheduling/> : <Home/>}/>
-        <Route path={routeConstants.ADMIN_SHOWTIME_ROUTE} element={<ManageShowtime/>}/>
-        <Route path={routeConstants.ADMIN_NEWS_ROUTE} element={user.admin? <ManageNews/> : <Home/>}/>
-        <Route path={routeConstants.ADMIN_TICKET_ROUTE} element={user.admin? <ManageTicket/> : <Home/>}/>
+
+        <Route path="/admin" element={user.admin? <LayoutAdmin/>: <Home/>}>
+          <Route path="movie" element={user.admin? <ManageMovie/>: <Home/>}/>
+          <Route path="branch" element={user.admin? <ManageBranch/>: <Home/>}/>
+          <Route path="room" element={user.admin? <ManageRoom/>: <Home/>}/>
+          <Route path="contact" element={user.admin? <ManageContact/>: <Home/>}/>
+          <Route path="showtime" element={user.admin? <ManageShowtime/>: <Home/>}/>
+          <Route path="news" element={user.admin? <ManageNews/>: <Home/>}/>
+          <Route path="ticket" element={user.admin? <ManageTicket/>: <Home/>}/>
+          <Route path="scheduling" element={user.admin? <Scheduling/>: <Home/>}/>
+        </Route>
       </Routes>
     </BrowserRouter>
   );

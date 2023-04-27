@@ -6,7 +6,7 @@ import { UserContext } from "../UserProvider";
 const {Search} = Input
 
 
-function ManageContactComp () {
+function ManageContact () {
     const {user} = useContext(UserContext);
     const token = user.token;
     const [data, setData] = useState([]);
@@ -131,4 +131,4 @@ function ManageContactComp () {
         </div>
     )
 }
-export default memo(ManageContactComp);
+export default memo(ManageContact);

@@ -6,7 +6,7 @@ import { UserContext } from "../UserProvider";
 const {Search} = Input
 
 
-function ManageTicketComp () {
+function ManageTicket () {
     const {user} = useContext(UserContext)
     const navigate = useNavigate();
     const [data, setData] = useState([]);
@@ -104,4 +104,4 @@ function ManageTicketComp () {
         </div>
     )
 }
-export default memo(ManageTicketComp);
+export default memo(ManageTicket);
