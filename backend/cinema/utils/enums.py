@@ -19,6 +19,7 @@ class Status(models.TextChoices):
 class Attachment_type(models.TextChoices):
     AVATAR = 'AVATAR'
     POSTER = 'MOVIE_POSTER'
+    NEWS = 'NEWS_IMAGE'
 
 @unique
 class AttachmentStorageType(models.TextChoices):
