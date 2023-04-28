@@ -1,10 +1,11 @@
-import React, {memo, useContext} from "react";
-import { Modal, Input, notification,Button, Form } from 'antd';
-import { LockOutlined, MailOutlined } from '@ant-design/icons';
+import React, {memo, useState} from "react";
+import { Input, notification,Button, Form } from 'antd';
+import { LockOutlined} from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
-
+import OtpInput from 'react-otp-input';
 function Activate() {
     const navigate = useNavigate();
+    const [otp, setOtp] = useState('');
     const handleSubmit = data => {
         if (data.password.length < 6) {
             notification.error({message: 'Mật khẩu phải có ít nhất 6 kí tự'})
@@ -22,7 +23,25 @@ function Activate() {
             </div>
             <div className="form login-modal">
                 <img src="/logo.png" alt="logo" />
-                <h1>NHẬP MẬT KHẨU</h1>
+                <h1>KÍCH HOẠT TÀI KHOẢN</h1>
+                <span className="otp-message">Nhập mã xác thực được gửi đến email của bạn:</span>
+                
+                <div className="otp-wrapper">
+                    <OtpInput
+                        inputStyle={{
+                            width: 40,
+                            color: 'white',
+                            fontSize: 24,
+                            border: '1px solid #643d75',
+                            margin: '0 4px',
+                        }}
+                        value={otp}
+                        onChange={setOtp}
+                        numInputs={6}
+                        renderInput={(props) => <input {...props} />}
+                    />
+
+                </div>
                 <Form
                     layout="vertical"
                     onFinish={handleSubmit}

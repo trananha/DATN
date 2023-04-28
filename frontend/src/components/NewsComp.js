@@ -6,6 +6,7 @@ function NewsComp() {
     useEffect(() => {
         getNews()
             .then(result => {
+                console.log(result.data)
                 if (result.isSuccess) setData(result.data)
             })
     }, [])
@@ -17,11 +18,11 @@ function NewsComp() {
                     <div className="list-news">
                     {
                         data.map((item, index) => 
-                        <Row gutter={6} className="news-item" key={index}>
-                            <Col md={8} sm={24}> 
-                                <img src="/background.jpg"/>
+                        <Row gutter={12} className="news-item" key={index}>
+                            <Col md={4} xs={6} style={{paddingLeft: 0}}> 
+                                <img src={(item && item.attachment && `${item.attachment.file_path}`) ||"/background.jpg"}/>
                             </Col>
-                            <Col md={16} sm={24} className="info">
+                            <Col md={20} xs={18} className="info">
                                 <div className="main-info">
                                     <div className="title">{item.title || ""}</div>
                                     <div className="sub-info">

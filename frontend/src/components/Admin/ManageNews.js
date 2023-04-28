@@ -10,10 +10,15 @@ function ManageNews () {
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
 
+    const [news, setNews] = useState('');
     const [addNewsVisible, setAddNewsVisible] = useState(false);
-    const [nameNews, setNameNews] = useState('');
     const handleCloseAddNews = useCallback(() => {
         setAddNewsVisible(false);
+    }, [])
+
+    const [editNewsVisible, setEditNewsVisible] = useState(false);
+    const handleCloseEditNews = useCallback(() => {
+        setEditNewsVisible(false);
     }, [])
 
 
@@ -37,6 +42,21 @@ function ManageNews () {
             dataIndex: 'date',
             key: 'date',
         },
+        {
+            title: 'Hành động',
+            dataIndex: 'action',
+            key: 'action',
+            render: (_, news) => <Space size="middle">
+                <span
+                    onClick={() => {
+                        setEditNewsVisible(true);
+                        setNews(news);
+                    }}
+                >
+                    Chỉnh sửa
+                </span>
+            </Space>
+        }
     ]
 
     const getAllNews = useCallback(() => {
@@ -81,11 +101,25 @@ function ManageNews () {
                 clasName="table"
                 rowKey={setKey}
             />
-            <AddNews
-                onClose={handleCloseAddNews}
-                isModalVisible={addNewsVisible}
-                getNews={getAllNews}
-            />
+            {
+                addNewsVisible && 
+                <AddNews
+                    onClose={handleCloseAddNews}
+                    isModalVisible={addNewsVisible}
+                    getNews={getAllNews}
+                    type="add"
+                />
+            }
+            {
+                editNewsVisible && 
+                <AddNews
+                    onClose={handleCloseEditNews}
+                    isModalVisible={editNewsVisible}
+                    getNews={getAllNews}
+                    type="edit"
+                    news={news}
+                />
+            }
            
         </div>
     )

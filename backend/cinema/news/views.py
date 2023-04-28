@@ -32,6 +32,7 @@ def create_news(request):
     file_storage = FileSystemStorage(location='../../frontend/public/image/')
     fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.datetime.now()}"
+    
 
     title = data.pop('title', None)[0]
     author = data.pop('author', None)[0]
@@ -54,6 +55,8 @@ def create_news(request):
         type=Attachment_type.NEWS,
     )
 
+    
+
     if date != datetime.datetime.now():
         day, month, year = date.split('-')
         date = datetime.date(
@@ -63,6 +66,7 @@ def create_news(request):
         )
 
     news = News.objects.create(
+        attachment = new_attachment,
         title=title,
         content=content,
         author=author,
