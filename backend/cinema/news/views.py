@@ -33,15 +33,6 @@ def create_news(request):
     fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.datetime.now()}"
 
-    new_attachment = Attachment.objects.create(
-        file_name=file_name,
-        display_name=file.name,
-        file_path='{}{}'.format('/image', file_storage.url(fname)),
-        **data,
-        user=user,
-        type=Attachment_type.NEWS,
-    )
-
     title = data.pop('title', None)[0]
     author = data.pop('author', None)[0]
     content = data.pop('content', None)[0]
@@ -54,8 +45,16 @@ def create_news(request):
     if content is None:
         raise ValidationError(NEWS_CONTENT_IS_EMPTY)
 
+    new_attachment = Attachment.objects.create(
+        file_name=file_name,
+        display_name=file.name,
+        file_path='{}{}'.format('/image', file_storage.url(fname)),
+        **data,
+        user=user,
+        type=Attachment_type.NEWS,
+    )
+
     if date != datetime.datetime.now():
-        print(date)
         day, month, year = date.split('-')
         date = datetime.date(
             year=int(year),
