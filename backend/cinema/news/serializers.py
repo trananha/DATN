@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from attachment.serializers import AttachmentSerializer
+
 from .models import News
 
 
@@ -12,6 +14,11 @@ class NewsSerializer(serializers.ModelSerializer):
         format="%d/%m/%Y",
     )
 
+    attachment = AttachmentSerializer(
+        many=False,
+        read_only=True,
+    )
+
     class Meta:
         model = News
 
@@ -22,6 +29,7 @@ class NewsSerializer(serializers.ModelSerializer):
             'content',
             'date',
             'created_at',
+            'attachment',
         )
 
         read_only_fields = fields

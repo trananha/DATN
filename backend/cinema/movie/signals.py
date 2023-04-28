@@ -56,11 +56,16 @@ def update_recommended_movie(sender, instance, **kwargs):
         for id in movies_id:
             movie = Movie.objects.get(id=id)
 
-            movie_recommend = MovieRecommend(
+            if not MovieUser.objects.filter(
                 user=user,
                 movie=movie,
-            )
-            new_movie_recommend.append(movie_recommend)
+                hidden=True,
+            ).exists():
+                movie_recommend = MovieRecommend(
+                    user=user,
+                    movie=movie,
+                )
+                new_movie_recommend.append(movie_recommend)
 
         MovieRecommend.objects.bulk_create(
             new_movie_recommend,
