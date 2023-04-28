@@ -33,6 +33,7 @@ def create_news(request):
     fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.datetime.now()}"
     
+
     title = data.pop('title', None)[0]
     author = data.pop('author', None)[0]
     content = data.pop('content', None)[0]
@@ -57,7 +58,6 @@ def create_news(request):
     
 
     if date != datetime.datetime.now():
-        print(date)
         day, month, year = date.split('-')
         date = datetime.date(
             year=int(year),

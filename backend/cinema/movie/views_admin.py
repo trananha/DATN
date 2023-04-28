@@ -183,7 +183,6 @@ def create_movie(request):
 
     data = request.POST.copy()
 
-    print(data)
     """Create attachment for movie image"""
     file = request.FILES.pop('file')[0]
 
