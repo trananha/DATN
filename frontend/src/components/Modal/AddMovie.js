@@ -48,10 +48,13 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
             title= {type === "add"? "Thêm phim": "Thông tin phim"}
             footer={null}
         >
-            <AddImage
-                image={attachment}
-                setAttachment={setAttachment}
-            />
+            {
+                type === "add" && 
+                <AddImage
+                    image={attachment}
+                    setAttachment={setAttachment}
+                />
+            }
            <Form
                 labelCol={{span: 6}}
                 className="form-add-movie"

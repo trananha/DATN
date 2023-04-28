@@ -66,7 +66,7 @@ function HeaderComp() {
             key: '6',
         },
         {
-            label: <NavLink to="admin/movie">QUẢN LÝ</NavLink>,
+            label: <NavLink to="/admin/movie">QUẢN LÝ</NavLink>,
             key: '7',
          
         }

@@ -1,25 +1,54 @@
 import React, {memo, useContext, useState} from "react";
 import { Button, Form, Input, Modal, DatePicker, notification} from 'antd';
-import { addNews } from "../../services/NewsService";
-function AddNews({isModalVisible, onClose, getNews}) {
-    const [dateString, setDateString] = useState('');
-    
+import { addNews, editNews } from "../../services/NewsService";
+import AddImage from "./AddImage";
+import moment from "moment";
+function AddNews({isModalVisible, onClose, getNews, news, type}) {
+    const [attachment, setAttachment] = useState([]);
+    const [dateString, setDateString] = useState();
     const changeDate = (date, dateString) => setDateString(dateString)
 
+
     const onFinish = (values) => {
-        const submitValues = {
-            ...values,
-            date: dateString
+        if (type === "add"){
+            const submitValues =  {
+                ...values,
+                date: dateString,
+                file: attachment
+            }
+            console.log(submitValues)
+            addNews(submitValues)
+                .then(result => {
+                    if (result.isSuccess) {
+                        notification.success({message: "Thêm tin tức thành công"})
+                        getNews();
+                        onClose();
+                    }
+                })
+
+        } else {
+            const submitValues = (dateString)? {
+                title: values.title,
+                content: values.content,
+                author: values.content,
+                date: dateString,
+                id: news.id
+            } : {
+                title: values.title,
+                content: values.content,
+                author: values.content,
+                id: news.id
+            }
+            console.log(submitValues)
+            editNews(submitValues)
+                .then(result => {
+                    if (result.isSuccess) {
+                        notification.success({message: "Cập nhật thành công"})
+                        getNews();
+                        onClose();
+                    }
+                })
         }
-        console.log(submitValues)
-        addNews(submitValues)
-            .then(result => {
-                if (result.isSuccess) {
-                    notification.success({message: "Thêm tin tức thành công"})
-                    getNews();
-                    onClose();
-                }
-            })
     }
     return (
         <Modal
@@ -28,13 +57,25 @@ function AddNews({isModalVisible, onClose, getNews}) {
             open={isModalVisible}
             onCancel={onClose}
             width={600}
-            title="Thêm tin tức"
+            title={type === "add"? "Thêm tin tức": "Thông tin"}
             footer={null}
         >
+            {
+                type === "add" && 
+                <AddImage
+                    image={attachment}
+                    setAttachment={setAttachment}
+                />
+            }
+            
            <Form
                 labelCol={{span: 6}}
                 className="form-add-News"
                 onFinish={onFinish}
+                initialValues={news && {
+                    ...news,
+                    date: moment(news.date, "DD/MM/YYYY")
+                }}
            >
                 <Form.Item
                     label="Tên tiêu đề"
@@ -87,7 +128,10 @@ function AddNews({isModalVisible, onClose, getNews}) {
                         }
                     ]}
                 >
-                    <Input.TextArea placeholder="Nhập nội dung"/>
+                    <Input.TextArea 
+                        placeholder="Nhập nội dung"
+                        style={{height: 200}}
+                    />
                 </Form.Item>
 
                 
@@ -99,7 +143,7 @@ function AddNews({isModalVisible, onClose, getNews}) {
                         htmlType="submit"
                         
                     >
-                        THÊM TIN TỨC
+                        {type === "add"? "THÊM TIN TỨC" : "CẬP NHẬT"}
                     </Button>
                     <Button
                         type="secondary"
