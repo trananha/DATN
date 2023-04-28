@@ -8,4 +8,5 @@ urlpatterns = [
     path('user_info/', views.get_user_info),
     path('set_avatar/', views.set_avatar),
     path('edit/', views.edit_user_info),
+    path('activate/', views.activate),
 ]
