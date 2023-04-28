@@ -2,28 +2,33 @@ from datetime import datetime
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound, ValidationError
 from django.core.files.storage import FileSystemStorage
+from django.conf import settings
+from django.template.loader import render_to_string
+import string
+import random
 
 from utils.api_decorator import json_response
 from utils.enums import Type
-from utils.messages import (
-    ACCOUNT_ACTIVE,
-    ACCOUNT_NOT_ACTIVE,
-    NOT_FOUND_USER,
-    NOT_SAME_PASSWORD,
-    WRONG_PASSWORD,
-    PLEASE_LOGIN,
-)
-# from utils.send_email import send_email
+from utils.messages import *
 from utils.validate_input import (validate_email, validate_fullname,
                                   validate_nickname, validate_password,
                                   validate_phone_number, validate_user)
-from utils.enums import Attachment_type
-from attachment.serializers import AttachmentSerializer
-
+from utils.services.mail.send_email import *
 from attachment.models import Attachment
 
 from .models import User
 from .serializers import UserSerializer
+
+
+def get_six_digit_code():
+    all_chars = list(string.digits)
+    random.shuffle(all_chars)
+    code = ''
+
+    for char in all_chars[:6]:
+        code += char
+
+    return code
 
 
 @api_view()
@@ -62,7 +67,6 @@ def sign_up(request):
     email = data.get('email', None)
     fullname = data.get('full_name', None)
     nickname = data.get('nick_name', fullname)
-    password = data.get('password', None)
 
     validate_email(email=email)
     validate_fullname(full_name=fullname)
@@ -70,11 +74,12 @@ def sign_up(request):
 
     try:
         exist_user = User.get_user(email=email)
+
         if (exist_user.active):
             raise ValidationError(ACCOUNT_ACTIVE)
         else:
             raise ValidationError(ACCOUNT_NOT_ACTIVE)
-    except NotFound:
+    except User.NotFound:
         username = email.split('@')[0]
         user = User.objects.create(
             email=email,
@@ -82,18 +87,18 @@ def sign_up(request):
             full_name=fullname,
             nick_name=nickname,
             active=True,
-            password=password,
             is_superuser=False,
             is_admin=False,
         )
 
-        user.set_password(password)
-        user.save()
+        code = get_six_digit_code()
+        user.activate_code = code
 
-        # send_email(
-        #     user=user,
-        #     type_email=Type.ACTIVATE,
-        # )
+        send_activate_account(
+            name=fullname,
+            email=email,
+            code=code,
+        )
 
         return UserSerializer(
             instance=user,
@@ -166,3 +171,32 @@ def set_avatar(request):
         instance=user,
         many=False,
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def activate(request):
+    data = request.data.copy()
+    email = data.get('email', None)
+    code = data.get('code', None)
+    password = data.get('password', None)
+
+    user = User.get_user(email=email)
+
+    if code is None:
+        raise ValidationError(ACTIVATE_CODE_EMPTY)
+
+    if code == user.activate_code:
+        user.active = True
+        user.activate_code = None
+
+        user.password = password
+        user.set_password(password)
+        user.save()
+
+        return UserSerializer(
+            instance=user,
+            many=False,
+        ).data
+    else:
+        raise ValidationError(ACTIVATE_CODE_WRONG)

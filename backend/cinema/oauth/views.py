@@ -4,7 +4,6 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from datetime import datetime, timedelta
 
 from utils.api_decorator import json_response
-# from utils.send_email import send_email
 from utils.enums import Type
 from utils.validate_input import validate_email, validate_password
 from utils.messages import *
@@ -25,8 +24,8 @@ def log_in(request):
 
     user = User.get_user(email=email) 
 
-    # if (not user.active):
-    #     raise ValidationError(ACCOUNT_NOT_ACTIVE)
+    if (not user.active):
+        raise ValidationError(ACCOUNT_NOT_ACTIVE)
 
     if (not user.check_password(password)):
         raise ValidationError(WRONG_PASSWORD)

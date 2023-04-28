@@ -4,12 +4,14 @@ from django.conf import settings
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 
+from utils.enums import Type
 from utils.api_decorator import json_response
 from utils.validate_input import (
     validate_email,
     validate_user,
 )
 from utils.messages import *
+from utils.services.mail.send_email import *
 
 from .models import Contact
 from .serializers import ContactSerializer
@@ -93,45 +95,19 @@ def reply_contact(request):
     if reply is None:
         raise ValidationError(CONTACT_REPLY_EMPTY)
 
-    name = contact.name
-    topic = contact.topic
-    email = contact.email
-    content = contact.content
-    subject = """Phản hồi từ BKU CINEMA"""
-
-    respond_html = render_to_string(
-        '../templates/reply_contact.html',
-        {
-            'name': name,
-            'topic': topic,
-            'reply': reply,
-            'content': content,
-        }
-    )
-
-    message = "Xin chào {},\nCảm ơn bạn đã gửi liên hệ đến BKU CINEMA.\nVề {},\n{}\nChúc bạn một ngày tốt lành!"\
-    .format(
-        name,
-        topic,
-        reply,
-    )
-
-    email_from = settings.EMAIL_HOST_USER
-
-    recipient_list = [email]
-
-    send_mail(
-        subject=subject,
-        message=message,
-        from_email=email_from,
-        recipient_list=recipient_list,
-        html_message=respond_html,
+    send_contact_reply(
+        name=contact.name,
+        topic=contact.topic,
+        email=contact.email,
+        content=contact.content,
+        reply=reply,
     )
 
     contact.reply = reply
     contact.is_replied = True
     contact.save()
 
-    return {
-        message
-    }
+    return ContactSerializer(
+        instance=contact,
+        many=False
+    ).data

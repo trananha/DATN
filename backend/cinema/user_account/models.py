@@ -63,8 +63,8 @@ class User(AbstractBaseUser):
 
     password = models.CharField(
         max_length=255,
-        null=False,
-        blank=False,
+        null=True,
+        blank=True,
     )
 
     email = models.CharField(
@@ -139,6 +139,12 @@ class User(AbstractBaseUser):
 
     updated_at = models.DateTimeField(
         auto_now=True,
+        null=True,
+        blank=True,
+    )
+
+    activate_code = models.CharField(
+        max_length=6,
         null=True,
         blank=True,
     )

@@ -225,6 +225,6 @@ class ResponseType(models.TextChoices):
 
 @unique
 class Type(models.TextChoices):
-    ACTIVATE= 'ACTIVATE' 
-    RESET_PASSWORD= 'RESET_PASSWORD' 
-    FOLLOWER_POST= 'FOLLOWER_POST'
+    ACTIVATE = '[BKU CINEMA] Kích hoạt tài khoản'
+    RESET_PASSWORD = '[BKU CINEMA] Reset mật khẩu'
+    CONTACT_REPLY = 'Phản hồi từ BKU CINEMA'

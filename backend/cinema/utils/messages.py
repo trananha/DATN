@@ -91,3 +91,5 @@ TAG_NAME_REQUIRED = "Tag's name is required"
 FIELD_INPUT_TRUE_FALSE = 'Field input must be true or false'
 HOUR_RESTRICTION = 'Hour must be >=0 and <=23'
 MINUTE_RESTRICTION = 'Hour must be >=0 and <=59'
+ACTIVATE_CODE_EMPTY = 'Code for activate account is empty'
+ACTIVATE_CODE_WRONG = 'Code for activate account is wrong'
