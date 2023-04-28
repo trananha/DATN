@@ -92,22 +92,7 @@ function Signup() {
                             placeholder="Nhập tên đăng nhập"
                         />
                     </Form.Item>
-                    <Form.Item
-                        label="Mật khẩu"
-                        name="password"
-                        rules={[
-                            {
-                                required: true,
-                                message: 'Vui lòng nhập mật khẩu'
-                            }
-                        ]}
-                    >
-                        <Input.Password 
-                            size="large"
-                            prefix={<LockOutlined/>}
-                            placeholder="Nhập mật khẩu"
-                        />
-                    </Form.Item>
+                  
                     <Form.Item
                     >
                         <Button
