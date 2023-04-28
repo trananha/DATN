@@ -3,9 +3,15 @@ from datetime import datetime
 from django.core.files.storage import FileSystemStorage
 from rest_framework.decorators import api_view
 from utils.api_decorator import json_response
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 
 from .models import Attachment
 from .serializers import AttachmentSerializer
+
+
+test_param = openapi.Parameter('test', openapi.IN_QUERY, description="test manual param", type=openapi.TYPE_BOOLEAN)
+user_response = openapi.Response('response description', AttachmentSerializer)
 
 
 @api_view(['POST'])
