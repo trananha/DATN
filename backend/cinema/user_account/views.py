@@ -95,7 +95,6 @@ def sign_up(request):
         user.activate_code = code
 
         send_activate_account(
-            name=fullname,
             email=email,
             code=code,
         )

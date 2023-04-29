@@ -57,18 +57,16 @@ def send_contact_reply(name, topic, email, content, reply):
     )
 
 
-def send_activate_account(name, email, code):
+def send_activate_account(email, code):
     respond_html = render_to_string(
         '../templates/activate_account.html',
         {
-            'name': name,
             'code': code,
         }
     )
 
-    message = "Xin chào {},\nCảm ơn bạn đã gửi liên hệ đến BKU CINEMA.\nVề {},\n{}\nChúc bạn một ngày tốt lành!"\
+    message = "Xin chào {},\nCảm ơn bạn đã đăng kí tài khoản tại BKU CINEMA!\nVui lòng sử dụng mã xác thực bên dưới để kích hoạt tài khoản:\n{}\nNếu bạn không đăng kí tài khoản tại BKU CINEMA, vui lòng bỏ qua email này."\
     .format(
-        name,
         code,
     )
 
