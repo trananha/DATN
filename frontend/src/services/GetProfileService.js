@@ -2,7 +2,8 @@
 import { API_URL, getResponse} from "./utils";
 
 
-export const getProfile = async (token) => {
+export const getProfile = async () => {
+    const token = JSON.parse(localStorage.getItem('token'))
     const url = API_URL + "users/info/";
     let result;
     await fetch(url, {

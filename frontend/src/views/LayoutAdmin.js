@@ -1,6 +1,7 @@
 import React, { memo, useState } from "react";
 import { Layout, Menu, Button} from 'antd';
 import { useNavigate, Outlet } from "react-router-dom";
+import routeConstants from "./../utils/routeConstants"
 import { MenuFoldOutlined, 
     VideoCameraOutlined,
     MenuUnfoldOutlined,
@@ -10,7 +11,8 @@ import { MenuFoldOutlined,
     FormOutlined,
     ReadOutlined,
     ProfileOutlined,
-    PlaySquareOutlined
+    PlaySquareOutlined,
+    HomeOutlined
 
 
 } from "@ant-design/icons";
@@ -104,10 +106,18 @@ function LayoutAdmin() {
                             fontSize: '18px',
                         }}
                     />
-                    <Button
-                        icon={<LogoutOutlined/>}
-                        onClick={() => handleLogout()}
-                    />
+                    <div className="right">
+                        <Button
+                            style={{marginRight: 8}}
+                            icon={<HomeOutlined/>}
+                            onClick={() => navigate(routeConstants.HOME_ROUTE, {replace: false})}
+                        />
+                        <Button
+                            icon={<LogoutOutlined/>}
+                            onClick={() => handleLogout()}
+                        />
+
+                    </div>
                 </Header>
                 <Content
                     style={{

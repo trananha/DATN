@@ -6,7 +6,7 @@ from .models import User
 
 
 class UserSerializer(serializers.ModelSerializer):
-    avatar = AttachmentSerializer(read_only=True, many=True)
+    avatar = AttachmentSerializer(read_only=True, many=False)
     class Meta:
         model = User
         fields = (

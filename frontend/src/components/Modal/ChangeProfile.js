@@ -1,13 +1,17 @@
-import React, {memo, useState} from "react";
-import { Modal, notification, Form, Input, Button, Radio } from 'antd';
-import AddImage from "./AddImage";
+import React, {memo} from "react";
+import { Modal, notification, Form, Input, Button, DatePicker} from 'antd';
+import { editProfile } from "../../services/ProfileService";
 
-function ChangeProfile({onClose, isModalVisible, profile}) {
-    const [attachment, setAttachment] = useState();
+function ChangeProfile({onClose, isModalVisible, profile, handleGetProfile}) {
     const onFinish = (values) => {
-       
-        console.log(values);
-        // onClose();
+        editProfile(values)
+            .then(result => {
+                if (result.isSuccess) {
+                    notification.success({message: 'Cập nhật thông tin thành công'})
+                    handleGetProfile();
+                }
+            })
+
         // notification.success({
         //     message: 'Bạn đã chỉnh sửa thông tin thành công!',
         //   });
@@ -24,10 +28,6 @@ function ChangeProfile({onClose, isModalVisible, profile}) {
             title="Chỉnh sửa thông tin"
             footer={null}
         >
-            <AddImage
-                image={attachment}
-                setAttachment={setAttachment}
-            />
             
             <Form
                 labelCol={{span: 6}}
@@ -51,20 +51,7 @@ function ChangeProfile({onClose, isModalVisible, profile}) {
                     />
                 </Form.Item>
 
-                <Form.Item
-                    label="Tên đăng nhập"
-                    name="username"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Vui lòng nhập tên đăng nhập!'
-                        }
-                    ]}
-                >
-                    <Input
-                        placeholder="Nhập tên đăng nhập"
-                    />
-                </Form.Item>
+              
                 <Form.Item
                     label="Nickname"
                     name="nick_name"
@@ -84,40 +71,8 @@ function ChangeProfile({onClose, isModalVisible, profile}) {
                     />
                 </Form.Item>
 
-                <Form.Item
-                    label="Email"
-                    name="email"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Vui lòng nhập email!'
-                        }
-                    ]}
-                >
-                    <Input/>
-                </Form.Item>
-
-                {/* <Form.Item
-                    label="Ngày sinh"
-                    name="birthdayDate"
-                >
-                    <DatePicker
-                        //defaultValue={dateValue(data.birthday)}
-                        placeholder="Chọn ngày"
-                        format={dateFormat}
-                    />
-                </Form.Item> */}
-
-                <Form.Item
-                    label="Giới tính"
-                    name="gender"
-                >
-                    <Radio.Group>
-                        <Radio value="male">Nam</Radio>
-                        <Radio value="female">Nữ</Radio>
-                        <Radio value="other">Khác</Radio>
-                    </Radio.Group>
-                </Form.Item>
+           
+              
 
                 <Form.Item
                     label="Địa chỉ"

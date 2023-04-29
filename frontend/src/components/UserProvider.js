@@ -26,7 +26,7 @@ const UserProvider = ({children}) => {
                             auth: true,
                             admin: data.data.is_admin,
                         })
-                        setNameUser(data.data.full_name)
+                        setNameUser(data.data.nick_name)
                     } else localStorage.removeItem('token');
                 })
                 
@@ -44,7 +44,7 @@ const UserProvider = ({children}) => {
                     auth: true,
                     admin: data.data.author.is_admin
                 })
-                setNameUser(data.data.author.full_name)
+                setNameUser(data.data.author.nick_name)
             }
         })
         return result;

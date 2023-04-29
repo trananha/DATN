@@ -147,6 +147,9 @@
 .layout-admin {
     .ant-layout-header {
         background: rgba(0, 0, 0, 0.7);
+        .ant-btn {
+            min-width: 50px;
+        }
         .ant-btn:hover, .ant-btn:focus, .ant-btn:active {
             background: transparent;
         }

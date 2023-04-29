@@ -1,5 +1,5 @@
 import React, {memo, useCallback, useContext, useState } from "react";
-import { Dropdown, Layout, Menu} from 'antd';
+import { Dropdown, Layout, Menu, Avatar} from 'antd';
 import Guest from "./Guest";
 import Profile from "./Profile";
 import routeConstants from '../utils/routeConstants';
@@ -37,7 +37,8 @@ function HeaderComp() {
         }
     }
 
-    const { nameUser, user } = useContext(UserContext)
+    const { user } = useContext(UserContext)
+    console.log(user)
     const menu = [
         {
             label: (
@@ -109,12 +110,14 @@ function HeaderComp() {
             <div className="action">
                     {user.auth? 
                         <div className="user-wrapper">
-                            <span>{nameUser}</span> 
                             <Dropdown 
                                 menu={{ items, onClick }}
                                 placement="bottomRight"
                             >
-                                <div className="icon"><UserOutlined /></div>
+                                <Avatar 
+                                    size={40} 
+                                    src={(user.data.avatar && user.data.avatar.file_path )|| ""}
+                                />
                             </Dropdown>
                         </div>
                     : <Guest/>}
