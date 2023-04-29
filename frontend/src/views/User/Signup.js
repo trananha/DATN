@@ -7,12 +7,7 @@ import { signup } from "../../services/ProfileService";
 function Signup() {
     const navigate = useNavigate();
     const handleSignup = (data) => {
-        console.log(data)
-        if (data.password.length < 6) {
-            notification.error({
-                message: 'Mật khẩu cần ít nhất 6 kí tự hoặc chữ số'
-            })
-        } else if (!data.email.toLowerCase()
+        if (!data.email.toLowerCase()
         .match(
           /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
         ) ) {
@@ -22,16 +17,12 @@ function Signup() {
         } else {
             signup(data)
                 .then(data => {
-                    console.log(data);
                     if (data.isSuccess) {
-                        notification.success({
-                            message: 'Đăng kí tài khoản thành công!'
-                        })
+                        navigate("/activate", {replace: false})
                     } else {
-                        console.log("Hihi")
-                        notification.error({
-                            message: 'Đăng kí tài khoản thất bại'
-                        })
+                        if (data.message == "[ErrorDetail(string='This account is actived', code='invalid')]") {
+                            notification.error({message: 'Email đã được kích hoạt rồi, vui lòng nhập email khác'})
+                        }
                     }
                 })
         }
@@ -83,13 +74,13 @@ function Signup() {
                         />
                     </Form.Item>
                     <Form.Item
-                        label="Tên đăng nhập"
+                        label="Biệt danh"
                         name="nick_name"
                     >
                         <Input 
                             size="large"
                             prefix={<UserOutlined/>}
-                            placeholder="Nhập tên đăng nhập"
+                            placeholder="Nhập biệt danh"
                         />
                     </Form.Item>
                   

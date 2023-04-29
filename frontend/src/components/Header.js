@@ -114,10 +114,17 @@ function HeaderComp() {
                                 menu={{ items, onClick }}
                                 placement="bottomRight"
                             >
-                                <Avatar 
-                                    size={40} 
-                                    src={(user.data.avatar && user.data.avatar.file_path )|| ""}
-                                />
+                                {
+                                    user?.data?.avatar? 
+                                    <Avatar 
+                                        size={40} 
+                                        src={(user.data && user.data.avatar && user.data.avatar.file_path )|| ""}
+                                    /> :
+                                    <Avatar
+                                        size={40}
+                                        icon={<UserOutlined/>}
+                                    />
+                                }
                             </Dropdown>
                         </div>
                     : <Guest/>}

@@ -1,8 +1,9 @@
 import React, {memo, useState} from "react";
 import { Input, notification,Button, Form } from 'antd';
-import { LockOutlined} from '@ant-design/icons';
+import { LockOutlined, MailOutlined} from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import OtpInput from 'react-otp-input';
+import { activate } from "../../services/ProfileService";
 function Activate() {
     const navigate = useNavigate();
     const [otp, setOtp] = useState('');
@@ -12,7 +13,20 @@ function Activate() {
         } else if (data.password !== data.re_password) {
             notification.error({message: 'Mật khẩu nhập lại phải trùng khớp'})
         } else {
-
+            const submitValues = {
+                email: data.email,
+                password: data.password,
+                code: otp
+            }
+            activate(submitValues)
+                .then(result => {
+                    if (result.isSuccess) {
+                        notification.success({message: "Kích hoạt tài khoản thành công! Vui lòng quay về trang đăng nhập"})
+                    }
+                    else {
+                        notification.error({message: 'Kích hoạt tài khoản thất bại'})
+                    }
+                })
         }
     }
 
@@ -47,6 +61,22 @@ function Activate() {
                     onFinish={handleSubmit}
                     
                 >
+                    <Form.Item
+                        label="Email"
+                        name="email"
+                        rules={[
+                            {
+                                required: true,
+                                message: 'Vui lòng nhập email'
+                            }
+                        ]}
+                    >
+                        <Input 
+                            size="large"
+                            prefix={<MailOutlined/>}
+                            placeholder="Nhập email đã đăng kí"
+                        />
+                    </Form.Item>
                    
                     <Form.Item
                         label="Mật khẩu"

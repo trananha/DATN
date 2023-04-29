@@ -1,5 +1,5 @@
 import React, {memo, useCallback, useState, useContext } from "react";
-import { Dropdown} from 'antd';
+import { Dropdown, Avatar} from 'antd';
 import UserIcon from "../assets/icon/UserIcon";
 import Login from "./Modal/Login";
 import Signup from "./Modal/Signup";
@@ -44,7 +44,10 @@ function Guest() {
                     menu={{ items, onClick }}
                     placement="bottomRight"
                 >
-                    <div className="icon"><UserOutlined/></div>
+                    <Avatar
+                        size={40}
+                        icon={<UserOutlined/>}
+                    />
                 </Dropdown>
                 
                 <Login

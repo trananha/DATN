@@ -32,17 +32,18 @@ export const login = async (data) => {
 
 export const signup = async (data) => {
     const url = API_URL + 'users/sign_up/';
-    const formData = new FormData();
+    const stringData = JSON.stringify(data);
 
     let res
-    for (const value in data) {
-        formData.append(value, data[value]);
-    }
+    
     
     await fetch(url, {
         method: 'POST',
         mode: 'cors',
-        body: formData
+        body: stringData,
+        headers: {
+            'Content-Type': 'application/json',
+        }
     })
         .then(res => (res).json())
         .then(
@@ -157,13 +158,16 @@ export const setAvatar = async (data) => {
 }
 export const activate = async (data) => {
     const url = API_URL + 'users/activate/';
+    const stringData = JSON.stringify(data)
     let res
-    const stringData = JSON.stringify(data);
     
     await fetch(url, {
         method: 'POST',
         mode: 'cors',
-        body: stringData
+        body: stringData,
+        headers: {
+            'Content-Type': 'application/json'
+        }
     })
         .then(res => (res).json())
         .then(

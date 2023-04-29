@@ -49,7 +49,6 @@
             align-items: center;
         }
         .ant-dropdown-trigger {
-            display: flex;
             align-items: center;
             
         }
@@ -60,6 +59,7 @@
         span {
             cursor: pointer;
             color: white;
+            background-color: $color--button;
         }
         
     }
