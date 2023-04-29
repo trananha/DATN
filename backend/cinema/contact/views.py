@@ -11,7 +11,6 @@ from utils.validate_input import (
     validate_user,
 )
 from utils.messages import *
-from utils.services.mail.send_email import *
 
 from .models import Contact
 from .serializers import ContactSerializer
@@ -95,12 +94,39 @@ def reply_contact(request):
     if reply is None:
         raise ValidationError(CONTACT_REPLY_EMPTY)
 
-    send_contact_reply(
-        name=contact.name,
-        topic=contact.topic,
-        email=contact.email,
-        content=contact.content,
-        reply=reply,
+    name=contact.name
+    topic=contact.topic
+    email=contact.email
+    content=contact.content
+    reply=reply
+
+    respond_html = render_to_string(
+        '../templates/reply_contact.html',
+        {
+            'name': name,
+            'topic': topic,
+            'reply': reply,
+            'content': content,
+        }
+    )
+
+    message = "Xin chào {},\nCảm ơn bạn đã gửi liên hệ đến BKU CINEMA.\nVề {},\n{}\nChúc bạn một ngày tốt lành!"\
+    .format(
+        name,
+        topic,
+        reply,
+    )
+
+    email_from = settings.EMAIL_HOST_USER
+
+    recipient_list = [email]
+
+    send_mail(
+        subject=Type.CONTACT_REPLY,
+        message=message,
+        from_email=email_from,
+        recipient_list=recipient_list,
+        html_message=respond_html,
     )
 
     contact.reply = reply

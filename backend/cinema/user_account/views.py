@@ -6,6 +6,7 @@ from django.conf import settings
 from django.template.loader import render_to_string
 import string
 import random
+from django.core.mail import send_mail
 
 from utils.api_decorator import json_response
 from utils.enums import Type
@@ -13,7 +14,6 @@ from utils.messages import *
 from utils.validate_input import (validate_email, validate_fullname,
                                   validate_nickname, validate_password,
                                   validate_phone_number, validate_user)
-from utils.services.mail.send_email import *
 from attachment.models import Attachment
 
 from .models import User
@@ -79,24 +79,44 @@ def sign_up(request):
             raise ValidationError(ACCOUNT_ACTIVE)
         else:
             raise ValidationError(ACCOUNT_NOT_ACTIVE)
-    except User.NotFound:
+    except NotFound:
         username = email.split('@')[0]
         user = User.objects.create(
             email=email,
             username=username,
             full_name=fullname,
             nick_name=nickname,
-            active=True,
+            active=False,
             is_superuser=False,
             is_admin=False,
         )
 
         code = get_six_digit_code()
         user.activate_code = code
+        user.save()
 
-        send_activate_account(
-            email=email,
-            code=code,
+        respond_html = render_to_string(
+            '../templates/activate_account.html',
+            {
+                'code': code,
+            }
+        )
+
+        message = "Cảm ơn bạn đã đăng kí tài khoản tại BKU CINEMA!\nVui lòng sử dụng mã xác thực bên dưới để kích hoạt tài khoản:\n{}\nNếu bạn không đăng kí tài khoản tại BKU CINEMA, vui lòng bỏ qua email này."\
+        .format(
+            code,
+        )
+
+        email_from = settings.EMAIL_HOST_USER
+
+        recipient_list = [email]
+
+        send_mail(
+            subject=Type.ACTIVATE,
+            message=message,
+            from_email=email_from,
+            recipient_list=recipient_list,
+            html_message=respond_html,
         )
 
         return UserSerializer(
