@@ -202,6 +202,9 @@ def activate(request):
 
     user = User.get_user(email=email)
 
+    if user.active:
+        raise ValidationError(ACCOUNT_ACTIVE)
+
     if code is None:
         raise ValidationError(ACTIVATE_CODE_EMPTY)
 
