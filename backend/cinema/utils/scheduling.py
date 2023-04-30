@@ -196,21 +196,19 @@ def scheduling(days, movies_id, start_date, end_date, showtimes=6):
             min_showtimes_per_movie = movie[1] * sum_showtimes // sum_marked
             print('{} {}'.format(movie[0], min_showtimes_per_movie))
             model.Add(min_showtimes_per_movie <= sum(num_showtime_shown))
-
-        # 
-        # for movie in movies:
-        #     num_showtime_days = []
-        #     for day in all_days:
-        #         num_showtime_a_day = []
-        #         for room in all_rooms:
-        #             for showtime in all_showtimes:
-        #                 num_showtime_a_day.append(showtimes[(movie[0], day, room, showtime)])
-        #         num_showtime_days += [num_showtime_a_day]
             
-        #     for day_a in num_showtime_days:
-        #         for day_b in num_showtime_days:
-        #             model.Add(abs(len(day_a) - len(day_b))  <= 2)
-                
+        
+        # Divide number of showtimes evenly into days
+        for movie in movies:
+            for day in all_days:
+                num_showtime_in_a_day = []
+                for room in all_rooms:
+                    for showtime in all_showtimes:
+                        num_showtime_in_a_day.append(showtimes[(movie[0], day, room, showtime)])
+            
+                min_showtimes_per_movie = movie[1] * sum_showtimes // sum_marked
+                min_showtime_in_a_day = min_showtimes_per_movie // len(all_days)
+                model.Add(min_showtime_in_a_day <= sum(num_showtime_in_a_day))
                 
                 
 
