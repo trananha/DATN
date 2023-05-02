@@ -89,11 +89,12 @@ export const canCelUser = async (data, token) => {
                 return res
             }
         )
-    return res;
+return res
 }
 
-export const getChairs = async (data, token) => {
+export const getChairs = async (data) => {
     const url = API_URL + 'seat/room/';
+    const token = JSON.parse(localStorage.getItem('token'));
     const stringData = JSON.stringify(data)
     let res
     

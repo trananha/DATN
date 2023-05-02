@@ -15,7 +15,7 @@ function Step3({data, seatChecked}) {
     const [seats, setSeats] = useState([]);
     const {user} = useContext(UserContext);
     const showtime = data.showtime;
-    const total = seatChecked.length * 3;
+    const [total, setTotal] = useState(0);
 
     const handleCanCelSeat = () => {
         navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
@@ -26,11 +26,14 @@ function Step3({data, seatChecked}) {
             showtime_uid: showtime.uid,
             seat_uid: seatChecked && seatChecked.join(',')
         }
+       
         createTicket(dataSubmit, user.token)
+       
             .then(result => {
                 console.log(result)
                 if (result.isSuccess) {
-                    navigate(routeConstants.PAYMENT_ROUTE + "?uid=" + result.data.uid + "&total=" + total, {replace: false})
+                    
+                    navigate(routeConstants.PAYMENT_ROUTE + "?uid=" + result.data.uid, {replace: false})
                 }
                     
                 else notification.error({message: 'Ghế đã được đặt, vui lòng chọn lại'})
@@ -70,10 +73,11 @@ function Step3({data, seatChecked}) {
         getSeats(data)
             .then(result => {
                 if (result.isSuccess) {
-                    setSeats(result.data)
+                    setSeats(result.data);
                 }
             })
     }, [])
+    console.log(total)
     return (
             <Row gutter={12} className="step-3">
                 <Col md={12} sm={24} className="info">

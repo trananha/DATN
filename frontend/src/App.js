@@ -31,6 +31,7 @@ import Signup from './views/User/Signup';
 import Activate from './views/User/Activate';
 import LayoutAdmin from './views/LayoutAdmin';
 import Success from './views/Success';
+import ManageChair from './components/Admin/ManageChair';
 
 function App() {
   const {user} = useContext(UserContext)
@@ -61,6 +62,7 @@ function App() {
           <Route path="movie" element={user.admin? <ManageMovie/>: <Home/>}/>
           <Route path="branch" element={user.admin? <ManageBranch/>: <Home/>}/>
           <Route path="room" element={user.admin? <ManageRoom/>: <Home/>}/>
+          <Route path="chairs" element={user.admin? <ManageChair/>: <Home/>}/>
           <Route path="contact" element={user.admin? <ManageContact/>: <Home/>}/>
           <Route path="showtime" element={user.admin? <ManageShowtime/>: <Home/>}/>
           <Route path="news" element={user.admin? <ManageNews/>: <Home/>}/>

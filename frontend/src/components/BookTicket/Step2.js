@@ -13,6 +13,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
     
 
     const handleSelectSeat = seat => {
+
         if (!seatChecked.includes(seat.uid)) {
             setSeatChecked([
                 ...seatChecked,
@@ -40,7 +41,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
     return (
         <div className="step-2">
             <Row gutter={12} className="seat-wrapper">
-                <Col lg={18} md={16}>
+                <Col lg={18} md={16} style={{width: '100%'}}>
                     <div className="map border">
 
                         <div className="seat">
@@ -54,7 +55,9 @@ function Step2({data, seatChecked, setSeatChecked}) {
                                                     ${item.user? 'booked': ''} ${(item.chair.status === 'Bình thường' && !item.user && !seatChecked.includes(item.uid))? 'empty': ''} 
                                                     ${seatChecked.includes(item.uid)? 'checked': ''}`}
                                                     key={key}
-                                                    onClick={() => handleSelectSeat(item)}
+                                                    onClick={() =>{
+                                                        if (!item.user && item.chair.status === 'Bình thường') handleSelectSeat(item)
+                                                    }}
                                                 >
                                                     {item.chair.name || ""}
                                                 </div>)
@@ -111,17 +114,14 @@ function Step2({data, seatChecked, setSeatChecked}) {
                                         .map((item, index) => 
                                             <div className="content-item seat" key={index}>
                                                 <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                                <h4>60 000đ</h4>
+                                                <h4>{item.chair.chair_type == 'VIP'? '4 USD' : '3 USD'}</h4>
                                             </div>)    
                                     }
 
                                 </div>
 
                             </div>
-                            <div className="content-item total">
-                                <span>Tổng</span>
-                                <h4>{seatChecked.length * 60000}</h4>
-                            </div>
+                          
                         </div>
 
                     </div>

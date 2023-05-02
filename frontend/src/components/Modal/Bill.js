@@ -2,19 +2,10 @@ import React, {memo, useCallback, useState, useEffect } from "react";
 import {Space, Table, Modal} from "antd"
 import { getDetailTicket } from "../../services/TicketService";
 function Bill({uid,token, onClose, isModalVisible}) {
-    const [data, setData] = useState({})
-    const fakeData = [
-        {
-          key: '1',
-          stt: '1',
-          seat: 'Ghế thường',
-          id: 'D5',
-          price: '60 000đ'
-        },
-       
-      ];
+    const [data, setData] = useState({});
+    const [total, setTotal] = useState(0);
       const setKey = text => {
-        return text.uid
+        return text.seat.uid
       }
       const columns = [
         {
@@ -34,7 +25,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
           title: 'Giá',
           dataIndex: 'price',
           key: 'price',
-          render:(_, seat) => <span>60 000</span>
+          render:(_, data) => <span>{data?.seat.chair.chair_type == 'VIP'? 4: 3} USD</span>
         },
    
 
@@ -47,7 +38,10 @@ function Bill({uid,token, onClose, isModalVisible}) {
 
         getDetailTicket(submitData, token)
           .then(result =>{
-            if (result.isSuccess) setData(result.data)
+            if (result.isSuccess) {
+              setData(result.data);
+              setTotal(result.data.seats.filter(item => item.seat.chair.chair_type == 'VIP').length * 4 + result.data.seats.filter(item => item.seat.chair.chair_type != 'VIP').length * 3)
+            }
           })
       }
     }, [uid])
@@ -103,7 +97,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
                   <span className="key">Tình trạng: </span> {data?.paid? "Đã thanh toán": "Chưa thanh toán"} 
                 </div>
                 <div className="total">
-                  {data?.seats?.length * 60000 || 0} đ
+                  {total } USD
                 </div>
               </div>
               <div className="thanks">Thank you for your business!</div>

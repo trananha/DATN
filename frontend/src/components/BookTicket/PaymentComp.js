@@ -5,14 +5,21 @@ import { useLocation } from "react-router-dom";
 import { UserContext } from "../UserProvider";
 import routeConstants from "../../utils/routeConstants";
 import Paypal from "./Paypal";
-import { acceptTicket, getDetailTicket } from "../../services/TicketService";
+import { acceptTicket, getDetailTicket, cancelTicket } from "../../services/TicketService";
 function PaymentComp() {
     const [ticket, setTicket] = useState({});
     const {user} = useContext(UserContext);
     const data = useLocation().search;
     const uid = new URLSearchParams(data).get("uid");
-    const total = new URLSearchParams(data).get("total");
+    const [total, setTotal] = useState(0);
     const navigate = useNavigate();
+
+    const handleCanCelPayment = () => {
+        cancelTicket({uid}, user.token)
+            .then(result => {
+                if (result.isSuccess) navigate(routeConstants.HOME_ROUTE, {replace: true})
+            })
+    }
 
     const handleAcceptTicket = useCallback(() => {
         acceptTicket({uid}, user.token)
@@ -29,7 +36,10 @@ function PaymentComp() {
         if (uid) {
             getDetailTicket({uid}, user.token)
                 .then(result =>{
-                    if (result.isSuccess) setTicket(result.data)
+                    if (result.isSuccess) {
+                        setTotal(result.data.seats.filter(item => item.seat.chair.chair_type == 'VIP').length * 4 + result.data.seats.filter(item => item.seat.chair.chair_type != 'VIP').length * 3)
+                        setTicket(result.data)
+                    }
                 })
         }
     }, [])
@@ -57,6 +67,7 @@ function PaymentComp() {
                 <Button
                     type="secondary"
                     className="cancel"
+                    onClick={handleCanCelPayment}
                     
                 >Huỷ đặt vé
                 </Button>

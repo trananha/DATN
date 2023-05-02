@@ -3,11 +3,12 @@ import {Table, Button, Space, Input} from "antd";
 import DeleteRoom from "../Modal/DeleteRoom";
 import AddRoom from "../Modal/AddRoom";
 import { getRooms } from "../../services/RoomService";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 const {Search} = Input
 
 
 function ManageRoom () {
+    const navigate = useNavigate();
     const idBranch = useLocation().search;
     const id = new URLSearchParams(idBranch).get("id_branch");
 
@@ -43,6 +44,16 @@ function ManageRoom () {
             key: 'name',
         },
         {
+            title: 'Số hàng',
+            dataIndex: 'num_column',
+            key: 'num_column',
+        },
+        {
+            title: 'Số hàng',
+            dataIndex: 'num_row',
+            key: 'num_row',
+        },
+        {
             title: 'Số ghế',
             dataIndex: 'seat',
             key: 'seat',
@@ -53,12 +64,17 @@ function ManageRoom () {
             dataIndex: 'action',
             key: 'action',
             render: (_, room) => <Space size="middle">
-                <span
+                {/* <span
                     onClick={() => {
                         setEditRoomVisible(true);
                         setRoom(room)
                     }}
-                >Thông tin</span>
+                >Thông tin</span> */}
+                <span
+                    onClick={() => navigate("/admin/chairs?id_room=" + room.id, {replace: false})}
+                >
+                    Quản lý ghế
+                </span>
                 {/* <span onClick={() => {
                     setNameRoom(room.name)
                     setDeleteRoomVisible(true)
@@ -72,7 +88,9 @@ function ManageRoom () {
         getRooms(id)
             .then(result => {
                 if (result.isSuccess) {
+                    console.log(result.data)
                     setData(result.data)
+                    
                 }
             })
     }, [])

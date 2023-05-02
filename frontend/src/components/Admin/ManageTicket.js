@@ -1,7 +1,7 @@
 import React, {memo, useState, useEffect, useContext} from "react";
 import {Table, Space, Input, notification} from "antd";
 import { useNavigate } from "react-router-dom";
-import { getNotAcceptTicket, acceptTicket } from "../../services/TicketService";
+import { getNotAcceptTicket, acceptTicket, cancelTicket } from "../../services/TicketService";
 import { UserContext } from "../UserProvider";
 const {Search} = Input
 
@@ -22,6 +22,16 @@ function ManageTicket () {
                 console.log(result)
                 if (result.isSuccess) {
                     notification.success({message: "Duyệt vé thành công"});
+                    getTickets();
+                }
+            })
+    }
+    const handleCancelTicket = (uid) => {
+        cancelTicket({uid}, user.token)
+            .then(result => {
+                console.log(result)
+                if (result.isSuccess) {
+                    notification.success({message: "Huỷ vé thành công"});
                     getTickets();
                 }
             })
@@ -60,6 +70,9 @@ function ManageTicket () {
                 <span
                     onClick={() => handleAcceptTicket(ticket.uid)}
                 >Duyệt vé</span>
+                <span
+                    onClick={() => handleCancelTicket(ticket.uid)}
+                >Huỷ vé</span>
             </Space>
         },
 

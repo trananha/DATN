@@ -1,8 +1,8 @@
 import React, {memo, useCallback, useEffect, useState, useContext } from "react";
-import {Space, Table} from "antd"
+import {Space, Table, notification} from "antd"
 import Bill from "./Modal/Bill";  
 import { UserContext } from "./UserProvider";
-import { getTickets } from "../services/TicketService";
+import { cancelTicket, getTickets } from "../services/TicketService";
 function HistoryComp() {
     const {user} = useContext(UserContext);
     const [data, setData] = useState([]);
@@ -52,17 +52,38 @@ function HistoryComp() {
                 setUidTicket(ticket.uid)
                 setBillVisible(true)
               }}>Xem hoá đơn</span>
-              <span>Xoá</span>
+              {
+                !ticket.paid &&
+                <span
+                  onClick={() => handleCanCelTicket(ticket.uid) }
+                >
+                  Huỷ vé
+                </span>
+              }
           </Space>
       }
       ,
 
     ] 
-    useEffect(() => {
+    const getAllTickets = () => {
       getTickets(user.token)
+      .then(result => {
+        if (result.isSuccess) setData(result.data)
+      })
+    }
+    const handleCanCelTicket = (uid) => {
+      cancelTicket({uid}, user.token)
         .then(result => {
-          if (result.isSuccess) setData(result.data)
+          if (result.isSuccess) {
+            notification.success({message: 'Huỷ vé thành công'});
+            getAllTickets();
+          }
         })
+    }
+
+
+    useEffect(() => {
+      getAllTickets();
     }, [])
     console.log(data)
     return (

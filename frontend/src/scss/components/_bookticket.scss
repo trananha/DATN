@@ -99,13 +99,14 @@
                             color: white;
                             border: none;
                         }
+                        
+                        .seat-item.VIP {
+                            background-color: aqua;
+                            border: none;
+                        }
                         .seat-item.booked {
                             background-color: $color--highlight;
                             color: white;
-                            border: none;
-                        }
-                        .seat-item.VIP {
-                            background-color: aqua;
                             border: none;
                         }
                     }

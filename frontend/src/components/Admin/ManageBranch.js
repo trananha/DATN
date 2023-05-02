@@ -57,10 +57,10 @@ function ManageBranch () {
                         setBranch(branch)
                     }}
                 >Thông tin</span>
-                <span onClick={() => {
+                {/* <span onClick={() => {
                     setNameBranch(branch.name)
                     setDeleteBranchVisible(true)
-                }}>Xoá</span>
+                }}>Xoá</span> */}
             </Space>
         }
     ]

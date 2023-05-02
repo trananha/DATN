@@ -37,7 +37,7 @@ function Bill({showtime, seats}) {
                             {seats.map((item, index) => 
                                     <div className="content-item seat" key={index}>
                                         <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                        <h4>60 000đ</h4>
+                                        <h4>{item.chair.chair_type == 'VIP'? '4 $' : '3 $'}</h4>
                                     </div>)    
                             }
 
@@ -46,7 +46,9 @@ function Bill({showtime, seats}) {
                     </div>
                     <div className="content-item total">
                         <span>Tổng</span>
-                        <h4>{(seats && seats.length * 60000 ) || 0} đ</h4>
+                        <h4>{(seats.filter(item => item.chair.chair_type == 'VIP').length * 4 
+                        +seats.filter(item => item.chair.chair_type != 'VIP').length * 3 
+                        ) || 0} $</h4>
                     </div>
                 </div>
             </Col>
