@@ -58,11 +58,16 @@ def create_showtime(request):
 
     num_days = end_date-start_date+timedelta(days=1)
 
+    branch_id = data.get('branch_id', None)
+    if branch_id is None:
+        raise ValidationError(ID_REQUIRED)
+
     data = scheduling(
         days=num_days.days,
         movies_id=movies,
         start_date=start_date,
         end_date=end_date,
+        branch_id=branch_id.split(','),
     )
 
     return data

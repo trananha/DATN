@@ -112,7 +112,7 @@ class ShowtimeCreator(cp_model.CpSolverSolutionCallback):
         return self._solution_count
 
 
-def scheduling(days, movies_id, start_date, end_date, showtimes=6):
+def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
     movies = []
 
     for id in movies_id:
@@ -131,7 +131,7 @@ def scheduling(days, movies_id, start_date, end_date, showtimes=6):
     num_days = days
     all_days = range(num_days)
 
-    branches = Branch.objects.all()
+    branches = Branch.objects.filter(id__in=branch_id)
 
     for branch in branches:
         model = cp_model.CpModel()
