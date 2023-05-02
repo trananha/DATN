@@ -51,7 +51,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
           })
       }
     }, [uid])
-    console.log(data.seats)
+    console.log(data)
     return (
         <Modal
             centered
@@ -100,7 +100,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
               />
               <div className="transaction">
                 <div className="method">
-                  <span className="key">Tình trạng: </span> {data?.ticket?.paid? "Đã thanh toán": "Chưa thanh toán"} 
+                  <span className="key">Tình trạng: </span> {data?.paid? "Đã thanh toán": "Chưa thanh toán"} 
                 </div>
                 <div className="total">
                   {data?.seats?.length * 60000 || 0} đ

@@ -1,7 +1,8 @@
-import React, {memo, useState, useEffect, useMemo, useContext} from "react";
-import { Button, Form, Input, Select, notification, DatePicker} from 'antd';
+import React, {memo, useState, useEffect, useContext} from "react";
+import { Button, Form, Select, notification, DatePicker} from 'antd';
 import { getAllMovies } from "../../services/MoviesService";
 import { createShowtimes } from "../../services/ShowtimeService";
+import { getAllBranchs } from "../../services/BranchService";
 import { UserContext } from "../UserProvider";
 import dayjs from 'dayjs';
 function Scheduling() {
@@ -9,10 +10,10 @@ function Scheduling() {
     const token = user.token;
    
     const [movies, setMovies] = useState([]);
+    const [branchs, setBranchs] = useState([]);
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [startDayjs, setStartDayjs] = useState();
-    console.log(startDayjs)
 
     const disabledDateStart = current => {
         return current && current < dayjs().endOf('day');
@@ -25,13 +26,13 @@ function Scheduling() {
         
         const submit = {
             ...data,
+            branch_id: data.branch_id.join(','),
             date: date && date.join(',')
         }
         console.log(submit)
         createShowtimes(submit, token)
             .then(result => {
                 if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
-                //notification({message: 'Lập lịch chiếu thành công!'})
             })
     }
 
@@ -39,6 +40,10 @@ function Scheduling() {
         getAllMovies()
             .then(result => {
                 if (result.isSuccess) setMovies(result.data);
+            })
+        getAllBranchs()
+            .then(result => {
+                if (result.isSuccess) setBranchs(result.data);
             })
     }, [])
     console.log(movies)
@@ -88,12 +93,37 @@ function Scheduling() {
                     />
                     
                 </Form.Item>
+                <Form.Item
+                    label="Chi nhánh"
+                    name="branch_id"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng chọn chi nhánh!'
+                        }
+                    ]}
+                >
+                    <Select
+                        options={branchs.map(item => ({
+                            value: item.id,
+                            label: item.name
+                        }))}
+                        mode="multiple"
+                        placeholder="Chọn chi nhánh"
+                    />
+                </Form.Item> 
 
                 
 
                 <Form.Item
                     label="Phim"
                     name="movies"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng chọn ít nhất một phim!'
+                        }
+                    ]}
                 >
                     <Select
                         options={movies.filter(item => item.num_save > 50).map(item => ({
@@ -101,6 +131,7 @@ function Scheduling() {
                             label: item.name
                         }))}
                         mode="multiple"
+                       
                         placeholder="Chọn phim để lập lịch"
                     />
                 </Form.Item> 
@@ -111,6 +142,7 @@ function Scheduling() {
                     <Button
                         type="primary"
                         htmlType="submit"
+                        style={{marginTop: 100}}
                     >Lập lịch chiếu</Button>
                 </Form.Item>
             </Form>
