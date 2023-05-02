@@ -14,23 +14,20 @@ function Bill({uid,token, onClose, isModalVisible}) {
        
       ];
       const setKey = text => {
-        return text.id
+        return text.uid
       }
       const columns = [
-        {
-          title: 'Mã ghế',
-          dataIndex: 'id',
-          key: 'id',
-        },
         {
           title: 'Loại ghế',
           dataIndex: 'chair_type',
           key: 'chair_type',
+          render:(_, data) => <span>{data?.seat.chair.chair_type|| ""}</span>
         },
         {
           title: 'Tên ghế',
           dataIndex: 'name',
           key: 'name',
+          render:(_, data) => <span>{data?.seat?.chair?.name || ""}</span>
         },
       
         {
@@ -54,7 +51,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
           })
       }
     }, [uid])
-    console.log(data)
+    console.log(data.seats)
     return (
         <Modal
             centered
@@ -77,12 +74,12 @@ function Bill({uid,token, onClose, isModalVisible}) {
               </div>
               <div className="info">
                 <div className="guest">
-                  <span className="name"><span className="key">Tên khách hàng: </span>{(data?.ticket?.user?.full_name) || ""}</span>
+                  <span className="name"><span className="key">Tên khách hàng: </span>{(data?.user?.full_name) || ""}</span>
                   
                 </div>
                 <div className="info-bill">
-                  <span className="date"><span className="key">Ngày: </span>{data?.ticket?.created_at || ""}</span>
-                  <span className="phone"><span className="key">Số điện thoại: </span>{data?.ticket?.user?.phone || ""}</span>
+                  <span className="date"><span className="key">Ngày: </span>{data?.created_at || ""}</span>
+                  <span className="phone"><span className="key">Số điện thoại: </span>{data?.user?.phone || ""}</span>
                 </div>
               </div>
               <div className="movie">
@@ -96,7 +93,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
                 </div>
               </div>
               <Table 
-                dataSource={data?.seat?.map(item => item.chair) || []} 
+                dataSource={data?.seats || []} 
                 columns={columns}
                 pagination={false}
                 rowKey={setKey}
@@ -106,7 +103,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
                   <span className="key">Tình trạng: </span> {data?.ticket?.paid? "Đã thanh toán": "Chưa thanh toán"} 
                 </div>
                 <div className="total">
-                  {data?.seat?.length * 60000 || 0} đ
+                  {data?.seats?.length * 60000 || 0} đ
                 </div>
               </div>
               <div className="thanks">Thank you for your business!</div>

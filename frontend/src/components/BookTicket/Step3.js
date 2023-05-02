@@ -1,23 +1,43 @@
-import React, {memo, useState, useContext, useEffect} from "react";
+import React, {memo, useState, useContext, useCallback, useEffect} from "react";
 import { Radio, Input, Button, Row, Col, Form, notification} from "antd";
 import Bill from "./Bill";
 import routeConstants from "../../utils/routeConstants";
 import { UserContext } from "../UserProvider";
 import { useNavigate } from "react-router-dom";
 import { getSeats } from "../../services/SeatService";
-import { createOrder, createTicket } from "../../services/TicketService";
+import { createOrder, createTicket, acceptTicket } from "../../services/TicketService";
+
+
+
 function Step3({data, seatChecked}) {
     const [appTransId, setAppTransId] = useState();
     const navigate = useNavigate();
     const [seats, setSeats] = useState([]);
     const {user} = useContext(UserContext);
     const showtime = data.showtime;
-    const total = seatChecked.length* 70000;
+    const total = seatChecked.length * 3;
 
     const handleCanCelSeat = () => {
         navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
     }
 
+    const handleCreateTicket = useCallback(() => {
+        const dataSubmit = {
+            showtime_uid: showtime.uid,
+            seat_uid: seatChecked && seatChecked.join(',')
+        }
+        createTicket(dataSubmit, user.token)
+            .then(result => {
+                console.log(result)
+                if (result.isSuccess) {
+                    navigate(routeConstants.PAYMENT_ROUTE + "?uid=" + result.data.uid + "&total=" + total, {replace: false})
+                }
+                    
+                else notification.error({message: 'Ghế đã được đặt, vui lòng chọn lại'})
+            })
+    }, [])
+
+  
 
     const handlePayment = (value) => {
         const submit = {
@@ -38,22 +58,7 @@ function Step3({data, seatChecked}) {
                         notification.error({message: 'Ghế đã được đặt, vui lòng chọn ghế lại'})
                     }
                 })
-        } else {
-            const dataSubmit = {
-                showtime_uid: showtime.uid,
-                seat_uid: seatChecked && seatChecked.join(',')
-            }
-            createTicket(dataSubmit, user.token)
-                .then(result => {
-                    console.log(result)
-                    if (result.isSuccess) {
-                        notification.success({message: 'Đặt vé thành công!'});
-                        navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
-                    }
-                        
-                    else notification.error({message: 'Ghế đã được đặt, vui lòng chọn lại'})
-                })
-        }
+        } else handleCreateTicket();
     }
 
     useEffect(() => {
@@ -69,8 +74,6 @@ function Step3({data, seatChecked}) {
                 }
             })
     }, [])
-
-
     return (
             <Row gutter={12} className="step-3">
                 <Col md={12} sm={24} className="info">
@@ -78,38 +81,10 @@ function Step3({data, seatChecked}) {
                         name="basic"
                         labelCol={{span: 6}}
                         className="form-contact form"
-                        onFinish={handlePayment}
+                        onFinish={handleCreateTicket}
 
                     >
-                        <Form.Item
-                            label="Họ và tên"
-                            name="name"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Bạn chưa nhập tên!'
-                                }
-                            ]}
-                        >
-                            <Input
-                                placeholder="Nhập họ tên"
-                            />
-                        </Form.Item>
-
-                        <Form.Item
-                            label="Email"
-                            name="email"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Bạn chưa nhập email!'
-                                }
-                            ]}
-                        >
-                            <Input
-                                placeholder="Nhập email"
-                            />
-                        </Form.Item>
+                      
 
                         <Form.Item
                             label="Số điện thoại"
@@ -125,25 +100,7 @@ function Step3({data, seatChecked}) {
                                 placeholder="Nhập số điện thoại"
                             />
                         </Form.Item>
-                        <Form.Item
-                            label="Hình thức"
-                            name="payment"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Bạn chưa chọn hình thức thanh toán'
-                                }
-                            ]}
-                        >   
-                            <Radio.Group>
-                                <Radio value="zalopay">
-                                    <img src="/Zalopay-ngang.png" alt="zalopay"/>
-                                </Radio>
-                                <Radio value="cash">
-                                    Thanh toán trực tiếp
-                                </Radio>
-                            </Radio.Group>
-                        </Form.Item>
+                       
                         <Form.Item
                             wrapperCol={{offset: 6, span: 16}}
                         >
@@ -165,7 +122,7 @@ function Step3({data, seatChecked}) {
 
 
                     </Form>
-                   
+                    
                 </Col>
                 <Col md={12} sm={24} className="info-showtime">
                     <Bill

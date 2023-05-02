@@ -16,6 +16,7 @@ const GENRE_ROUTE = "/genre";
 const LOGIN_ROUTE = "/login";
 const SIGNUP_ROUTE = "/signup";
 const ACTIVATE_ROUTE = "/activate";
+const SUCCESS_ROUTE = "/success";
 
 const ADMIN_ROUTE = "/admin";
 const ADMIN_MOVIE_ROUTE = "movie";
@@ -47,6 +48,7 @@ const routeConstants = {
     LOGIN_ROUTE,
     SIGNUP_ROUTE,
     ACTIVATE_ROUTE,
+    SUCCESS_ROUTE,
     ADMIN_MOVIE_ROUTE,
     ADMIN_ROOM_ROUTE,
     ADMIN_BRANCH_ROUTE,
