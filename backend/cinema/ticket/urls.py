@@ -9,6 +9,7 @@ urlpatterns = [
     path('detail/', views.get_ticket_detail),
     path('accept/', views.accept_ticket_payment),
     path('not_accept/', views.get_tickets_not_accepted),
+    path('cancel/', views.cancel_unpaid_ticket),
 
     # views for connect to Zalopay
     path('create_order_zalopay/', views.create_order_zalopay),

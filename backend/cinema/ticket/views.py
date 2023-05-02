@@ -133,7 +133,6 @@ def accept_ticket_payment(request):
     user = request.user
     validate_user(
         user=user,
-        admin_required=True,
     )
 
     data = request.data.copy()
@@ -246,3 +245,40 @@ def create_order_zalopay(request):
 @json_response
 def get_payment_method_zalopay(request):
     return callback(app_trans_id="230329_3350")
+
+
+@api_view(['POST'])
+@json_response
+def cancel_unpaid_ticket(request):
+    user = request.user
+    validate_user(
+        user=user,
+    )
+
+    data = request.data.copy()
+
+    uid = data.get('uid', None)
+    if uid is None:
+        raise ValidationError(UID_REQUIRED)
+
+    ticket = Ticket.objects.get(
+        uid=uid,
+        user=user,
+    )
+
+    if ticket.paid:
+        raise ValidationError(TICKET_PAID)
+
+    ticket_seats = TicketSeat.objects.filter(
+        ticket=ticket,
+    )
+
+    for ticket_seat in ticket_seats:
+        seat = ticket_seat.seat
+        seat.user = None
+        seat.save()
+
+    ticket_seats.delete()
+    ticket.delete()
+
+    return 'Cancal successfully'

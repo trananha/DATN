@@ -93,3 +93,6 @@ HOUR_RESTRICTION = 'Hour must be >=0 and <=23'
 MINUTE_RESTRICTION = 'Hour must be >=0 and <=59'
 ACTIVATE_CODE_EMPTY = 'Code for activate account is empty'
 ACTIVATE_CODE_WRONG = 'Code for activate account is wrong'
+
+# Ticket
+TICKET_PAID = 'Ticket was paid'
