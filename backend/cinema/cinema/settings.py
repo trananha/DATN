@@ -68,6 +68,8 @@ INSTALLED_APPS = [
     'ticket',
     'contact',
     'news',
+
+    'export_data',
 ]
 
 REST_FRAMEWORK = {
