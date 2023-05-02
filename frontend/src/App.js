@@ -30,6 +30,7 @@ import Login from './views/User/Login';
 import Signup from './views/User/Signup';
 import Activate from './views/User/Activate';
 import LayoutAdmin from './views/LayoutAdmin';
+import Success from './views/Success';
 
 function App() {
   const {user} = useContext(UserContext)
@@ -48,6 +49,7 @@ function App() {
         <Route path={routeConstants.NEWS_ROUTE} element={<News/>}/>
         <Route path={routeConstants.GENRE_ROUTE} element={<Genre/>}/>
         <Route path={routeConstants.PAYMENT_ROUTE} element={<Payment/>}/>
+        <Route path={routeConstants.SUCCESS_ROUTE} element={<Success/>}/>
 
         <Route path={routeConstants.LOGIN_ROUTE} element={<Login/>}/>
         <Route path={routeConstants.SIGNUP_ROUTE} element={<Signup/>}/>

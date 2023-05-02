@@ -34,6 +34,7 @@ function HistoryComp() {
         title: 'Phim',
         dataIndex: 'movie_name',
         key: 'movie_name',
+        render: (_, ticket) => <span>{ticket?.showtime?.movie?.name || ""}</span>
       },
       {
         title: 'Tình trạng',
