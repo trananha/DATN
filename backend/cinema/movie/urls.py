@@ -20,4 +20,6 @@ urlpatterns = [
     path('all/', views_admin.get_all_movies),
     path('edit/', views_admin.edit_movie_info),
     path('create/', views_admin.create_movie),
+
+    path('import/', views_admin.import_movielens),
 ]

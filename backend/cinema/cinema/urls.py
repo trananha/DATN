@@ -51,4 +51,6 @@ urlpatterns = [
     path('contact/', include('contact.urls')),
     path('seat/', include('seat.urls')),
     path('news/', include('news.urls')),
+
+    path('export/', include('export_data.urls'))
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

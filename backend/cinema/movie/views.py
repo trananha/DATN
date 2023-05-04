@@ -48,6 +48,11 @@ def rate_movie(request):
     str_point = data.get('point', 1)
     point = int(str_point)
 
+    if point==0 or point>5:
+        raise ValidationError(
+            message='Rating point out of range'
+        )
+
     movie_id = data.get('movie_id', None)
     movie_id = int(movie_id)
 
