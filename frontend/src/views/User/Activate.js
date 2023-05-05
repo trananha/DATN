@@ -8,10 +8,19 @@ function Activate() {
     const navigate = useNavigate();
     const [otp, setOtp] = useState('');
     const handleSubmit = data => {
-        if (data.password.length < 6) {
+        if (!data.email.toLowerCase()
+        .match(
+          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        ) ) {
+            notification.error({
+                message: 'Sai định dạng email'
+            })
+        } else if (data.password.length < 6) {
             notification.error({message: 'Mật khẩu phải có ít nhất 6 kí tự'})
         } else if (data.password !== data.re_password) {
             notification.error({message: 'Mật khẩu nhập lại phải trùng khớp'})
+        } else if (!otp || otp.length < 6) {
+            notification.error({message: 'Vui lòng nhập đủ 6 chữ số của OTP'})
         } else {
             const submitValues = {
                 email: data.email,

@@ -23,6 +23,12 @@ function Scheduling() {
     }
     const handleScheduling = (data) => {
         const date = [startDate, endDate]
+        const d1 = Date.parse("01-02-2023");
+        const d2 = Date.parse("02-02-2023");
+
+        if (d1 < d2) {
+        console.log("Error!");
+        }
         
         const submit = {
             ...data,
@@ -30,10 +36,10 @@ function Scheduling() {
             date: date && date.join(',')
         }
         console.log(submit)
-        createShowtimes(submit, token)
-            .then(result => {
-                if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
-            })
+        // createShowtimes(submit, token)
+        //     .then(result => {
+        //         if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
+        //     })
     }
 
     useEffect(() => {

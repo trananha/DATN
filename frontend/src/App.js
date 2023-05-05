@@ -59,15 +59,15 @@ function App() {
 
 
         <Route path="/admin" element={user.admin? <LayoutAdmin/>: <Home/>}>
-          <Route path="movie" element={user.admin? <ManageMovie/>: <Home/>}/>
-          <Route path="branch" element={user.admin? <ManageBranch/>: <Home/>}/>
-          <Route path="room" element={user.admin? <ManageRoom/>: <Home/>}/>
-          <Route path="chairs" element={user.admin? <ManageChair/>: <Home/>}/>
-          <Route path="contact" element={user.admin? <ManageContact/>: <Home/>}/>
-          <Route path="showtime" element={user.admin? <ManageShowtime/>: <Home/>}/>
-          <Route path="news" element={user.admin? <ManageNews/>: <Home/>}/>
-          <Route path="ticket" element={user.admin? <ManageTicket/>: <Home/>}/>
-          <Route path="scheduling" element={user.admin? <Scheduling/>: <Home/>}/>
+          <Route path="movie" element={<ManageMovie/>}/>
+          <Route path="branch" element={<ManageBranch/>}/>
+          <Route path="room" element={<ManageRoom/>}/>
+          <Route path="chairs" element={<ManageChair/>}/>
+          <Route path="contact" element={<ManageContact/>}/>
+          <Route path="showtime" element={<ManageShowtime/>}/>
+          <Route path="news" element={<ManageNews/>}/>
+          <Route path="ticket" element={<ManageTicket/>}/>
+          <Route path="scheduling" element={ <Scheduling/>}/>
         </Route>
       </Routes>
     </BrowserRouter>

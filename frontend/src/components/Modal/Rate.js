@@ -51,7 +51,7 @@ function RateModal(props) {
                     tooltips={desc} 
                     onChange={setPoint} 
                     value={point}
-                    count={10}
+                    count={5}
                      
                 />
             </span>
