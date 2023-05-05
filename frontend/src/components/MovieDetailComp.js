@@ -81,7 +81,6 @@ function MovieDetailComp() {
         getDetailMovie(id)
         .then(result => {
             if (result.isSuccess) {
-                console.log(result.data);
                 setMovie(result.data);
             }
             else notification.error({

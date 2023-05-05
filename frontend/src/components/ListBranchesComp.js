@@ -4,7 +4,6 @@ import { getInfo, getAllBranchs } from "../services/BranchService";
 
 
 function MovieItem({movie}) {
-    console.log(movie)
     return (
         <Row className="movie-item border">
             <Col md={6} sm={12} xs={24}>
@@ -45,7 +44,6 @@ function ListBranchesComp() {
         }
     ]
     const handleChangeBranch = (value) => {
-        console.log(value)
         getInfo({id: value})
             .then(result => {
                 if (result.isSuccess) setBranch(result.data)
@@ -55,7 +53,6 @@ function ListBranchesComp() {
     useEffect(() => {
         getAllBranchs()
             .then(result => {
-                console.log(result);
                 if (result.isSuccess) {
                     setBranchs(result.data);
                     if (branchs.length >= 1) setBranch(branchs[1])

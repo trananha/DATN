@@ -74,8 +74,6 @@ function ManageBranch () {
         getBranchs();
     }, [])
 
-    console.log(data)
-   
     return (
         <div className="main-content manage">
             <div className="name-title">

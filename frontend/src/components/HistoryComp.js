@@ -85,7 +85,6 @@ function HistoryComp() {
     useEffect(() => {
       getAllTickets();
     }, [])
-    console.log(data)
     return (
         <div className="main-content manage">
             <div className="name-title">Lịch sử đặt vé</div>

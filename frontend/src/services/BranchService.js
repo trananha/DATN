@@ -88,7 +88,6 @@ export const getAllBranchs = async () => {
 
 export const getInfo= async (data) => {
     const url = API_URL + 'branch/info/';
-    console.log(data)
     const stringData = JSON.stringify(data)
     let res
     

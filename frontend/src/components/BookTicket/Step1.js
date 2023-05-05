@@ -36,7 +36,6 @@ function Step1({data, chooseShowtime, movie}) {
                 movie_id: data.id,
                 date: data.date
             }
-            console.log(filterData)
             filterShowtimes(filterData)
                 .then(result => {
                     if (result.isSuccess){

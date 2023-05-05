@@ -30,7 +30,6 @@ function Step3({data, seatChecked}) {
         createTicket(dataSubmit, user.token)
        
             .then(result => {
-                console.log(result)
                 if (result.isSuccess) {
                     
                     navigate(routeConstants.PAYMENT_ROUTE + "?uid=" + result.data.uid, {replace: false})
@@ -52,7 +51,6 @@ function Step3({data, seatChecked}) {
         if (value.payment === "zalopay") {
             createOrder(submit, user.token)
                 .then(result => {
-                    console.log(result)
                     if (result.isSuccess) {
                         setAppTransId(result.data.app_trans_id)
                         window.location.replace(result.data.order_url)
@@ -77,7 +75,6 @@ function Step3({data, seatChecked}) {
                 }
             })
     }, [])
-    console.log(total)
     return (
             <Row gutter={12} className="step-3">
                 <Col md={12} sm={24} className="info">

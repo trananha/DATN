@@ -6,7 +6,6 @@ function NewsComp() {
     useEffect(() => {
         getNews()
             .then(result => {
-                console.log(result.data)
                 if (result.isSuccess) setData(result.data)
             })
     }, [])

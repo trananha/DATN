@@ -2,13 +2,11 @@ import React, {memo} from "react";
 import { Button, Form, Input, Modal, InputNumber, notification} from 'antd';
 import { create_room } from "../../services/RoomService";
 function AddRoom({isModalVisible, onClose, idBranch, type, room, getAllRooms}) {
-    console.log(room)
     const onFinish = (values) => {
         const submitValues = {
             ...values,
             branch_id: idBranch
         }
-        console.log(submitValues)
         if (type==="add") {
             create_room(submitValues)
                 .then(result => {

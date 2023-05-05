@@ -6,7 +6,6 @@ import { UserContext } from "../UserProvider";
 function ReplyContact({isModalVisible, onClose, data, getAllContacts}) {
     const {user } = useContext(UserContext);
     const token = user.token
-    console.log(data)
     const handleSendContact = (reply) => {
         const submitValues = {
             ...reply,

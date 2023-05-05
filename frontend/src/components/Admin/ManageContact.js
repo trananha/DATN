@@ -86,7 +86,6 @@ function ManageContact () {
     const getAllContacts = () => {
         getContacts(token)
             .then(result => {
-                console.log(result.data)
                 if (result.isSuccess) setData(result.data)
             });
     }

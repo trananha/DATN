@@ -21,7 +21,6 @@ function AddBranch({isModalVisible, onClose, type, branch, getBranchs}) {
                         } 
                     });
             } else {
-                console.log(data)
                 edit_branch(data, token)
                     .then(result => {
                         if (result.isSuccess) {

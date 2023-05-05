@@ -16,7 +16,6 @@ function EditShowTime({isModalVisible, onClose, showtime}) {
         room: showtime?.room?.name || "",
         branch: showtime?.room?.branch?.name || ""
     }
-    console.log(data)
     
     const handleEditShowtime = (value) => {
         const submit = {

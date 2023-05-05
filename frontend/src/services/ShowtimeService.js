@@ -31,7 +31,6 @@ export const createShowtimes = async (data, token) => {
 }
 
 export const getShowtimesOfAMovie = async (data) => {
-    console.log(data);
     const url = API_URL + 'showtime/get/';
     const stringData = JSON.stringify({
         movie_id: data

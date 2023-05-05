@@ -123,7 +123,6 @@ export const editProfile = async (data) => {
 
 export const setAvatar = async (data) => {
     const url = API_URL + 'users/set_avatar/';
-    console.log(data)
     const token = JSON.parse(localStorage.getItem('token'))
     let res
     const formData = new FormData();

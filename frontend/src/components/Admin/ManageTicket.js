@@ -19,7 +19,6 @@ function ManageTicket () {
         }
         acceptTicket(submitData, user.token)
             .then(result => {
-                console.log(result)
                 if (result.isSuccess) {
                     notification.success({message: "Duyệt vé thành công"});
                     getTickets();
@@ -29,7 +28,6 @@ function ManageTicket () {
     const handleCancelTicket = (uid) => {
         cancelTicket({uid}, user.token)
             .then(result => {
-                console.log(result)
                 if (result.isSuccess) {
                     notification.success({message: "Huỷ vé thành công"});
                     getTickets();
@@ -88,8 +86,6 @@ function ManageTicket () {
         getTickets(user.token)
     }, [])
 
-    console.log(data)
-   
     return (
         <div className="main-content manage">
             <div className="name-title">

@@ -23,7 +23,6 @@ function BookTicketComp(props) {
     const [step, setStep] = useState(0);
 
     const next = () => {
-        console.log(seatChecked)
         if (seatChecked && seatChecked.length == 0) notification.warning({message: 'Vui lòng chọn ghế'})
         else setStep(step + 1)
     }

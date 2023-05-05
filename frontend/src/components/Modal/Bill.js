@@ -45,7 +45,6 @@ function Bill({uid,token, onClose, isModalVisible}) {
           })
       }
     }, [uid])
-    console.log(data)
     return (
         <Modal
             centered

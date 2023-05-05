@@ -30,7 +30,6 @@ function AllMovie({type}) {
         const is_published = (type==="publish")? "true": "false"
         getPublishedMovies(is_published)
         .then(result => {
-            console.log(result)
             if (result.isSuccess) {
                 setData(result.data);
             }
@@ -39,7 +38,6 @@ function AllMovie({type}) {
     useEffect(() =>{
         handleGetMovies();
     }, [])
-    console.log(keyword)
 
     return (
         <div className="main-content movie-container">

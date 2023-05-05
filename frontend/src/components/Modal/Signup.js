@@ -5,7 +5,6 @@ import { signup } from "../../services/ProfileService";
 
 function Signup(props) {
     const handleSignup = (data) => {
-        console.log(data)
         if (data.password.length < 6) {
             notification.error({
                 message: 'Mật khẩu cần ít nhất 6 kí tự hoặc chữ số'
@@ -20,14 +19,12 @@ function Signup(props) {
         } else {
             signup(data)
                 .then(data => {
-                    console.log(data);
                     if (data.isSuccess) {
                         notification.success({
                             message: 'Đăng kí tài khoản thành công!'
                         })
                         props.onClose();
                     } else {
-                        console.log("Hihi")
                         notification.error({
                             message: 'Đăng kí tài khoản thất bại'
                         })

@@ -53,7 +53,6 @@ function RateComp(props) {
         if (point !== 0) {
             rate(data).then(data => {
                 if (data.isSuccess) {
-                    console.log(data.data)
                     notification.success({
                         message: 'Bạn đã đánh giá phim thành công!',
                     });
@@ -72,12 +71,6 @@ function RateComp(props) {
         })
     }
 
-
-
-
-
-    
-    console.log(page)
     return(
         <div className="box-shadow comment-wrapper">
           <Row

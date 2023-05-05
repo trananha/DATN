@@ -19,7 +19,6 @@ const UserProvider = ({children}) => {
             getProfile(token)
                 .then(data => {
                     if (data.isSuccess) {
-                        console.log(data)
                         setUser({
                             data: data.data,
                             token: token,

@@ -88,7 +88,6 @@ function ManageRoom () {
         getRooms(id)
             .then(result => {
                 if (result.isSuccess) {
-                    console.log(result.data)
                     setData(result.data)
                     
                 }

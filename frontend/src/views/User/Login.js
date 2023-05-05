@@ -7,7 +7,6 @@ function Login() {
     const navigate = useNavigate();
     const { signIn } = useContext(UserContext);
     const handleLogin = (data) => {
-        console.log(data);
 
         if (!data.email.toLowerCase()
         .match(
@@ -19,7 +18,6 @@ function Login() {
         } else {
             signIn(data)
                 .then(data => {
-                    console.log(data)
                     if(data.isSuccess) {
                         if (data.data?.author?.is_admin) navigate('/admin/movie', {replace: true})
                         else navigate('/', { replace: true })

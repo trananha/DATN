@@ -89,7 +89,6 @@ function Showtimes({data, nameBranch, filter}) {
             })
     }, [])
 
-    console.log(firstData)
     return(
         <>
             <Table

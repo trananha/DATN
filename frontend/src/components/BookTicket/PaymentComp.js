@@ -43,7 +43,6 @@ function PaymentComp() {
                 })
         }
     }, [])
-    console.log(ticket)
     return (
         <Row 
             style={{marginLeft: 'auto', marginRight: 'auto'}}

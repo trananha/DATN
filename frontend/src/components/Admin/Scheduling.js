@@ -23,23 +23,16 @@ function Scheduling() {
     }
     const handleScheduling = (data) => {
         const date = [startDate, endDate]
-        const d1 = Date.parse("01-02-2023");
-        const d2 = Date.parse("02-02-2023");
-
-        if (d1 < d2) {
-        console.log("Error!");
-        }
-        
+       
         const submit = {
             ...data,
             branch_id: data.branch_id.join(','),
             date: date && date.join(',')
         }
-        console.log(submit)
-        // createShowtimes(submit, token)
-        //     .then(result => {
-        //         if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
-        //     })
+        createShowtimes(submit, token)
+            .then(result => {
+                if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
+            })
     }
 
     useEffect(() => {
@@ -52,7 +45,6 @@ function Scheduling() {
                 if (result.isSuccess) setBranchs(result.data);
             })
     }, [])
-    console.log(movies)
    
     
     return (

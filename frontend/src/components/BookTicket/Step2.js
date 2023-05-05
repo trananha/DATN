@@ -6,7 +6,6 @@ import {UserContext} from "./../UserProvider";
 function Step2({data, seatChecked, setSeatChecked}) {
     const {user} = useContext(UserContext);
     const token = user.token;
-    console.log(data)
     const showtime = data.showtime
     const [seats, setSeats] = useState([]);
     const [rowSeats, setRowSeats] = useState([]);
@@ -32,7 +31,6 @@ function Step2({data, seatChecked, setSeatChecked}) {
         }
         getSeats(data)
             .then(result => {
-                console.log(result)
                 setSeats(result.data);
                 setRowSeats(groupSeats(result.data, showtime.room.num_row, showtime.room.num_column));
             })

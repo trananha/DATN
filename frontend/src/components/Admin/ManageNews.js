@@ -62,7 +62,6 @@ function ManageNews () {
     const getAllNews = useCallback(() => {
         getNews()
             .then(result => {
-                console.log(result.data)
                 if (result.isSuccess) setData(result.data)
             });
     }, [])
@@ -70,8 +69,6 @@ function ManageNews () {
     useEffect(() => {
         getAllNews()
     }, [])
-
-    console.log(data)
 
     return (
         <div className="main-content manage">

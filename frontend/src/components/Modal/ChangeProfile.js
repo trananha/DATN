@@ -16,7 +16,6 @@ function ChangeProfile({onClose, isModalVisible, profile, handleGetProfile}) {
         //     message: 'Bạn đã chỉnh sửa thông tin thành công!',
         //   });
     }
-    console.log(profile)
     return (
     
         <Modal

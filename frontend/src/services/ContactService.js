@@ -31,7 +31,6 @@ export const send_contact = async (data) => {
 
 export const getContacts = async (token) => {
     const url = API_URL + 'contact/get/';
-    console.log(url)
     let res
     await fetch(url, {
         method: 'GET',

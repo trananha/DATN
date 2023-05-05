@@ -4,7 +4,6 @@ import { LockOutlined } from '@ant-design/icons';
 
 function ChangePassWord(props) {
     const handleChangePassWord = (data) => {
-        console.log(data);
 
         if (data.new_password !== data.repeat_password) {
             notification.error({

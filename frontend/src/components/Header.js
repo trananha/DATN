@@ -38,7 +38,6 @@ function HeaderComp() {
     }
 
     const { user } = useContext(UserContext)
-    console.log(user)
     const menu = [
         {
             label: (

@@ -49,7 +49,6 @@ function Profile({onClose, open}) {
     useEffect(() => {
         handleGetProfile();
     }, [open, handleGetProfile])
-    console.log(profile)
     return (
         <Drawer 
             placement="right"

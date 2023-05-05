@@ -16,7 +16,6 @@ function WishlistComp() {
     }
 
     const handleUnsave = id => {
-      console.log(id)
       save(id)
         .then(result => {
           if (result.isSuccess) getMovies();

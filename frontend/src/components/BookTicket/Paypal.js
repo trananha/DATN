@@ -35,9 +35,6 @@ function Paypal({handleAcceptTicket, total}) {
                             return orderId;
                         });
                 }}
-                onCancel={() => {
-                    console.log("abcccc")
-                }}
                 onApprove={handleAcceptTicket}
             />
         </PayPalScriptProvider>

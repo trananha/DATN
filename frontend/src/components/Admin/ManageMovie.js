@@ -80,8 +80,6 @@ function ManageMovie () {
     useEffect(() => {
         getMovies();
     }, []) 
-    console.log(data)
-
     return (
         <div className="main-content manage-movie manage">
             <div className="name-title">

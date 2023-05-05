@@ -38,7 +38,6 @@ export const getAllComments = async (id) => {
 export const sendComment = async (data) => {
     const url = API_URL + 'comment/send/';
     const token = JSON.parse(localStorage.getItem("token"));
-    console.log(data, token)
     const stringData = JSON.stringify({
         ...data
     })

@@ -16,7 +16,6 @@ function AddNews({isModalVisible, onClose, getNews, news, type}) {
                 date: dateString,
                 file: attachment
             }
-            console.log(submitValues)
             addNews(submitValues)
                 .then(result => {
                     if (result.isSuccess) {
@@ -39,7 +38,6 @@ function AddNews({isModalVisible, onClose, getNews, news, type}) {
                 author: values.content,
                 id: news.id
             }
-            console.log(submitValues)
             editNews(submitValues)
                 .then(result => {
                     if (result.isSuccess) {

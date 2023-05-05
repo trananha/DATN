@@ -233,7 +233,6 @@ export const getRecommendMovies = async () => {
 }
 
 export const addMovie = async (data) => {
-    console.log(data)
     const token = JSON.parse(localStorage.getItem("token"))
     const url = API_URL + 'movies/create/';
     const formData = new FormData();

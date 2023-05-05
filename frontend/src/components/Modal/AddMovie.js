@@ -7,9 +7,7 @@ import AddImage from "./AddImage";
 function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
     const [attachment, setAttachment] = useState([])
    
-    console.log(movieData)
     const onFinish = (data) => {
-        console.log(data)
         if (type === "add") {
             const dataString = {
                 ...data,
@@ -18,7 +16,6 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
             }
             addMovie(dataString)
                 .then(result => {
-                    console.log(result.data)
                     if (result.isSuccess) notification.success({message:"Thêm phim thành công"});
                     getMovies();
                 })
@@ -29,10 +26,8 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                 ...data,
                 tags: data.tags && data.tags.join(',')
             }
-            console.log(dataString)
             editMovie(dataString)
                 .then(result => {
-                    console.log(result.data)
                     if (result.isSuccess) notification.success({message:"Cập nhật thông tin phim thành công"});
                     getMovies();
                 })
