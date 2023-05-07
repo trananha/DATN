@@ -1,6 +1,7 @@
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 import numpy as np
+import pandas as pd
 
 from utils.filtering import CollaborativeFiltering
 
@@ -12,6 +13,20 @@ from .models import MovieUser, MovieRecommend, Movie
     sender=MovieUser,
 )
 def update_recommended_movie(sender, instance, **kwargs):
+    # Reading ratings file from MovieLens100k
+    r_cols = ['user_id', 'movie_id', 'rating', 'unix_timestamp']
+
+    ratings_base = pd.read_csv(
+        'movie/ml-100k/ua.base',
+        sep='\t',
+        names=r_cols,
+        encoding='latin-1'
+    )
+
+    ratings = ratings_base.values.tolist()
+    ratings = [x[:-1] for x in ratings]
+    ratings = list(map(tuple, ratings))
+
     user = instance.user
 
     data = MovieUser.objects.all().values_list(
@@ -21,6 +36,7 @@ def update_recommended_movie(sender, instance, **kwargs):
     )
 
     list_data = list(data)
+    list_data += ratings
 
     Y_data = np.array(list_data)
 
