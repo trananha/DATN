@@ -8,6 +8,8 @@ function AddBranch({isModalVisible, onClose, type, branch, getBranchs}) {
     const onFinish = (data) => {
         if (data.phone_number && data.phone_number.length !== 10) {
             notification.error({message: 'Số điện thoại phải có 10 chữ số'})
+        } else if (!data.phone_number.match(/^[0-9]+$/)) {
+            notification.error({message: 'Số điện thoại chỉ được phép chứa chữ số'})
         } else {
             if (type === "add") {
                 create_branch(data, token)

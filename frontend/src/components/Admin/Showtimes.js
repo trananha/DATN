@@ -67,13 +67,11 @@ function Showtimes({data, nameBranch, filter}) {
     const [isCustomModalVisible, setIsCustomModalVisible] = useState(false);
     const handleCloseCustomModal = useCallback(() => {
         setIsCustomModalVisible(false)
-        filter();
     }, [])
 
     const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
     const handleDeleteCloseModal = useCallback(() => {
         setIsDeleteModalVisible(false)
-        filter();
     }, [])
 
 
@@ -105,6 +103,7 @@ function Showtimes({data, nameBranch, filter}) {
                         showtime={showtime}
                         onClose={handleCloseCustomModal}
                         isModalVisible={isCustomModalVisible}
+                        filter={filter}
                     />
                 )
             }
@@ -114,6 +113,7 @@ function Showtimes({data, nameBranch, filter}) {
                         uid={showtime.uid}
                         onClose={handleDeleteCloseModal}
                         isModalVisible={isDeleteModalVisible}
+                        filter={filter}
                     />
                 )
             }

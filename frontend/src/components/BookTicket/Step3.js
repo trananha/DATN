@@ -116,7 +116,7 @@ function Step3({data, seatChecked}) {
                                 style={{marginLeft: 8}}
                                 onClick={handleCanCelSeat}
                             >
-                                Hủy thanh toán
+                                Hủy đặt vé
                             </Button>
                         </Form.Item>
 

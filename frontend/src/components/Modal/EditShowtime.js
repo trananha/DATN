@@ -4,20 +4,20 @@ import { getAllMovies } from "../../services/MoviesService";
 import { customShowtime } from "../../services/ShowtimeService";
 import dayjs from 'dayjs';
 
-function EditShowTime({isModalVisible, onClose, showtime}) {
-    const [timeString, setTimeString] = useState('');
+function EditShowTime({isModalVisible, onClose, showtime, filter}) {
+    const [timeString, setTimeString] = useState(showtime?.show_time || "");
     const [movies, setMovies] = useState([]);
     const data = {
         date: showtime.date,
         uid: showtime.uid,
         movie: showtime?.movie?.id || "",
-        show_time: showtime?.show_time || "",
         is_locked: true,
         room: showtime?.room?.name || "",
         branch: showtime?.room?.branch?.name || ""
     }
     
     const handleEditShowtime = (value) => {
+        console.log(timeString)
         const submit = {
             uid: showtime.uid,
             movie_id: value.movie,
@@ -27,6 +27,7 @@ function EditShowTime({isModalVisible, onClose, showtime}) {
             .then(result => {
                 if (result.isSuccess) {
                     notification.success({message: 'Chỉnh sửa suất chiếu thành công'})
+                    filter();
                 }
             })
     }

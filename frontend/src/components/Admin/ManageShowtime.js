@@ -29,6 +29,7 @@ function ManageShowtime () {
             })
     }
 
+  
 
     useEffect(() => {
         getAllBranchs()

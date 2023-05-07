@@ -67,6 +67,7 @@ function AddRoom({isModalVisible, onClose, idBranch, type, room, getAllRooms}) {
                     <InputNumber
                         addonAfter="hàng"
                         min={1}
+                        max={100}
                     />
                 </Form.Item>
                 <Form.Item
@@ -82,6 +83,7 @@ function AddRoom({isModalVisible, onClose, idBranch, type, room, getAllRooms}) {
                     <InputNumber
                         addonAfter="cột"
                         min={1}
+                        max={100}
                     />
                 </Form.Item>
                

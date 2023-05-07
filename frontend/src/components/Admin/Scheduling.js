@@ -4,6 +4,7 @@ import { getAllMovies } from "../../services/MoviesService";
 import { createShowtimes } from "../../services/ShowtimeService";
 import { getAllBranchs } from "../../services/BranchService";
 import { UserContext } from "../UserProvider";
+import { compareDate } from "../../utils/function";
 import dayjs from 'dayjs';
 function Scheduling() {
     const {user} = useContext(UserContext);
@@ -11,8 +12,8 @@ function Scheduling() {
    
     const [movies, setMovies] = useState([]);
     const [branchs, setBranchs] = useState([]);
-    const [startDate, setStartDate] = useState("");
-    const [endDate, setEndDate] = useState("");
+    const [startDate, setStartDate] = useState();
+    const [endDate, setEndDate] = useState();
     const [startDayjs, setStartDayjs] = useState();
 
     const disabledDateStart = current => {
@@ -22,17 +23,25 @@ function Scheduling() {
         return current && current < dayjs().endOf('day');
     }
     const handleScheduling = (data) => {
-        const date = [startDate, endDate]
-       
-        const submit = {
-            ...data,
-            branch_id: data.branch_id.join(','),
-            date: date && date.join(',')
+        if (!startDate) {
+            notification.error({message: 'Vui lòng chọn ngày bắt đầu'})
+        } else if (!endDate) {
+            notification.error({message: 'Vui lòng chọn ngày kết thúc'})
+        } else if (!compareDate(startDate, endDate)) {
+            notification.error({message: 'Ngày không hợp lệ, vui lòng chọn lại'})
+        } else {
+            const date = [startDate, endDate]
+            const submit = {
+                ...data,
+                branch_id: data.branch_id.join(','),
+                date: date && date.join(',')
+            }
+            createShowtimes(submit, token)
+                .then(result => {
+                    if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
+                })
         }
-        createShowtimes(submit, token)
-            .then(result => {
-                if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
-            })
+        
     }
 
     useEffect(() => {

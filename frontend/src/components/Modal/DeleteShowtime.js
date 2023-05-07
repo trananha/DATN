@@ -1,7 +1,7 @@
 import React, {memo} from "react";
 import { Modal, notification } from 'antd';
 import { deleteShowtime } from "../../services/ShowtimeService";
-function DeleteShowtime({uid, onClose, isModalVisible}) {
+function DeleteShowtime({uid, onClose, isModalVisible, filter}) {
     const handleDelete = () => {
         deleteShowtime({
             uid
@@ -9,7 +9,9 @@ function DeleteShowtime({uid, onClose, isModalVisible}) {
             .then(result => {
                 if (result.isSuccess) {
                     notification.success({message: 'Xoá suất chiếu thành công'})
+                    filter();
                     onClose();
+                
                 }
             })
     }

@@ -9,16 +9,20 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
    
     const onFinish = (data) => {
         if (type === "add") {
-            const dataString = {
-                ...data,
-                tags: data.tags && data.tags.join(','),
-                file: attachment
+            if (Array.isArray(attachment)) notification.error({message: 'Vui lòng chọn ảnh'})
+            else {
+                
+                const dataString = {
+                    ...data,
+                    tags: data.tags && data.tags.join(','),
+                    file: attachment
+                }
+                addMovie(dataString)
+                    .then(result => {
+                        if (result.isSuccess) notification.success({message:"Thêm phim thành công"});
+                        getMovies();
+                    })
             }
-            addMovie(dataString)
-                .then(result => {
-                    if (result.isSuccess) notification.success({message:"Thêm phim thành công"});
-                    getMovies();
-                })
         }
         else {
             const dataString = {
@@ -69,13 +73,25 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                         }
                     ]}
                 >
-                    <Input placeholder="Nhập tên phim"/>
+                    <Input 
+                        placeholder="Nhập tên phim"
+                        maxLength={255}
+                    />
                 </Form.Item>
                 <Form.Item
                     label="Quốc gia"
                     name="country"
+                    rules={[
+                        {
+                            required: true,
+                            message: 'Vui lòng nhập tên phim!'
+                        }
+                    ]}
                 >
-                    <Input placeholder="Nhập quốc gia"/>
+                    <Input 
+                        placeholder="Nhập quốc gia"
+                        maxLength={255}
+                    />
                 </Form.Item>
              
 
@@ -83,7 +99,10 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                     label="Hãng sản xuất"
                     name="studio"
                 >
-                    <Input placeholder="Nhập tên hãng sản xuất"/>
+                    <Input 
+                        placeholder="Nhập tên hãng sản xuất"
+                        maxLength={255}
+                    />
                 </Form.Item>
                 {
                     (type==="edit")?
@@ -102,7 +121,10 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                     label="Đạo diễn"
                     name="director"
                 >
-                    <Input placeholder="Nhập tên đạo diễn"/>
+                    <Input 
+                        placeholder="Nhập tên đạo diễn"
+                        maxLength={255}
+                    />
                 </Form.Item>
 
                 <Form.Item
@@ -111,7 +133,8 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                 >
                     <InputNumber 
                         placeholder="Nhập thời lượng" 
-                        min={0}
+                        min={1}
+                        max={1000}
                         addonAfter="phút"
                     />
                 </Form.Item>
@@ -119,7 +142,10 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
                     label="Nội dung"
                     name="description"
                 >
-                    <Input.TextArea rows={3} placeholder="Nhập nội dung"/>
+                    <Input.TextArea 
+                        rows={3} 
+                        placeholder="Nhập nội dung"
+                    />
                 </Form.Item>
                 <Form.Item
                     label="Tags"
