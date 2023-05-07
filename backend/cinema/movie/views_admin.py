@@ -4,6 +4,8 @@ from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 from django.core.files.storage import FileSystemStorage
 import pandas as pd
+from django.db.models import Sum
+import numpy as np
 
 from utils.api_decorator import json_response
 from utils.messages import *
@@ -303,6 +305,7 @@ def import_movielens(request):
             new_movie = Movie.objects.create(
                 name=name,
                 country='USA',
+                deleted=True,
             )
 
     # Reading ratings file
@@ -316,20 +319,19 @@ def import_movielens(request):
     )
 
     ratings = ratings_base.values.tolist()
-    for rating in ratings:
-        for movie in items:
-            if movie[0] == rating[1]:
-                rating[3] = movie[1].split(' (')[0]
 
-    new_ratings = []
-    for rating in ratings:
-        user = User.objects.get(email='bkucinema_user{}@example.com'.format(rating[0]))
-        # print('bkucinema_user{}@example.com'.format(rating[0]))
-        movie = Movie.objects.get(name=rating[3])
+    movies = Movie.objects.all()
+    for movie in movies:
+        movie_id = movie.id
+        movie_rating = list(filter(lambda x: x[1]==movie_id, ratings))
 
-        movie_user = MovieUser.objects.get_or_create(
-            movie=movie,
-            user=user,
-        )
-        movie_user[0].point = rating[2]
-        movie_user[0].save()
+        num = 0
+        point = 0
+        for rating in movie_rating:
+            num = num + 1
+            point = point + rating[2]
+
+        movie.num_rating = num
+        movie.rating = point/num if num!=0 else 0
+
+        movie.save()

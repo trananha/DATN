@@ -178,7 +178,9 @@ def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
         sum_marked = 0
         for movie in movies:
             if movie[1] == 0:
-                movie[1] = num_days
+                list_movie = list(movie)
+                list_movie[1] = num_days
+                movie = tuple(list_movie)
             sum_marked += movie[1]
         
         if (sum_marked <= 0): sum_marked = 1
