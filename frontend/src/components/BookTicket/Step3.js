@@ -41,6 +41,10 @@ function Step3({data, seatChecked}) {
 
   
 
+
+
+    
+
     const handlePayment = (value) => {
         const submit = {
             seat_uid: seatChecked && seatChecked.join(','),
