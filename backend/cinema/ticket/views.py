@@ -148,7 +148,6 @@ def accept_ticket_payment(request):
         ),
     ).filter(
         uid=uid,
-        user=user,
     )
 
     ticket = tickets.first()
