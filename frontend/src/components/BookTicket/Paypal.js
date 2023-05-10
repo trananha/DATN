@@ -1,10 +1,6 @@
 import React, {memo} from "react";
-
-import routeConstants from "../../utils/routeConstants";
-import { useNavigate } from "react-router-dom";
 import paypal from "../../utils/paypal";
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
-import { createOrder, createTicket, acceptTicket } from "../../services/TicketService";
 
 function Paypal({handleAcceptTicket, total}) {
     return (

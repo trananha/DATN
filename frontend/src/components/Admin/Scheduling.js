@@ -14,7 +14,6 @@ function Scheduling() {
     const [branchs, setBranchs] = useState([]);
     const [startDate, setStartDate] = useState();
     const [endDate, setEndDate] = useState();
-    const [startDayjs, setStartDayjs] = useState();
 
     const disabledDateStart = current => {
         return current && current < dayjs().endOf('day');

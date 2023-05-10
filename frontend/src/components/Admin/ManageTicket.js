@@ -1,17 +1,14 @@
-import React, {memo, useState, useEffect, useContext} from "react";
+import React, {memo, useState, useEffect, useContext, useCallback} from "react";
 import {Table, Space, Input, notification} from "antd";
-import { useNavigate } from "react-router-dom";
 import { getNotAcceptTicket, acceptTicket, cancelTicket } from "../../services/TicketService";
 import { UserContext } from "../UserProvider";
 const {Search} = Input
 
 
 function ManageTicket () {
-    const {user} = useContext(UserContext)
-    const navigate = useNavigate();
+    const {user} = useContext(UserContext);
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
-    
 
     const handleAcceptTicket = (uid) => {
         const submitData = {
@@ -34,7 +31,6 @@ function ManageTicket () {
                 }
             })
     }
-
 
     const setKey = text => {
         return text.uid
@@ -73,18 +69,16 @@ function ManageTicket () {
                 >Huỷ vé</span>
             </Space>
         },
-
-   
     ]
-    const getTickets = () => {
+    const getTickets = useCallback(() => {
         getNotAcceptTicket(user.token)
             .then(result => {
                 if (result.isSuccess) setData(result.data)
             })
-    }
+    }, [user.token])
     useEffect(() => {
-        getTickets(user.token)
-    }, [])
+        getTickets()
+    }, [getTickets])
 
     return (
         <div className="main-content manage">

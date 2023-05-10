@@ -30,19 +30,19 @@ function PaymentComp() {
                     notification.error({message: 'Thanh toán thất bại'})
                 }
             })
-    }, [])
+    }, [navigate, uid, user.token])
 
     useEffect(() => {
         if (uid) {
             getDetailTicket({uid}, user.token)
                 .then(result =>{
                     if (result.isSuccess) {
-                        setTotal(result.data.seats.filter(item => item.seat.chair.chair_type == 'VIP').length * 4 + result.data.seats.filter(item => item.seat.chair.chair_type != 'VIP').length * 3)
+                        setTotal(result.data.seats.filter(item => item.seat.chair.chair_type === 'VIP').length * 4 + result.data.seats.filter(item => item.seat.chair.chair_type !== 'VIP').length * 3)
                         setTicket(result.data)
                     }
                 })
         }
-    }, [])
+    }, [uid, user.token])
     return (
         <Row 
             style={{marginLeft: 'auto', marginRight: 'auto'}}

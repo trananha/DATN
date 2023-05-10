@@ -1,15 +1,14 @@
 import React, {memo, useEffect, useState} from "react";
 import { DatePicker, Row, Col } from "antd";
-import { filterShowtimes, getShowtimesOfAMovie } from "../../services/ShowtimeService";
+import { filterShowtimes} from "../../services/ShowtimeService";
 import { groupShowtimes } from "../../utils/function";
 function Step1({data, chooseShowtime, movie}) {
     const link = movie && movie.attachment && movie.attachment.file_path;
     const [showtimes, setShowtimes] = useState([])
     const [date, setDate] = useState('');
     
-    const handleFilterDate = (date, dateString) => {
+    const handleFilterDate = (_, dateString) => {
 
-        
         if (dateString) {
             const filterData = {
                 movie_id: data.id,
@@ -47,7 +46,7 @@ function Step1({data, chooseShowtime, movie}) {
                     }
                 })
         }
-    },[])
+    }, [data.date, data.id])
     return (
         <Row gutter={12} className="step-1">
             <Col sm={8} xs={24}><img src={link || "/poster.jpg"} alt="pic" className="box-shadow"/></Col>

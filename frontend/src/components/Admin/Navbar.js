@@ -28,7 +28,6 @@ const menu = [
     },
 ]
 
-
 function NavbarAdmin(props) {
     return (
         <Menu

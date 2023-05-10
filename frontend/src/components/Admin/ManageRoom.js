@@ -1,6 +1,5 @@
 import React, {memo, useState, useCallback, useEffect} from "react";
 import {Table, Button, Space, Input} from "antd";
-import DeleteRoom from "../Modal/DeleteRoom";
 import AddRoom from "../Modal/AddRoom";
 import { getRooms } from "../../services/RoomService";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -15,24 +14,24 @@ function ManageRoom () {
     
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
-    const [room, setRoom] = useState({})
+    //const [room, setRoom] = useState({})
 
     const [addRoomVisible, setAddRoomVisible] = useState(false);
-    const [nameRoom, setNameRoom] = useState('');
+    //const [nameRoom, setNameRoom] = useState('');
     const handleCloseAddRoom = useCallback(() => {
         setAddRoomVisible(false);
     }, [])
 
 
-    const [editRoomVisible, setEditRoomVisible] = useState(false);
-    const handleCloseEditRoom = useCallback(() => {
-        setEditRoomVisible(false);
-    }, [])
+    // const [editRoomVisible, setEditRoomVisible] = useState(false);
+    // const handleCloseEditRoom = useCallback(() => {
+    //     setEditRoomVisible(false);
+    // }, [])
 
-    const [deleteRoomVisible, setDeleteRoomVisible] = useState(false);
-    const handleCloseDeleteRoom = useCallback(() => {
-        setDeleteRoomVisible(false);
-    }, [])
+    // const [deleteRoomVisible, setDeleteRoomVisible] = useState(false);
+    // const handleCloseDeleteRoom = useCallback(() => {
+    //     setDeleteRoomVisible(false);
+    // }, [])
 
     const setKey = text => {
         return text.id
@@ -92,11 +91,11 @@ function ManageRoom () {
                     
                 }
             })
-    }, [])
+    }, [id])
 
     useEffect(() => {
         getAllRooms();
-    }, [])
+    }, [getAllRooms])
 
 
     return (
@@ -128,7 +127,7 @@ function ManageRoom () {
                         />
 
                     }
-                    {
+                    {/* {
                         editRoomVisible &&
                         <AddRoom
                             onClose={handleCloseEditRoom}
@@ -140,7 +139,7 @@ function ManageRoom () {
                             
                         />
 
-                    }
+                    } */}
                     
                 </div>
             </div>
@@ -151,14 +150,14 @@ function ManageRoom () {
                 clasName="table"
                 rowKey={setKey}
             />
-            {
+            {/* {
                 deleteRoomVisible &&
                 <DeleteRoom
                     onClose={handleCloseDeleteRoom}
                     isModalVisible={deleteRoomVisible}
                     nameRoom={nameRoom}
                 />
-            }
+            } */}
 
 
         </div>
