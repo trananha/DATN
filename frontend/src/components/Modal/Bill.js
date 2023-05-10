@@ -1,5 +1,5 @@
-import React, {memo, useCallback, useState, useEffect } from "react";
-import {Space, Table, Modal} from "antd"
+import React, {memo, useState, useEffect } from "react";
+import {Table, Modal} from "antd"
 import { getDetailTicket } from "../../services/TicketService";
 function Bill({uid,token, onClose, isModalVisible}) {
     const [data, setData] = useState({});
@@ -25,7 +25,7 @@ function Bill({uid,token, onClose, isModalVisible}) {
           title: 'Giá',
           dataIndex: 'price',
           key: 'price',
-          render:(_, data) => <span>{data?.seat.chair.chair_type == 'VIP'? 4: 3} USD</span>
+          render:(_, data) => <span>{data?.seat.chair.chair_type === 'VIP'? 4: 3} USD</span>
         },
    
 
@@ -40,11 +40,11 @@ function Bill({uid,token, onClose, isModalVisible}) {
           .then(result =>{
             if (result.isSuccess) {
               setData(result.data);
-              setTotal(result.data.seats.filter(item => item.seat.chair.chair_type == 'VIP').length * 4 + result.data.seats.filter(item => item.seat.chair.chair_type != 'VIP').length * 3)
+              setTotal(result.data.seats.filter(item => item.seat.chair.chair_type === 'VIP').length * 4 + result.data.seats.filter(item => item.seat.chair.chair_type !== 'VIP').length * 3)
             }
           })
       }
-    }, [uid])
+    }, [uid, token])
     return (
         <Modal
             centered

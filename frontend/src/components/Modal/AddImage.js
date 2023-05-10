@@ -1,6 +1,4 @@
-import { notification } from "antd";
 import React, { memo, useEffect, useState } from "react";
-import { addPicture } from "../../services/MoviesService";
 
 function AddImage({setAttachment}) {
     const [picture, setPicture] = useState();
@@ -16,10 +14,6 @@ function AddImage({setAttachment}) {
         file.preview = URL.createObjectURL(file);
         setAttachment(file);
         setPicture(file)
-        let submitData = {
-            file: file,
-            type: 'MOVIE_POSTER'
-        };
         // console.log(submitData)
         // addPicture(submitData)
         //     .then(result => {

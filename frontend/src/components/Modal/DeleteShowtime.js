@@ -11,7 +11,6 @@ function DeleteShowtime({uid, onClose, isModalVisible, filter}) {
                     notification.success({message: 'Xoá suất chiếu thành công'})
                     filter();
                     onClose();
-                
                 }
             })
     }

@@ -1,5 +1,5 @@
 import React, {memo} from "react";
-import { Modal, notification, Form, Input, Button, DatePicker} from 'antd';
+import { Modal, notification, Form, Input, Button} from 'antd';
 import { editProfile } from "../../services/ProfileService";
 
 function ChangeProfile({onClose, isModalVisible, profile, handleGetProfile}) {
@@ -11,7 +11,6 @@ function ChangeProfile({onClose, isModalVisible, profile, handleGetProfile}) {
                     handleGetProfile();
                 }
             })
-
         // notification.success({
         //     message: 'Bạn đã chỉnh sửa thông tin thành công!',
         //   });

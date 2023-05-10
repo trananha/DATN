@@ -20,7 +20,7 @@ const MainLayout = (props) => {
     const [isSignupModalVisible, setIsSignupModalVisible] = useState(false);
     const handleSignUpModalClose = useCallback(() => {
         setIsSignupModalVisible(false);
-    })
+    }, [])
   
 
     return (

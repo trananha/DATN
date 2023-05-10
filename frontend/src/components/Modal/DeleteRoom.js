@@ -1,5 +1,5 @@
 import React, {memo} from "react";
-import { Modal, notification } from 'antd';
+import { Modal } from 'antd';
 function DeleteRoom({nameRoom, onClose, isModalVisible}) {
   
     return (
@@ -11,7 +11,6 @@ function DeleteRoom({nameRoom, onClose, isModalVisible}) {
             width={480}
             okText="XOÁ PHÒNG CHIẾU"
             cancelText="HỦY"
-            //onOk={handleHi}
         >
            <span className="warning">Bạn chắc chắn muốn xoá phòng chiếu: {nameRoom}?</span>
            <span className="note">Khi xoá phòng chiếu, mọi thông tin sẽ bị gỡ khỏi hệ thống</span>

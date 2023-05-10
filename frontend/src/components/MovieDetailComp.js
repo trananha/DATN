@@ -4,7 +4,7 @@ import MovieCarousel from "./Movie/MovieCarousel";
 import { useLocation } from "react-router-dom";
 import { getDetailMovie } from "../services/MoviesService";
 import { notification, Tag, Tooltip,Button, Rate, Row, Col } from "antd";
-import { save, hide } from "../services/ActionMovieService";
+import { save } from "../services/ActionMovieService";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 import { HeartFilled, HeartOutlined} from "@ant-design/icons";
@@ -12,26 +12,6 @@ import { HeartFilled, HeartOutlined} from "@ant-design/icons";
 function MovieDetailComp() {
     const token = JSON.parse(localStorage.getItem("token"));
     const navigate = useNavigate();
-
-
-    const fakeData= [
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-    
-    ]
-
     const [movie, setMovie] = useState({});
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id");
@@ -39,11 +19,6 @@ function MovieDetailComp() {
     const [isRateModalVisible, setIsRateModalVisible] = useState(false);
     const handleRateClose = useCallback(() => {
         setIsRateModalVisible(false);
-    }, [])
-
-    const [isHideModalVisible, setHideModalVisible] = useState(false);
-    const handleHideClose = useCallback(() => {
-        setHideModalVisible(false);
     }, [])
 
     const handleBookTicket = () => {

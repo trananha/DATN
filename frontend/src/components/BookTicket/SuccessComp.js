@@ -10,7 +10,6 @@ function SuccessComp() {
             <Result
                 status="success"
                 title="Thanh toán đơn đặt vé thành công!"
-                //subTitle="Order number: 2017182818828182881 Cloud server configuration takes 1-5 minutes, please wait."
                 extra={[
                 <Button 
                     key="home"

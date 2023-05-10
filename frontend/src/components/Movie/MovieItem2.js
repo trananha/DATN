@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import React, { memo} from "react";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../../utils/routeConstants";
 import { Button, notification} from 'antd';
@@ -11,11 +11,6 @@ function MovieItem2({movie, getMovies, type}) {
     const navigate = useNavigate()
     const handleViewDetail = () => {
         navigate(routeConstants.MOVIEDETAIL_ROUTE + `?id=${movie.id}`, {replace: false})
-    }
-    const handleBookTicket = () => {
-        if (token) {
-            navigate(routeConstants.BOOKTICKET_ROUTE + `?id=${movie.id}`, {replace: false})
-        } else notification.warning({message: 'Vui lòng đăng nhập để đặt vé'})
     }
     
     const handleSave = () => {

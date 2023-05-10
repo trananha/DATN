@@ -1,21 +1,19 @@
 import React, {memo, useState, useContext, useCallback, useEffect} from "react";
-import { Radio, Input, Button, Row, Col, Form, notification} from "antd";
+import {Input, Button, Row, Col, Form, notification} from "antd";
 import Bill from "./Bill";
 import routeConstants from "../../utils/routeConstants";
 import { UserContext } from "../UserProvider";
 import { useNavigate } from "react-router-dom";
 import { getSeats } from "../../services/SeatService";
-import { createOrder, createTicket, acceptTicket } from "../../services/TicketService";
+import {createTicket } from "../../services/TicketService";
 
 
 
 function Step3({data, seatChecked}) {
-    const [appTransId, setAppTransId] = useState();
     const navigate = useNavigate();
     const [seats, setSeats] = useState([]);
     const {user} = useContext(UserContext);
     const showtime = data.showtime;
-    const [total, setTotal] = useState(0);
 
     const handleCanCelSeat = () => {
         navigate(routeConstants.MOVIEDETAIL_ROUTE + "?id=" + data.id, {replace: false})
@@ -37,34 +35,28 @@ function Step3({data, seatChecked}) {
                     
                 else notification.error({message: 'Ghế đã được đặt, vui lòng chọn lại'})
             })
-    }, [])
+    }, [navigate, seatChecked, showtime.uid, user.token])
 
-  
-
-
-
-    
-
-    const handlePayment = (value) => {
-        const submit = {
-            seat_uid: seatChecked && seatChecked.join(','),
-            ...value,
-            total,
-            code: 'zalopayapp',
-        }
-        if (value.payment === "zalopay") {
-            createOrder(submit, user.token)
-                .then(result => {
-                    if (result.isSuccess) {
-                        setAppTransId(result.data.app_trans_id)
-                        window.location.replace(result.data.order_url)
-                    }
-                    else {
-                        notification.error({message: 'Ghế đã được đặt, vui lòng chọn ghế lại'})
-                    }
-                })
-        } else handleCreateTicket();
-    }
+    // const handlePayment = (value) => {
+    //     const submit = {
+    //         seat_uid: seatChecked && seatChecked.join(','),
+    //         ...value,
+    //         total,
+    //         code: 'zalopayapp',
+    //     }
+    //     if (value.payment === "zalopay") {
+    //         createOrder(submit, user.token)
+    //             .then(result => {
+    //                 if (result.isSuccess) {
+    //                     setAppTransId(result.data.app_trans_id)
+    //                     window.location.replace(result.data.order_url)
+    //                 }
+    //                 else {
+    //                     notification.error({message: 'Ghế đã được đặt, vui lòng chọn ghế lại'})
+    //                 }
+    //             })
+    //     } else handleCreateTicket();
+    // }
 
     useEffect(() => {
         
@@ -78,7 +70,7 @@ function Step3({data, seatChecked}) {
                     setSeats(result.data);
                 }
             })
-    }, [])
+    }, [showtime.uid, seatChecked])
     return (
             <Row gutter={12} className="step-3">
                 <Col md={12} sm={24} className="info">

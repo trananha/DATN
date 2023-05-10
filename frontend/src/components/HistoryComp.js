@@ -13,14 +13,6 @@ function HistoryComp() {
         setBillVisible(false);
     }, [])
 
-
-    const fakeData = [
-        {
-          key: '1',
-          id: '12535u324',
-          movie: 'Movie Conan 6'
-        },
-      ];
     const setKey = text => {
       return text.uid
     }
@@ -65,12 +57,12 @@ function HistoryComp() {
       ,
 
     ] 
-    const getAllTickets = () => {
+    const getAllTickets = useCallback(() => {
       getTickets(user.token)
       .then(result => {
         if (result.isSuccess) setData(result.data)
       })
-    }
+    }, [user.token])
     const handleCanCelTicket = (uid) => {
       cancelTicket({uid}, user.token)
         .then(result => {
@@ -84,7 +76,7 @@ function HistoryComp() {
 
     useEffect(() => {
       getAllTickets();
-    }, [])
+    }, [getAllTickets])
     return (
         <div className="main-content manage">
             <div className="name-title">Lịch sử đặt vé</div>

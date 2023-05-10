@@ -1,5 +1,5 @@
 import React, {memo, useContext} from "react"
-import { Modal, Input, notification,Button, Form } from 'antd';
+import { Input, notification,Button, Form } from 'antd';
 import { LockOutlined, MailOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../../components/UserProvider";

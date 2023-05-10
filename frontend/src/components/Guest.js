@@ -1,6 +1,5 @@
-import React, {memo, useCallback, useState, useContext } from "react";
+import React, {memo, useCallback, useState } from "react";
 import { Dropdown, Avatar} from 'antd';
-import UserIcon from "../assets/icon/UserIcon";
 import Login from "./Modal/Login";
 import Signup from "./Modal/Signup";
 import { useNavigate } from "react-router-dom";

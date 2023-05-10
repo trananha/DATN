@@ -2,7 +2,6 @@ import {React, memo, useState, useEffect} from "react";
 import {Row, Col, Select, Button, DatePicker } from "antd"
 import { getInfo, getAllBranchs } from "../services/BranchService";
 
-
 function MovieItem({movie}) {
     return (
         <Row className="movie-item border">
@@ -37,12 +36,6 @@ function ListBranchesComp() {
             ]
         },
     ]
-    const fakeBranchs = [
-        {
-            value: '1',
-            label: 'Chi nhánh 1',
-        }
-    ]
     const handleChangeBranch = (value) => {
         getInfo({id: value})
             .then(result => {
@@ -58,7 +51,7 @@ function ListBranchesComp() {
                     if (branchs.length >= 1) setBranch(branchs[1])
                 };
             })
-    }, [])
+    }, [branchs])
 
     return (
         <div className="main-content branches">
