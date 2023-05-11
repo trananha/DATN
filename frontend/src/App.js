@@ -33,6 +33,29 @@ import LayoutAdmin from './views/LayoutAdmin';
 import Success from './views/Success';
 import ManageChair from './components/Admin/ManageChair';
 
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBJHoUNH07XEbgyudsuoUtC8KVR8h5DgOc",
+  authDomain: "bku-cinema-df6cb.firebaseapp.com",
+  databaseURL: "https://bku-cinema-df6cb-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bku-cinema-df6cb",
+  storageBucket: "bku-cinema-df6cb.appspot.com",
+  messagingSenderId: "909307868144",
+  appId: "1:909307868144:web:126ac110516a7d03c6a335",
+  measurementId: "G-QMLGRBP9L6"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
 function App() {
   const {user} = useContext(UserContext)
   return (
