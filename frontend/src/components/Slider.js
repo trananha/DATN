@@ -8,13 +8,13 @@ function Slider() {
             autoplay
         >
             <div className="slide border">
-                <img src="/slide1.jpg"/>
+                <img src="/slide1.jpg" alt="pic"/>
             </div>
             <div className="slide border">
-                <img src="/slide2.jpg"/>
+                <img src="/slide2.jpg" alt="pic"/>
             </div>
             <div className="slide border">
-                <img src="/slide3.jpg"/>
+                <img src="/slide3.jpg" alt="pic"/>
             </div>
             
         </Carousel>
