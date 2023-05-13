@@ -4,7 +4,6 @@ from django.db import models
 from utils.messages import MOVIE_NOT_EXIST
 from user_account.models import User
 from category.models import Category
-from actor.models import Actor
 from attachment.models import Attachment
 
 
@@ -142,35 +141,6 @@ class MovieCategory(models.Model):
 
     def __str__(self):
         return f'{self.movie} + {self.tag}'
-
-
-class MovieActor(models.Model):
-    movie = models.ForeignKey(
-        to=Movie,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='movieactor_fk_movie',
-        db_column='movie_id',
-        db_constraint=False,
-        null=False,
-        blank=False,
-    )
-
-    actor = models.ForeignKey(
-        to=Actor,
-        on_delete=models.CASCADE,
-        to_field='id',
-        related_name='movieactor_fk_actor',
-        db_column='actor_id',
-        db_constraint=False,
-        null=False,
-        blank=False,
-    )
-
-    class Meta:
-        unique_together = (
-            ('movie', 'actor',),
-        )
 
 
 class MovieUser(models.Model):

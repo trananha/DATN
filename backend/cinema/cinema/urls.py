@@ -43,7 +43,6 @@ urlpatterns = [
     path('oauths/', include('oauth.urls')),
     path('movies/', include('movie.urls')),
     path('showtime/', include('showtime.urls')),
-    path('comment/', include('comment.urls')),
     path('branch/', include('branch.urls')),
     path('room/', include('room.urls')),
     path('ticket/', include('ticket.urls')),

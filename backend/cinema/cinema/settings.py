@@ -15,6 +15,8 @@ from pathlib import Path
 import os
 import django_heroku
 
+import dj_database_url
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,6 +31,7 @@ SECRET_KEY = 'django-insecure-&^yn5u2kv04bzpbse9!biuwxzx11ki8tv*o$96oq!x0nd02c8+
 DEBUG = True
 
 ALLOWED_HOSTS = [
+    'bkucinema.herokuapp.com',
     '127.0.0.1',
     '10.229.37.184', # logo01 wifi
     '10.128.14.120',
@@ -61,10 +64,7 @@ INSTALLED_APPS = [
     'attachment',
     'movie',
     'category',
-    'actor',
     'showtime',
-    'history',
-    'comment',
     'branch',
     'room',
     'seat',
@@ -92,6 +92,7 @@ REST_FRAMEWORK = {
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'corsheaders.middleware.CorsMiddleware',
@@ -182,10 +183,14 @@ TIME_ZONE = 'Asia/Bangkok'
 # https://docs.djangoproject.com/en/4.1/howto/static-files/
 
 # PROJECT_ROOT   =   os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# STATIC_ROOT  =   os.path.join(PROJECT_ROOT, 'staticfiles')
-STATIC_URL = 'static/'
+PROJECT_ROOT   =   os.path.join(os.path.abspath(__file__))
+STATIC_ROOT  =   os.path.join(PROJECT_ROOT, 'staticfiles')
+STATIC_URL = '/static/'
 
-# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_DIRS = (
+    os.path.join(PROJECT_ROOT, 'static'),
+)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
@@ -236,3 +241,6 @@ EMAIL_HOST_PASSWORD = 'wgzgaetbhfbdhagi'
 
 
 django_heroku.settings(locals())
+
+prod_db  =  dj_database_url.config(conn_max_age=500)
+DATABASES['default'].update(prod_db)
