@@ -40,7 +40,6 @@ def create_branch(request):
         many=False,
     ).data
 
-
 @api_view(['POST'])
 @json_response
 def edit_branch(request):
@@ -52,19 +51,20 @@ def edit_branch(request):
 
     data = request.data.copy()
 
-    branch_name = data.pop("name", "")
-    address = data.pop("address", "")
-
-    phone_number = data.pop("phone_number", None)
-    validate_phone_number(phone_number=phone_number)
-
     branch = Branch.get_by_name(
         name=branch_name,
     )
 
+    branch_name = data.get("name", branch.name)
+    address = data.get("address", branch.address)
+
+    phone_number = data.get("phone_number", None)
+
     if phone_number is not None:
+        validate_phone_number(phone_number=phone_number)
         branch.phone_number = phone_number
 
+    branch.name = branch_name
     branch.address = address
     branch.save()
 

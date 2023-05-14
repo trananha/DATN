@@ -8,7 +8,6 @@ import {
 
 } from '@ant-design/icons'
 import HeaderComp from "../components/Header";
-import Signup from "../components/Modal/Signup";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../utils/routeConstants";
 
@@ -43,10 +42,7 @@ const MainLayout = (props) => {
                         type="primary"
                     >Đăng kí</Button>
                 </div>
-                <Signup
-                    isModalVisible={isSignupModalVisible}
-                    onClose={handleSignUpModalClose}
-                />
+                
                 <div className="social">
                     <div className="social-item"><FacebookFilled style={{fontSize: 20}}/></div>
                     <div className="social-item"><TwitterOutlined style={{fontSize: 20}}/></div>

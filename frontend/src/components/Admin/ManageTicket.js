@@ -48,10 +48,10 @@ function ManageTicket () {
             render: (_, ticket) => <span>{ticket?.user?.full_name || ""}</span>
         },
         {
-            title: 'Phim',
-            dataIndex: 'movie',
-            key: 'movie',
-            render: (_, ticket) => <span>{ticket?.movie_name|| ""}</span>
+            title: 'Ngày đặt',
+            dataIndex: 'created_at',
+            key: 'created_at',
+            render: (_, ticket) => <span>{ticket?.created_at|| ""}</span>
         },
         {
             title: 'Hành động',
@@ -73,6 +73,7 @@ function ManageTicket () {
     const getTickets = useCallback(() => {
         getNotAcceptTicket(user.token)
             .then(result => {
+                console.log(result.data)
                 if (result.isSuccess) setData(result.data)
             })
     }, [user.token])
