@@ -52,11 +52,8 @@ INSTALLED_APPS = [
 
     'rest_framework',
     'corsheaders',
-    'rest_framework_swagger',
 
-    'drf_yasg',
-
-    'dbbackup',  # django-dbbackup
+    # 'dbbackup',  # django-dbbackup
 
     # apps
     'oauth',
@@ -239,8 +236,6 @@ EMAIL_PORT = 587
 EMAIL_HOST_USER = 'bkucinema@gmail.com'
 EMAIL_HOST_PASSWORD = 'wgzgaetbhfbdhagi'
 
-
-django_heroku.settings(locals())
-
 prod_db  =  dj_database_url.config(conn_max_age=500)
 DATABASES['default'].update(prod_db)
+django_heroku.settings(locals())
