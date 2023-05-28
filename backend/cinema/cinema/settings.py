@@ -31,6 +31,7 @@ SECRET_KEY = 'django-insecure-&^yn5u2kv04bzpbse9!biuwxzx11ki8tv*o$96oq!x0nd02c8+
 DEBUG = True
 
 ALLOWED_HOSTS = [
+    'https://bkucinema.herokuapp.com/',
     'bkucinema.herokuapp.com',
     '127.0.0.1',
     '10.229.37.184', # logo01 wifi
@@ -126,23 +127,23 @@ WSGI_APPLICATION = 'cinema.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql', 
-        'NAME': 'bkucinema',
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST': 'https://bkucinema.herokuapp.com/',
-        'PORT': '',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql', 
+#         'NAME': 'bku-cinema',
+#         'USER': 'root',
+#         'PASSWORD': 'bkucinema123456',
+#         'HOST': '34.101.140.66',
+#         'PORT': '',
+#     }
+# }
 
 
 # Password validation
