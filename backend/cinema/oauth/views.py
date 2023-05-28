@@ -64,8 +64,14 @@ class TokenObtainSerializer(serializers.Serializer):
 
         return {}
 
+    @classmethod
+    def get_token(cls, user):
+        return cls.token_class.for_user(user)
+
 
 class TokenObtainPairSerializer(TokenObtainSerializer):
+    token_class = RefreshToken
+
     def validate(self, attrs):
         data = super(TokenObtainPairSerializer, self).validate(attrs)
 
