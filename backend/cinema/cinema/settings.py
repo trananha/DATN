@@ -216,7 +216,7 @@ SIMPLE_JWT = {
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:3000',
     'http://192.168.56.1:3000',
-    'https://bku-cinema-df6cb.web.app/',
+    'https://bkucinema-f5cc2.web.app',
 ]
 
 # Password
