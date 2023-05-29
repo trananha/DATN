@@ -132,7 +132,7 @@ function MovieDetailComp() {
                                 movie.rating? <>
                                     <Rate
                                         disabled
-                                        count={10}
+                                        count={5}
                                         value={Math.round(movie.rating)}
                                     /> ({movie.num_rating} lượt đánh giá)
                                 </>
