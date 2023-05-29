@@ -2,7 +2,6 @@ import React, {memo, useState, useCallback, useEffect} from "react";
 import { NavLink } from "react-router-dom";
 import {Table, Button, Space, Input} from "antd";
 import AddMovie from "../Modal/AddMovie";
-import DeleteMovie from "../Modal/DeleteMovie";
 import { getAllMovies } from "../../services/MoviesService";
 import routeConstants from "../../utils/routeConstants";
 const {Search} = Input
@@ -15,7 +14,7 @@ function ManageMovie () {
     const [addMovieVisible, setAddMovieVisible] = useState(false);
     const [editMovieVisible, setEditMovieVisible] = useState(false);
 
-    const [nameMovie, setNameMovie] = useState('');
+    //const [nameMovie, setNameMovie] = useState('');
 
     const handleCloseAddMovie = useCallback(() => {
         setAddMovieVisible(false);
@@ -26,10 +25,10 @@ function ManageMovie () {
     }, [])
 
 
-    const [deleteMovieVisible, setDeleteMovieVisible] = useState(false);
-    const handleCloseDeleteMovie = useCallback(() => {
-        setDeleteMovieVisible(false);
-    }, [])
+    // const [deleteMovieVisible, setDeleteMovieVisible] = useState(false);
+    // const handleCloseDeleteMovie = useCallback(() => {
+    //     setDeleteMovieVisible(false);
+    // }, [])
 
     const setKey = text => {
         return text.id
@@ -79,7 +78,7 @@ function ManageMovie () {
 
     useEffect(() => {
         getMovies();
-    }, []) 
+    }, [getMovies]) 
     return (
         <div className="main-content manage-movie manage">
             <div className="name-title">
@@ -127,11 +126,11 @@ function ManageMovie () {
                         movieData={movie}
                 />)
             }
-            <DeleteMovie
+            {/* <DeleteMovie
                 onClose={handleCloseDeleteMovie}
                 isModalVisible={deleteMovieVisible}
                 nameMovie={nameMovie}
-            />
+            /> */}
 
 
         </div>

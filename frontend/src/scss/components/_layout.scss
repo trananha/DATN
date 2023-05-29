@@ -2,8 +2,8 @@
     display: flex;
 }
 .ant-layout {
-    background: url("../purple-background.jpg") top center / cover no-repeat;
-    background-attachment: fixed;
+    background: url("../purple-background.jpg") top center / cover repeat;
+    //background-attachment: fixed;
     min-height: 100vh;
     .ant-layout {
         background: transparent;

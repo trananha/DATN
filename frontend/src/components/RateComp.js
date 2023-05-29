@@ -1,8 +1,7 @@
-import React, {memo, useState, useEffect} from "react";
-import { Comment, Avatar, Select, Input, Button, notification, Form, Row, Col, Pagination, Rate} from "antd";
+import React, {memo, useState} from "react";
+import { Comment, avatar, Input, Button, notification, Form, Row, Col, Pagination, Rate} from "antd";
 import { UserOutlined } from '@ant-design/icons';
 import { rate } from "../services/ActionMovieService";
-const {TextArea} = Input;
 
 function RateItem({data}) {
 

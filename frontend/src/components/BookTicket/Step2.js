@@ -1,18 +1,12 @@
-import React, {memo, useEffect, useState, useContext} from "react";
-import {Row, Col, Button, notification} from "antd";
+import React, {memo, useEffect, useState} from "react";
+import {Row, Col} from "antd";
 import { getSeats } from "../../services/SeatService";
 import { groupSeats } from "../../utils/function";
-import {UserContext} from "./../UserProvider";
 function Step2({data, seatChecked, setSeatChecked}) {
-    const {user} = useContext(UserContext);
-    const token = user.token;
     const showtime = data.showtime
     const [seats, setSeats] = useState([]);
     const [rowSeats, setRowSeats] = useState([]);
-    
-
     const handleSelectSeat = seat => {
-
         if (!seatChecked.includes(seat.uid)) {
             setSeatChecked([
                 ...seatChecked,
@@ -23,8 +17,6 @@ function Step2({data, seatChecked, setSeatChecked}) {
         }
     }
 
-   
-
     useEffect(() => {
         const data = {
             showtime_uid: showtime.uid
@@ -34,7 +26,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
                 setSeats(result.data);
                 setRowSeats(groupSeats(result.data, showtime.room.num_row, showtime.room.num_column));
             })
-    }, [])
+    }, [showtime.room.num_row, showtime.room.num_column, showtime.uid])
 
     return (
         <div className="step-2">
@@ -112,7 +104,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
                                         .map((item, index) => 
                                             <div className="content-item seat" key={index}>
                                                 <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                                <h4>{item.chair.chair_type == 'VIP'? '4 USD' : '3 USD'}</h4>
+                                                <h4>{item.chair.chair_type === 'VIP'? '4 USD' : '3 USD'}</h4>
                                             </div>)    
                                     }
 

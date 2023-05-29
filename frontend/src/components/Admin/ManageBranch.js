@@ -1,6 +1,5 @@
 import React, {memo, useState, useCallback, useEffect} from "react";
 import {Table, Button, Space, Input} from "antd";
-import DeleteBranch from "../Modal/DeleteBranch";
 import AddBranch from "../Modal/AddBranch";
 import { useNavigate } from "react-router-dom";
 import routeConstants from "../../utils/routeConstants";
@@ -13,7 +12,7 @@ function ManageBranch () {
     const navigate = useNavigate();
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
-    const [nameBranch, setNameBranch] = useState('');
+    //const [nameBranch, setNameBranch] = useState('');
     const [branch, setBranch] = useState({})
 
     const [editBranchVisible, setEditBranchVisible] = useState(false);
@@ -26,10 +25,10 @@ function ManageBranch () {
         setAddBranchVisible(false);
     }, [])
 
-    const [deleteBranchVisible, setDeleteBranchVisible] = useState(false);
-    const handleCloseDeleteBranch = useCallback(() => {
-        setDeleteBranchVisible(false);
-    }, [])
+    // const [deleteBranchVisible, setDeleteBranchVisible] = useState(false);
+    // const handleCloseDeleteBranch = useCallback(() => {
+    //     setDeleteBranchVisible(false);
+    // }, [])
 
     const setKey = text => {
         return text.id
@@ -72,7 +71,7 @@ function ManageBranch () {
     }, []) 
     useEffect(() => {
         getBranchs();
-    }, [])
+    }, [getBranchs])
 
     return (
         <div className="main-content manage">
@@ -123,7 +122,7 @@ function ManageBranch () {
                 />
 
             }
-            {
+            {/* {
                 deleteBranchVisible &&
                 <DeleteBranch
                     onClose={handleCloseDeleteBranch}
@@ -131,7 +130,7 @@ function ManageBranch () {
                     nameBranch={nameBranch}
                 />
 
-            }
+            } */}
             
 
 

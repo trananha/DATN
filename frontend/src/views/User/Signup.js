@@ -1,6 +1,6 @@
-import React, {memo, useContext} from "react"
+import React, {memo} from "react"
 import { Input, notification, Form, Button } from 'antd';
-import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { UserOutlined, MailOutlined } from '@ant-design/icons';
 import { useNavigate } from "react-router-dom";
 import { signup } from "../../services/ProfileService";
 
@@ -20,7 +20,7 @@ function Signup() {
                     if (data.isSuccess) {
                         navigate("/activate", {replace: false})
                     } else {
-                        if (data.message == "[ErrorDetail(string='This account is actived', code='invalid')]") {
+                        if (data.message === "[ErrorDetail(string='This account is actived', code='invalid')]") {
                             notification.error({message: 'Email đã được kích hoạt rồi, vui lòng nhập email khác'})
                         }
                     }

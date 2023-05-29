@@ -1,4 +1,4 @@
-import React, {memo, useEffect, useState} from "react";
+import React, {memo, useState} from "react";
 import tags from "../../utils/tags";
 import { Button, Form, Input, Modal, InputNumber, Select, Switch, notification} from 'antd';
 import { addMovie, editMovie} from "../../services/MoviesService";
@@ -11,7 +11,6 @@ function AddMovie({onClose, isModalVisible, type, movieData, getMovies}) {
         if (type === "add") {
             if (Array.isArray(attachment)) notification.error({message: 'Vui lòng chọn ảnh'})
             else {
-                
                 const dataString = {
                     ...data,
                     tags: data.tags && data.tags.join(','),

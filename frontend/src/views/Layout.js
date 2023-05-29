@@ -1,4 +1,4 @@
-import React, {memo, useCallback, useState} from "react";
+import React, {memo} from "react";
 import { Layout, Button} from 'antd';
 import { 
     FacebookFilled,
@@ -8,7 +8,8 @@ import {
 
 } from '@ant-design/icons'
 import HeaderComp from "../components/Header";
-import Signup from "../components/Modal/Signup";
+import { useNavigate } from "react-router-dom";
+import routeConstants from "../utils/routeConstants";
 
 
 const { Content, Footer} = Layout;
@@ -16,12 +17,7 @@ const { Content, Footer} = Layout;
 
 
 const MainLayout = (props) => {
-
-    const [isSignupModalVisible, setIsSignupModalVisible] = useState(false);
-    const handleSignUpModalClose = useCallback(() => {
-        setIsSignupModalVisible(false);
-    })
-  
+    const navigate = useNavigate();
 
     return (
         <Layout
@@ -42,14 +38,11 @@ const MainLayout = (props) => {
                 <div className="signup">Đăng kí tài khoản 
                     <Button
                         className="sign-up"
-                        onClick={() => setIsSignupModalVisible(true)} 
+                        onClick={() => navigate(routeConstants.SIGNUP_ROUTE, {replace: false})} 
                         type="primary"
                     >Đăng kí</Button>
                 </div>
-                <Signup
-                    isModalVisible={isSignupModalVisible}
-                    onClose={handleSignUpModalClose}
-                />
+                
                 <div className="social">
                     <div className="social-item"><FacebookFilled style={{fontSize: 20}}/></div>
                     <div className="social-item"><TwitterOutlined style={{fontSize: 20}}/></div>

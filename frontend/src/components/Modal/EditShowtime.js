@@ -1,8 +1,7 @@
-import React, {memo, useEffect, useState, usememo} from "react";
+import React, {memo, useEffect, useState} from "react";
 import {Modal, Form, Input, TimePicker, Select, Button, notification} from "antd";
 import { getAllMovies } from "../../services/MoviesService";
 import { customShowtime } from "../../services/ShowtimeService";
-import dayjs from 'dayjs';
 
 function EditShowTime({isModalVisible, onClose, showtime, filter}) {
     const [timeString, setTimeString] = useState(showtime?.show_time || "");
@@ -95,7 +94,7 @@ function EditShowTime({isModalVisible, onClose, showtime, filter}) {
                 >
                     <TimePicker
                         format = 'HH:mm'
-                        onChange={(time, timeString) => setTimeString(timeString)}
+                        onChange={(_, timeString) => setTimeString(timeString)}
 
                     />
                 </Form.Item>

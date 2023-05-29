@@ -19,7 +19,7 @@ function NewsComp() {
                         data.map((item, index) => 
                         <Row gutter={12} className="news-item" key={index}>
                             <Col md={4} xs={6} style={{paddingLeft: 0}}> 
-                                <img src={(item && item.attachment && `${item.attachment.file_path}`) ||"/background.jpg"}/>
+                                <img src={(item && item.attachment && `${item.attachment.file_path}`) ||"/background.jpg"} alt="pic"/>
                             </Col>
                             <Col md={20} xs={18} className="info">
                                 <div className="main-info">

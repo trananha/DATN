@@ -1,12 +1,9 @@
-import React, {memo, useState, useCallback, useEffect, useContext} from "react";
+import React, {memo, useState, useCallback, useEffect} from "react";
 import {Table, Button, Space, Input} from "antd";
 import { getNews } from "../../services/NewsService";
 import AddNews from "../Modal/AddNews";
-import { UserContext } from "../UserProvider";
 const {Search} = Input
 function ManageNews () {
-    const {user} = useContext(UserContext);
-    const token = user.token;
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
 
@@ -68,7 +65,7 @@ function ManageNews () {
 
     useEffect(() => {
         getAllNews()
-    }, [])
+    }, [getAllNews])
 
     return (
         <div className="main-content manage">

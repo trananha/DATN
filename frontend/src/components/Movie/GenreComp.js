@@ -1,6 +1,6 @@
-import React, {memo, useContext, useEffect, useState} from "react"
-import {Row, Col, Select, Menu, notification} from "antd";
-import { ConsoleSqlOutlined, HeartFilled, HeartOutlined, VideoCameraOutlined } from "@ant-design/icons";
+import React, {memo, useCallback, useContext, useEffect, useState} from "react"
+import {Row, Col, Menu, notification} from "antd";
+import {HeartFilled, HeartOutlined, VideoCameraOutlined } from "@ant-design/icons";
 import tags from "../../utils/tags";
 import { useLocation } from "react-router-dom";
 import { getMoviesByTag } from "../../services/MoviesService";
@@ -15,12 +15,12 @@ function GenreComp() {
     const {user} = useContext(UserContext);
     const navigate = useNavigate();
 
-    const getMovies = (data) => {
+    const getMovies = useCallback((data) => {
         getMoviesByTag(data, user.token)
         .then(result => {
             if (result.isSuccess) setMovies(result.data)
         })
-    }
+    }, [user.token])
     const handleSave = (id) => {
         if (user.token) {
             save(id)
@@ -33,11 +33,10 @@ function GenreComp() {
         })
     }
 
-
     useEffect(() => {
         const data = tag? tag: tags[0];
         getMovies(data)
-    }, [tag])
+    }, [tag, getMovies])
     return (
         <div className="main-content genre">
             <div className="name-title">
@@ -57,7 +56,6 @@ function GenreComp() {
                                 icon: <VideoCameraOutlined/>
                             }))
                         }
-                        // onClick={value => setTag(value.key)}
                         onClick={value => navigate("/genre?tag=" + value.key, {replace: false})}
                     />
                    

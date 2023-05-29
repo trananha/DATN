@@ -1,5 +1,5 @@
-import React, {memo, useState, useEffect, useContext} from "react";
-import {Table, Button, Input, Select, DatePicker, Space} from "antd";
+import React, {memo, useState, useEffect} from "react";
+import {Button, Select, DatePicker, } from "antd";
 import { filterAllShowtimes } from "../../services/ShowtimeService";
 import { getAllBranchs } from "../../services/BranchService";
 import Showtimes from "./Showtimes";
@@ -10,7 +10,6 @@ function ManageShowtime () {
     const [branchs, setBranchs] = useState([]);
     const [branch, setBranch] = useState();
     const [date, setDate] = useState();
-  
 
     const handleFilterShowtime = () => {
         const data = {
@@ -28,8 +27,6 @@ function ManageShowtime () {
                 }
             })
     }
-
-  
 
     useEffect(() => {
         getAllBranchs()

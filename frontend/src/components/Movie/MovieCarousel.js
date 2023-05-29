@@ -7,33 +7,8 @@ import { UserContext } from "../UserProvider";
 import MovieItem2 from "./MovieItem2";
 
 function MovieCarousel({type, id}) {
-    const fakeData = [
-        {
-            name: 'Tom and Jerry',
-            country: 'Mỹ',
-            rating: 10,
-            duration: 120,
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut hendrerit leo at massa lacinia euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eu venenatis sapien.'
-        },
-        {
-            name: 'Tom and Jerry',
-            country: 'Mỹ',
-            rating: 10,
-            duration: 120,
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut hendrerit leo at massa lacinia euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eu venenatis sapien.'
-        },
-        {
-            name: 'Tom and Jerry',
-            country: 'Mỹ',
-            rating: 10,
-            duration: 120,
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut hendrerit leo at massa lacinia euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eu venenatis sapien.'
-        }
-    ]
     const {user} = useContext(UserContext);
     const [movies, setMovies] = useState([]);
-
-
     const responsive1 = {
         lg: {
             breakpoint: {max: 3000, min: 1024 },
@@ -85,14 +60,14 @@ function MovieCarousel({type, id}) {
                 .then (result => {
                     if (result.isSuccess) setMovies(result.data);
                 })
-        } else if (type == "Được xếp hạng cao nhất") {
+        } else if (type === "Được xếp hạng cao nhất") {
             getSortedMovies("rating", user.token) 
                 .then (result => {
                     if (result.isSuccess) setMovies(result.data);
                 })
         }
     
-    }, [])
+    }, [id, type, user.token])
 
     return (
         <div>

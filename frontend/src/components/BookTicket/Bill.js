@@ -1,7 +1,5 @@
-import React, {memo, useEffect} from "react";
+import React, {memo} from "react";
 import {Row, Col} from "antd"
-
-
 
 function Bill({showtime, seats}) {
     const movie = showtime.movie;
@@ -37,17 +35,16 @@ function Bill({showtime, seats}) {
                             {seats.map((item, index) => 
                                     <div className="content-item seat" key={index}>
                                         <span>{item.chair.name} - {item.chair.chair_type}</span>
-                                        <h4>{item.chair.chair_type == 'VIP'? '4 $' : '3 $'}</h4>
+                                        <h4>{item.chair.chair_type === 'VIP'? '4 $' : '3 $'}</h4>
                                     </div>)    
                             }
-
                         </div>
 
                     </div>
                     <div className="content-item total">
                         <span>Tổng</span>
-                        <h4>{(seats.filter(item => item.chair.chair_type == 'VIP').length * 4 
-                        +seats.filter(item => item.chair.chair_type != 'VIP').length * 3 
+                        <h4>{(seats.filter(item => item.chair.chair_type === 'VIP').length * 4 
+                        +seats.filter(item => item.chair.chair_type !== 'VIP').length * 3 
                         ) || 0} $</h4>
                     </div>
                 </div>

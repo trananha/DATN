@@ -1,18 +1,12 @@
-import React, {memo, useCallback, useContext, useEffect, useState} from "react";
+import React, {memo, useCallback, useEffect, useState} from "react";
 import Step1 from "./Step1";
 import Step2 from "./Step2";
 import Step3 from "./Step3";
 import { Steps, Button, notification } from "antd";
 import { useLocation } from "react-router-dom";
-import { getShowtimesOfAMovie } from "../../services/ShowtimeService";
-import { addUser, canCelUser} from "../../services/SeatService";
 import { getDetailMovie } from "../../services/MoviesService";
-import { UserContext } from "../UserProvider";
-import { useNavigate } from "react-router-dom";
 
-function BookTicketComp(props) {
-    const navigate = useNavigate();
-    const {user} = useContext(UserContext);
+function BookTicketComp() {
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id");
     const [movie, setMovie] = useState({})
@@ -23,7 +17,7 @@ function BookTicketComp(props) {
     const [step, setStep] = useState(0);
 
     const next = () => {
-        if (seatChecked && seatChecked.length == 0) notification.warning({message: 'Vui lòng chọn ghế'})
+        if (seatChecked && seatChecked.length === 0) notification.warning({message: 'Vui lòng chọn ghế'})
         else setStep(step + 1)
     }
 
@@ -40,7 +34,7 @@ function BookTicketComp(props) {
                     
                 }
             })
-    }, [])
+    }, [id])
 
     const handleChooseShowtime = useCallback ((showtime, date) => {
         setData({
@@ -49,7 +43,7 @@ function BookTicketComp(props) {
             showtime,
         })
         setStep(step + 1)
-    }, [])
+    }, [data, step])
 
     // const handleSaveSeat = () => {
     //     const submit= {

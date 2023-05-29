@@ -1,4 +1,4 @@
-import React, {memo, useContext, useState} from "react";
+import React, {memo, useState} from "react";
 import { Button, Form, Input, Modal, DatePicker, notification} from 'antd';
 import { addNews, editNews } from "../../services/NewsService";
 import AddImage from "./AddImage";
@@ -6,7 +6,7 @@ import moment from "moment";
 function AddNews({isModalVisible, onClose, getNews, news, type}) {
     const [attachment, setAttachment] = useState([]);
     const [dateString, setDateString] = useState();
-    const changeDate = (date, dateString) => setDateString(dateString)
+    const changeDate = (_, dateString) => setDateString(dateString)
 
 
     const onFinish = (values) => {

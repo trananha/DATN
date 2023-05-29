@@ -1,32 +1,16 @@
-import {React, memo, useState, useEffect} from "react";
-import { getPublishedMovies, getUpComingMovies } from "../../services/MoviesService";
+import {React, memo, useState, useEffect, useCallback} from "react";
+import { getPublishedMovies} from "../../services/MoviesService";
 import MovieItem from "./MovieItem";
 import {  Row, Col, Input } from 'antd';
 const {Search} = Input
 
 function AllMovie({type}) {
-    const fakeData= [
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-        {
-            name: 'Tom and Jerry',
-            rating: '9.8',
-            country: 'Mỹ',
-            director: 'ABC',
-            num_ticket: '12121',
-        },
-    ]
     const [data, setData] = useState([]);
     const [keyword, setKeyword] = useState('');
 
 
 
-    const handleGetMovies = () => {
+    const handleGetMovies = useCallback(() => {
         const is_published = (type==="publish")? "true": "false"
         getPublishedMovies(is_published)
         .then(result => {
@@ -34,10 +18,10 @@ function AllMovie({type}) {
                 setData(result.data);
             }
         })
-    }
+    }, [type])
     useEffect(() =>{
         handleGetMovies();
-    }, [])
+    }, [handleGetMovies])
 
     return (
         <div className="main-content movie-container">

@@ -75,11 +75,11 @@ function ManageChair () {
                     setData(result.data.chair)
                 }
             })
-    }, [])
+    }, [id])
 
     useEffect(() => {
         getAllChairs();
-    }, [])
+    }, [getAllChairs])
 
     return (
         <div className="main-content manage">

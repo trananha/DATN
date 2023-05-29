@@ -65,34 +65,17 @@ function ManageContact () {
             </Space>
         }
     ]
-    const fakeData = [
-        {
-            key: '1',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-        {
-            key: '2',
-            name: 'Lilly Sophie',
-            topic: 'Vấn đề đặt vé',
-            status: 'Chưa phản hồi'
-        },
-      
-    ]
 
-    
-
-    const getAllContacts = () => {
+    const getAllContacts = useCallback(() => {
         getContacts(token)
             .then(result => {
                 if (result.isSuccess) setData(result.data)
             });
-    }
+    }, [token])
 
     useEffect(() => {
         getAllContacts()
-    }, [])
+    }, [getAllContacts])
 
     return (
         <div className="main-content manage">

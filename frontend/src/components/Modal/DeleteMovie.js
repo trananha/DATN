@@ -1,5 +1,5 @@
 import React, {memo} from "react";
-import { Modal, notification } from 'antd';
+import { Modal } from 'antd';
 function DeleteMovie({nameMovie, onClose, isModalVisible}) {
   
     return (
@@ -11,7 +11,6 @@ function DeleteMovie({nameMovie, onClose, isModalVisible}) {
             width={480}
             okText="XOÁ PHIM"
             cancelText="HỦY"
-            //onOk={handleHi}
         >
            <span className="warning">Bạn chắc chắn muốn xoá phim: {nameMovie}?</span>
            <span className="note">Khi xoá phim, mọi thông tin của phim sẽ bị gỡ khỏi hệ thống</span>
