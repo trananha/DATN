@@ -59,6 +59,7 @@ def edit_branch(request):
     address = data.get("address", branch.address)
 
     phone_number = data.get("phone_number", None)
+    validate_phone_number(phone_number=phone_number)
 
     if phone_number is not None:
         validate_phone_number(phone_number=phone_number)

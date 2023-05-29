@@ -4,8 +4,7 @@ from rest_framework.decorators import api_view
 from django.db.models import Prefetch
 from django.core.files.storage import FileSystemStorage
 import pandas as pd
-from django.db.models import Sum
-import numpy as np
+import pyrebase
 
 from utils.api_decorator import json_response
 from utils.messages import *
@@ -18,6 +17,21 @@ from user_account.models import User
 
 from .models import Movie, MovieUser, MovieCategory
 from .serializers import MovieSerializer
+
+
+config = {
+    "apiKey": "AIzaSyBJHoUNH07XEbgyudsuoUtC8KVR8h5DgOc",
+    "authDomain": "bku-cinema-df6cb.firebaseapp.com",
+    "projectId": "bku-cinema-df6cb",
+    "storageBucket": "bku-cinema-df6cb.appspot.com",
+    "messagingSenderId": "909307868144",
+    "appId": "1:909307868144:web:126ac110516a7d03c6a335",
+    "measurementId": "G-QMLGRBP9L6",
+    "databaseURL": "https://bku-cinema-df6cb-default-rtdb.asia-southeast1.firebasedatabase.app"
+}
+
+firebase = pyrebase.initialize_app(config)
+storage = firebase.storage()
 
 
 def detail_movie(data, user):
@@ -193,6 +207,8 @@ def create_movie(request):
     file_storage = FileSystemStorage(location='../../frontend/public/image/')
     fname = file_storage.save(file.name, file)
     file_name = f"{file.name}{datetime.datetime.now()}"
+    storage.child("image/" + file_name).put(file)
+    delete = file_storage.delete(file.name)
 
     name = data.pop('name', None)[0]
     country = data.pop('country', None)[0]

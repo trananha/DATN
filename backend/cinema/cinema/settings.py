@@ -15,6 +15,8 @@ from pathlib import Path
 import os
 import django_heroku
 
+import dj_database_url
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,6 +31,8 @@ SECRET_KEY = 'django-insecure-&^yn5u2kv04bzpbse9!biuwxzx11ki8tv*o$96oq!x0nd02c8+
 DEBUG = True
 
 ALLOWED_HOSTS = [
+    'https://bkucinema.herokuapp.com/',
+    'bkucinema.herokuapp.com',
     '127.0.0.1',
     '10.229.37.184', # logo01 wifi
     '10.128.14.120',
@@ -49,11 +53,8 @@ INSTALLED_APPS = [
 
     'rest_framework',
     'corsheaders',
-    'rest_framework_swagger',
 
-    'drf_yasg',
-
-    'dbbackup',  # django-dbbackup
+    # 'dbbackup',  # django-dbbackup
 
     # apps
     'oauth',
@@ -61,10 +62,7 @@ INSTALLED_APPS = [
     'attachment',
     'movie',
     'category',
-    'actor',
     'showtime',
-    'history',
-    'comment',
     'branch',
     'room',
     'seat',
@@ -92,6 +90,7 @@ REST_FRAMEWORK = {
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'corsheaders.middleware.CorsMiddleware',
@@ -138,11 +137,11 @@ DATABASES = {
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'django.db.backends.mysql', 
-#         'NAME': 'bkucinema',
+#         'NAME': 'bku-cinema',
 #         'USER': 'root',
-#         'PASSWORD': '',
-#         'HOST': 'localhost',   # Or an IP Address that your DB is hosted on
-#         'PORT': '3306',
+#         'PASSWORD': 'bkucinema123456',
+#         'HOST': '34.101.140.66',
+#         'PORT': '',
 #     }
 # }
 
@@ -182,10 +181,14 @@ TIME_ZONE = 'Asia/Bangkok'
 # https://docs.djangoproject.com/en/4.1/howto/static-files/
 
 # PROJECT_ROOT   =   os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# STATIC_ROOT  =   os.path.join(PROJECT_ROOT, 'staticfiles')
-STATIC_URL = 'static/'
+PROJECT_ROOT   =   os.path.join(os.path.abspath(__file__))
+STATIC_ROOT  =   os.path.join(PROJECT_ROOT, 'staticfiles')
+STATIC_URL = '/static/'
 
-# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_DIRS = (
+    os.path.join(PROJECT_ROOT, 'static'),
+)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
@@ -213,6 +216,7 @@ SIMPLE_JWT = {
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:3000',
     'http://192.168.56.1:3000',
+    'https://bku-cinema-df6cb.web.app/',
 ]
 
 # Password
@@ -234,5 +238,6 @@ EMAIL_PORT = 587
 EMAIL_HOST_USER = 'bkucinema@gmail.com'
 EMAIL_HOST_PASSWORD = 'wgzgaetbhfbdhagi'
 
-
+prod_db  =  dj_database_url.config(conn_max_age=500)
+DATABASES['default'].update(prod_db)
 django_heroku.settings(locals())
