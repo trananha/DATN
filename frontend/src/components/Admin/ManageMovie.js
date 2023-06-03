@@ -4,9 +4,11 @@ import {Table, Button, Space, Input} from "antd";
 import AddMovie from "../Modal/AddMovie";
 import { getAllMovies } from "../../services/MoviesService";
 import routeConstants from "../../utils/routeConstants";
+import { useNavigate } from "react-router-dom";
 const {Search} = Input
 
 function ManageMovie () {
+    const navigate = useNavigate();
 
     const [data, setData] = useState([]);
     const [movie, setMovie] = useState({});
@@ -61,10 +63,10 @@ function ManageMovie () {
                         setEditMovieVisible(true)
                     }}
                 >Thông tin</span>
-                {/* <span onClick={() => {
-                    setNameMovie(movie.name)
-                    setDeleteMovieVisible(true)
-                }}>Xoá</span> */}
+                <span onClick={() => navigate("/admin/" + routeConstants.ADMIN_STATISTIC + `?id_movie=${movie.id}`, {replace: false})}
+                >
+                    Xem thống kê
+                </span>
             </Space>
         }
     ]
