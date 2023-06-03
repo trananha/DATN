@@ -1,11 +1,15 @@
 const tags = [
-    'Tình cảm',
-    'Hành động',
     'Phiêu lưu',
+    'Hành động',
+    'Khoa học viễn tưởng',
+    'Chính kịch',
+    'Gay cấn',
     'Hoạt hình',
-    'Anime',
-    'Viễn tưởng',
+    'Gia đình',
     'Hài',
-    'Trinh thám',
+    'Bí ẩn',
+    'Hình sự',
+    'Lãng mạn',
+    'Lịch sử',
 ]
 export default tags;

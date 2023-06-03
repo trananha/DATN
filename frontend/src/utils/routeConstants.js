@@ -27,6 +27,7 @@ const ADMIN_SHOWTIME_ROUTE = "showtime";
 const ADMIN_NEWS_ROUTE = "news";
 const ADMIN_SCHEDULING_ROUTE = "scheduling";
 const ADMIN_TICKET_ROUTE = "ticket";
+const ADMIN_STATISTIC = "statistic";
 
 const routeConstants = {
     HOME_ROUTE,
@@ -57,6 +58,7 @@ const routeConstants = {
     ADMIN_NEWS_ROUTE,
     ADMIN_SCHEDULING_ROUTE,
     ADMIN_TICKET_ROUTE,
+    ADMIN_STATISTIC,
 };
 
 export default routeConstants;

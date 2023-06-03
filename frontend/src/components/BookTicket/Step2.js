@@ -65,7 +65,7 @@ function Step2({data, seatChecked, setSeatChecked}) {
                         <div className="row">
 
                             <div className="item vacance">
-                                <div></div> Có thể chọn
+                                <div></div> Đang chọn
                             </div>
                             <div className="item book">
                                 <div></div> Ghế đã chọn

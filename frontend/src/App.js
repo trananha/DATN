@@ -25,6 +25,7 @@ import ManageRoom from './components/Admin/ManageRoom';
 import ManageShowtime from './components/Admin/ManageShowtime';
 import ManageTicket from './components/Admin/ManageTicket';
 import Scheduling from './components/Admin/Scheduling';
+import Statistic from './components/Admin/Statistic';
 
 import Login from './views/User/Login';
 import Signup from './views/User/Signup';
@@ -91,6 +92,7 @@ function App() {
           <Route path="news" element={<ManageNews/>}/>
           <Route path="ticket" element={<ManageTicket/>}/>
           <Route path="scheduling" element={ <Scheduling/>}/>
+          <Route path="statistic" element={ <Statistic/>}/>
         </Route>
       </Routes>
     </BrowserRouter>
