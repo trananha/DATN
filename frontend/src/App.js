@@ -43,14 +43,13 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBJHoUNH07XEbgyudsuoUtC8KVR8h5DgOc",
-  authDomain: "bku-cinema-df6cb.firebaseapp.com",
-  databaseURL: "https://bku-cinema-df6cb-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "bku-cinema-df6cb",
-  storageBucket: "bku-cinema-df6cb.appspot.com",
-  messagingSenderId: "909307868144",
-  appId: "1:909307868144:web:126ac110516a7d03c6a335",
-  measurementId: "G-QMLGRBP9L6"
+  apiKey: "AIzaSyD8mdCffdXxp5OQSUHgW2Algw-VUEcydd4",
+  authDomain: "bkucinema-f5cc2.firebaseapp.com",
+  projectId: "bkucinema-f5cc2",
+  storageBucket: "bkucinema-f5cc2.appspot.com",
+  messagingSenderId: "565569544019",
+  appId: "1:565569544019:web:251899dae6ea9d09968ba6",
+  measurementId: "G-718Z8612TJ"
 };
 
 // Initialize Firebase
