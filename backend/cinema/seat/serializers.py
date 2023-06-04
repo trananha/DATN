@@ -25,6 +25,7 @@ class ChairSerializer(serializers.ModelSerializer):
             'column_no',
             'chair_type',
             'status',
+            'ticket_price',
         )
 
         read_only_fields = fields
