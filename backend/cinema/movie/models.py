@@ -85,6 +85,12 @@ class Movie(models.Model):
         blank=False,
     )
 
+    revenue = models.IntegerField(
+        default=0,
+        null=False,
+        blank=False,
+    )
+
     def save(self, *args, **kwargs):
         self.rating = round(self.rating, 2)
         super(Movie, self).save(*args, **kwargs)
