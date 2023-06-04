@@ -78,6 +78,7 @@ CONTACT_REPLY_EMPTY = 'Contact reply is empty'
 
 # Showtime
 TIME_CODE_NOT_EXIST = 'Time code not found'
+SHOWTIME_HAD_TICKET_SOLD = 'This showtime has some tickets already sold'
 
 # News
 NEWS_TITLE_IS_EMPTY = "News's title is empty"

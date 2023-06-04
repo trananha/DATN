@@ -48,7 +48,11 @@ def create_ticket(request):
 
         ticket_seats = []
 
+        total = 0
         for seat in seats:
+            price = seat.chair.ticket_price
+            total += price
+
             if seat.user != None:
                 raise ValidationError(SEAT_BOOKED)
             else:
@@ -66,7 +70,7 @@ def create_ticket(request):
             objs=ticket_seats,
         )
 
-        ticket = Ticket.objects.prefetch_related(
+        tickets = Ticket.objects.prefetch_related(
             Prefetch(
                 'ticketseat_fk_ticket',
                 to_attr='seats',
@@ -75,8 +79,12 @@ def create_ticket(request):
             uid=ticket_uid,
         )
 
+        ticket = tickets.first()
+        ticket.total = total
+        ticket.save()
+
         return TicketSerializer(
-            instance=ticket.first(),
+            instance=ticket,
             many=False,
         ).data
 
@@ -154,6 +162,10 @@ def accept_ticket_payment(request):
 
     ticket.paid = True
     ticket.save()
+
+    movie = ticket.showtime.movie
+    movie.revenue += ticket.total
+    movie.save()
 
     return TicketSerializer(
         instance=ticket,

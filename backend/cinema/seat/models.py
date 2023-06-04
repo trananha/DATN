@@ -49,6 +49,19 @@ class Chair(models.Model):
         default='Bình thường',
     )
 
+    ticket_price = models.IntegerField(
+        default=3,
+        null=False,
+        blank=False,
+    )
+
+    def save(self, *args, **kwargs):
+        if self.chair_type == 'Ghế thường':
+            self.ticket_price = 3
+        elif self.chair_type == 'VIP':
+            self.ticket_price = 6
+        super(Chair, self).save(*args, **kwargs)
+
 
 class Seat(models.Model):
     uid = models.UUIDField(

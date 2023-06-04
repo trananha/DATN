@@ -52,6 +52,7 @@ class MovieSerializer(serializers.ModelSerializer):
             'num_save',
             'tags',
             'deleted',
+            'revenue',
         )
 
         read_only_fields = fields

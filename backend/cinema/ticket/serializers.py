@@ -51,6 +51,7 @@ class TicketSerializer(serializers.ModelSerializer):
             'paid',
             'created_at',
             'seats',
+            'total',
         )
 
         read_only_fields = fields

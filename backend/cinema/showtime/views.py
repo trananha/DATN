@@ -7,9 +7,10 @@ from branch.models import Branch
 from movie.models import Movie
 from utils.api_decorator import json_response
 from utils.messages import *
-from utils.validate_input import validate_user, validate_time
+from utils.validate_input import validate_user
 from utils.scheduling import scheduling
 from branch.serializers import BranchSerializer
+from ticket.models import Ticket
 
 from .models import Showtime
 from .serializers import ShowtimeSerializer
@@ -249,20 +250,21 @@ def edit_showtime(request):
     else:
         movie = Movie.get_by_id(id=movie_id)
 
-    show_time = data.get('time', None)
-    if show_time is None:
-        _time = showtime.show_time
-    else:
-        hour, minute = show_time.split(':')
-        hour = int(hour)
-        minute = int(minute)
-        validate_time(
-            hour=hour,
-            minute=minute,
-        )
-        _time = datetime.time(hour, minute, 0)
+    # Change time of showtime
+    # show_time = data.get('time', None)
+    # if show_time is None:
+    #     _time = showtime.show_time
+    # else:
+    #     hour, minute = show_time.split(':')
+    #     hour = int(hour)
+    #     minute = int(minute)
+    #     validate_time(
+    #         hour=hour,
+    #         minute=minute,
+    #     )
+    #     _time = datetime.time(hour, minute, 0)
 
-    showtime.show_time = _time
+    # showtime.show_time = _time
     showtime.movie = movie
     showtime.save()
 
@@ -270,6 +272,7 @@ def edit_showtime(request):
         instance=showtime,
         many=False,
     ).data
+
 
 @api_view(['POST'])
 @json_response
@@ -286,7 +289,13 @@ def delete_showtime(request):
     showtime_uid = data.get('uid', None)
     if showtime_uid is None:
         raise ValidationError(UID_REQUIRED)
-    showtime = Showtime.objects.get(uid=showtime_uid)
-    showtime.delete()
 
-    return "Success"
+    showtime = Showtime.objects.get(uid=showtime_uid)
+
+    if Ticket.objects.filter(
+        showtime=showtime,
+    ).exists():
+        raise ValidationError(SHOWTIME_HAD_TICKET_SOLD)
+    else:
+        showtime.delete()
+        return "Success"
