@@ -4,7 +4,6 @@ import { getAllMovies } from "../../services/MoviesService";
 import { customShowtime } from "../../services/ShowtimeService";
 
 function EditShowTime({isModalVisible, onClose, showtime, filter}) {
-    const [timeString, setTimeString] = useState(showtime?.show_time || "");
     const [movies, setMovies] = useState([]);
     const data = {
         date: showtime.date,
@@ -16,11 +15,9 @@ function EditShowTime({isModalVisible, onClose, showtime, filter}) {
     }
     
     const handleEditShowtime = (value) => {
-        console.log(timeString)
         const submit = {
             uid: showtime.uid,
-            movie_id: value.movie,
-            time: timeString
+            movie_id: value.movie
         }
         customShowtime(submit)
             .then(result => {
@@ -88,16 +85,7 @@ function EditShowTime({isModalVisible, onClose, showtime, filter}) {
                         placeholder="Chọn phim để lập lịch"
                     />
                 </Form.Item>
-                <Form.Item
-                    label="Giờ chiếu"
-                    name="time"
-                >
-                    <TimePicker
-                        format = 'HH:mm'
-                        onChange={(_, timeString) => setTimeString(timeString)}
-
-                    />
-                </Form.Item>
+                
                 <Form.Item
                     label="Chi nhánh"
                     name="branch"

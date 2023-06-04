@@ -57,6 +57,7 @@ function MovieDetailComp() {
         .then(result => {
             if (result.isSuccess) {
                 setMovie(result.data);
+                console.log(result.data)
             }
             else notification.error({
                 message: 'Lấy thông tin phim thất bại'

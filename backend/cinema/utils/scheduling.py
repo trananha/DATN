@@ -155,17 +155,14 @@ def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
                             'showtime_movie%sday%iroom%ishowtime%i' % (movie, day, room, showtime)
                         )
 
-        # Each showtime is assigned to exactly one movie in the schedule period.
+        # 1) Each showtime is assigned to exactly one movie in the schedule period.
         for day in all_days:
             for room in all_rooms:
                 for showtime in all_showtimes:
                     model.AddExactlyOne(showtimes[(movie[0], day, room, showtime)] for movie in movies)
                     
-                    
-        
 
-
-        # Each movie is shown at least one showtime per day.
+        # 2) Each movie is shown at least one showtime per day.
         for movie in movies:
             for day in all_days:
                 model.AddAtLeastOne(showtimes[(movie[0], day, room, showtime)] 
@@ -186,7 +183,7 @@ def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
         if (sum_marked <= 0): sum_marked = 1
 
 
-        # Min of showtimes of a movie is depend on number of mark
+        # 3) Min of showtimes of a movie is depend on number of mark
         for movie in movies:
             num_showtime_shown = []
 
@@ -200,7 +197,7 @@ def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
             model.Add(min_showtimes_per_movie <= sum(num_showtime_shown))
             
         
-        # Divide number of showtimes evenly into days
+        # 4) Divide number of showtimes evenly into days
         for movie in movies:
             for day in all_days:
                 num_showtime_in_a_day = []
@@ -212,6 +209,14 @@ def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
                 min_showtime_in_a_day = min_showtimes_per_movie // len(all_days)
                 model.Add(min_showtime_in_a_day <= sum(num_showtime_in_a_day))
                 
+        # 5 ) Most popular movie is shown at golden hour (19:30)
+        most_saved_movie = movies[0]
+        for movie in movies:
+            if (most_saved_movie[1] < movie): most_saved_movie = movie
+            
+        for day in all_days:
+            model.AddElement(showtimes[(most_saved_movie[0], day, room, 4)] for room in all_rooms) # 4 is timecode of 19:30
+
                 
 
         # Creates the solver and solve.
