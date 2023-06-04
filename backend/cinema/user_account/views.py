@@ -7,6 +7,7 @@ from django.template.loader import render_to_string
 import string
 import random
 from django.core.mail import send_mail
+import pyrebase
 
 from utils.api_decorator import json_response
 from utils.enums import Type
@@ -18,6 +19,26 @@ from attachment.models import Attachment
 
 from .models import User
 from .serializers import UserSerializer
+
+
+config = {
+    "apiKey": "AIzaSyD8mdCffdXxp5OQSUHgW2Algw-VUEcydd4",
+    "authDomain": "bkucinema-f5cc2.firebaseapp.com",
+    "projectId": "bkucinema-f5cc2",
+    "storageBucket": "bkucinema-f5cc2.appspot.com",
+    "messagingSenderId": "565569544019",
+    "appId": "1:565569544019:web:251899dae6ea9d09968ba6",
+    "measurementId": "G-718Z8612TJ",
+    "databaseURL": "https://console.firebase.google.com/project/bkucinema-f5cc2/storage/bkucinema-f5cc2.appspot.com/files"
+}
+
+firebase = pyrebase.initialize_app(config)
+storage = firebase.storage()
+
+auth = firebase.auth()
+email = 'bkucinema@gmail.com'
+password = 'bkucinema123456'
+firebase_user = auth.sign_in_with_email_and_password(email, password)
 
 
 def get_six_digit_code():
@@ -171,14 +192,15 @@ def set_avatar(request):
     user = request.user
     file = request.FILES.pop('file')[0]
 
-    file_storage = FileSystemStorage(location='../../frontend/public/image/')
-    fname = file_storage.save(file.name, file)
-    file_name = f"{file.name}{datetime.now()}"
+    file_name = '{}.{}.{}'.format(file.name, datetime.now().date(), datetime.now().time())
+    storage.child("image/" + file_name).put(file)
+
+    url = storage.child('image/'+file_name).get_url(firebase_user['idToken'])
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path='{}{}'.format('/image', file_storage.url(fname)),
+        file_path=url,
         **data,
         user=user,
     )

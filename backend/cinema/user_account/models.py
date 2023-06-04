@@ -114,7 +114,7 @@ class User(AbstractBaseUser):
 
     avatar = models.ForeignKey(
         to='attachment.Attachment',
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         to_field='uid',
         related_name='user_fk_avatar',
         db_column='avatar_uid',

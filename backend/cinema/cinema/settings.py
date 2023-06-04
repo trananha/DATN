@@ -190,6 +190,8 @@ STATICFILES_DIRS = (
     os.path.join(PROJECT_ROOT, 'static'),
 )
 
+MEDIA_ROOT = os.path.join(BASE_DIR, 'static_cdn', 'media_root')
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 

@@ -74,6 +74,9 @@ class Attachment(models.Model):
         null=True, 
         blank=True,
     )
+
+    def __str__(self):
+        return f'{self.uid}- {self.display_name}'
     
     @staticmethod
     def get_attachment(uid):

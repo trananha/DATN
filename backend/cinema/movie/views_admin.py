@@ -20,18 +20,23 @@ from .serializers import MovieSerializer
 
 
 config = {
-    "apiKey": "AIzaSyBJHoUNH07XEbgyudsuoUtC8KVR8h5DgOc",
-    "authDomain": "bku-cinema-df6cb.firebaseapp.com",
-    "projectId": "bku-cinema-df6cb",
-    "storageBucket": "bku-cinema-df6cb.appspot.com",
-    "messagingSenderId": "909307868144",
-    "appId": "1:909307868144:web:126ac110516a7d03c6a335",
-    "measurementId": "G-QMLGRBP9L6",
-    "databaseURL": "https://bku-cinema-df6cb-default-rtdb.asia-southeast1.firebasedatabase.app"
+    "apiKey": "AIzaSyD8mdCffdXxp5OQSUHgW2Algw-VUEcydd4",
+    "authDomain": "bkucinema-f5cc2.firebaseapp.com",
+    "projectId": "bkucinema-f5cc2",
+    "storageBucket": "bkucinema-f5cc2.appspot.com",
+    "messagingSenderId": "565569544019",
+    "appId": "1:565569544019:web:251899dae6ea9d09968ba6",
+    "measurementId": "G-718Z8612TJ",
+    "databaseURL": "https://console.firebase.google.com/project/bkucinema-f5cc2/storage/bkucinema-f5cc2.appspot.com/files"
 }
 
 firebase = pyrebase.initialize_app(config)
 storage = firebase.storage()
+
+auth = firebase.auth()
+email = 'bkucinema@gmail.com'
+password = 'bkucinema123456'
+firebase_user = auth.sign_in_with_email_and_password(email, password)
 
 
 def detail_movie(data, user):
@@ -204,11 +209,10 @@ def create_movie(request):
     """Create attachment for movie image"""
     file = request.FILES.pop('file')[0]
 
-    file_storage = FileSystemStorage(location='../../frontend/public/image/')
-    fname = file_storage.save(file.name, file)
-    file_name = f"{file.name}{datetime.datetime.now()}"
+    file_name = '{}.{}.{}'.format(file.name, datetime.now().date(), datetime.now().time())
     storage.child("image/" + file_name).put(file)
-    delete = file_storage.delete(file.name)
+
+    url = storage.child('image/'+file_name).get_url(firebase_user['idToken'])
 
     name = data.pop('name', None)[0]
     country = data.pop('country', None)[0]
@@ -223,7 +227,7 @@ def create_movie(request):
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path='{}{}'.format('/image', file_storage.url(fname)),
+        file_path=url,
         **data,
         user=user,
         type=Attachment_type.POSTER,
