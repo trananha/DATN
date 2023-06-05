@@ -210,14 +210,13 @@ def scheduling(days, movies_id, start_date, end_date, branch_id, showtimes=6):
                 model.Add(min_showtime_in_a_day <= sum(num_showtime_in_a_day))
                 
         # 5 ) Most popular movie is shown at golden hour (19:30)
+                
         most_saved_movie = movies[0]
         for movie in movies:
-            if (most_saved_movie[1] < movie): most_saved_movie = movie
-            
+            if (most_saved_movie[1] < movie[1]): most_saved_movie = movie
+        
         for day in all_days:
-            model.AddElement(showtimes[(most_saved_movie[0], day, room, 4)] for room in all_rooms) # 4 is timecode of 19:30
-
-                
+            model.AddAtLeastOne(showtimes[(most_saved_movie[0], day, room, 4)] for room in all_rooms)
 
         # Creates the solver and solve.
         solver = cp_model.CpSolver()

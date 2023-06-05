@@ -11,6 +11,8 @@ function DeleteShowtime({uid, onClose, isModalVisible, filter}) {
                     notification.success({message: 'Xoá suất chiếu thành công'})
                     filter();
                     onClose();
+                } else {
+                    notification.error({message: 'Không thể xoá suất chiếu do vé đã được bán ra'})
                 }
             })
     }
