@@ -56,6 +56,12 @@ class Ticket(models.Model):
         default=0,
     )
 
+    num_seats = models.IntegerField(
+        null=False,
+        blank=False,
+        default=0,
+    )
+
 
 class TicketSeat(models.Model):
     uid = models.UUIDField(

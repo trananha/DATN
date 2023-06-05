@@ -49,6 +49,7 @@ def create_ticket(request):
         ticket_seats = []
 
         total = 0
+        num_seats = 0
         for seat in seats:
             price = seat.chair.ticket_price
             total += price
@@ -63,6 +64,8 @@ def create_ticket(request):
                     ticket=ticket,
                     seat=seat,
                 )
+
+                num_seats += 1
 
                 ticket_seats.append(ticket_seat)
 
@@ -159,11 +162,18 @@ def accept_ticket_payment(request):
     )
 
     ticket = tickets.first()
+    showtime = ticket.showtime
+
+    ticket_seat = TicketSeat.objects.filter(
+        ticket=ticket,
+    ).count()
+
+    showtime.num_seats_sold += ticket_seat 
 
     ticket.paid = True
     ticket.save()
 
-    movie = ticket.showtime.movie
+    movie = showtime.movie
     movie.revenue += ticket.total
     movie.save()
 

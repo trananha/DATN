@@ -6,7 +6,6 @@ from django.template.loader import render_to_string
 import string
 import random
 from django.core.mail import send_mail
-import pyrebase
 
 from utils.api_decorator import json_response
 from utils.enums import Type
@@ -16,6 +15,7 @@ from utils.validate_input import (validate_email, validate_fullname,
                                   validate_phone_number, validate_user)
 from attachment.models import Attachment
 from utils.services.firebase_image import upload_image
+from utils.enums import Attachment_type
 
 from .models import User
 from .serializers import UserSerializer
@@ -180,7 +180,7 @@ def set_avatar(request):
     url = upload_image(
         file_name=file_name,
         file=file,
-        poster=True,
+        poster=False,
     )
 
     new_attachment = Attachment.objects.create(
@@ -189,6 +189,7 @@ def set_avatar(request):
         file_path=url,
         **data,
         user=user,
+        type=Attachment_type.AVATAR,
     )
 
     user.avatar = new_attachment

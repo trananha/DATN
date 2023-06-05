@@ -36,6 +36,7 @@ class ShowtimeSerializer(serializers.ModelSerializer):
             'room',
             'is_sold_out',
             'deleted',
+            'num_seats_sold',
         )
 
         read_only_fields = fields

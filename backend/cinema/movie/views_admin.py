@@ -1,10 +1,7 @@
-import datetime
+from datetime import datetime
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
-from django.core.files.storage import FileSystemStorage
-import pandas as pd
-import pyrebase
 
 from utils.api_decorator import json_response
 from utils.messages import *
@@ -14,7 +11,7 @@ from category.models import Category
 from attachment.models import Attachment
 from utils.enums import Attachment_type
 from utils.services.firebase_image import upload_image
-from user_account.models import User
+from showtime.models import Showtime
 
 from .models import Movie, MovieUser, MovieCategory
 from .serializers import MovieSerializer
@@ -269,73 +266,113 @@ def create_movie(request):
 @api_view(['GET'])
 @json_response
 def import_movielens(request):
-    # Reading user file
-    cols =  ['user_id', 'age', 'sex', 'occupation', 'zip_code']
-    users = pd.read_csv(
-        'movie/ml-100k/u.user',
-        sep='|',
-        names=cols,
-        encoding='latin-1'
-    )
+    # # Reading user file
+    # cols =  ['user_id', 'age', 'sex', 'occupation', 'zip_code']
+    # users = pd.read_csv(
+    #     'movie/ml-100k/u.user',
+    #     sep='|',
+    #     names=cols,
+    #     encoding='latin-1'
+    # )
 
-    users = users.values.tolist()
+    # users = users.values.tolist()
 
-    new_users = []
-    for user in users:
-        new_user = User(
-            email='bkucinema_user{}@example.com'.format(user[0]),
-            active=True,
-        )
-        new_users.append(new_user)
-    User.objects.bulk_create(new_users)
+    # new_users = []
+    # for user in users:
+    #     new_user = User(
+    #         email='bkucinema_user{}@example.com'.format(user[0]),
+    #         active=True,
+    #     )
+    #     new_users.append(new_user)
+    # User.objects.bulk_create(new_users)
 
-    # # Reading items file
-    i_cols = ['movie id', 'movie title' ,'release date','video release date', 'IMDb URL', 'unknown', 'Action', 'Adventure',
-    'Animation', 'Children\'s', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Fantasy',
-    'Film-Noir', 'Horror', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'War', 'Western']
+    # # # Reading items file
+    # i_cols = ['movie id', 'movie title' ,'release date','video release date', 'IMDb URL', 'unknown', 'Action', 'Adventure',
+    # 'Animation', 'Children\'s', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Fantasy',
+    # 'Film-Noir', 'Horror', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'War', 'Western']
 
-    items = pd.read_csv(
-        'movie/ml-100k/u.item',
-        sep='|',
-        names=i_cols,
-        encoding='latin-1'
-    )
+    # items = pd.read_csv(
+    #     'movie/ml-100k/u.item',
+    #     sep='|',
+    #     names=i_cols,
+    #     encoding='latin-1'
+    # )
 
-    items = items.values.tolist()
+    # items = items.values.tolist()
 
-    for item in items:
-        name = item[1].split(' (')[0]
-        if not (Movie.objects.filter(name=name).exists()):
-            new_movie = Movie.objects.create(
-                name=name,
-                country='USA',
-                deleted=True,
-            )
+    # for item in items:
+    #     name = item[1].split(' (')[0]
+    #     if not (Movie.objects.filter(name=name).exists()):
+    #         new_movie = Movie.objects.create(
+    #             name=name,
+    #             country='USA',
+    #             deleted=True,
+    #         )
 
-    # Reading ratings file
-    r_cols = ['user_id', 'movie_id', 'rating', 'unix_timestamp']
+    # # Reading ratings file
+    # r_cols = ['user_id', 'movie_id', 'rating', 'unix_timestamp']
 
-    ratings_base = pd.read_csv(
-        'movie/ml-100k/ua.base',
-        sep='\t',
-        names=r_cols,
-        encoding='latin-1'
-    )
+    # ratings_base = pd.read_csv(
+    #     'movie/ml-100k/ua.base',
+    #     sep='\t',
+    #     names=r_cols,
+    #     encoding='latin-1'
+    # )
 
-    ratings = ratings_base.values.tolist()
+    # ratings = ratings_base.values.tolist()
+
+    # movies = Movie.objects.all()
+    # for movie in movies:
+    #     movie_id = movie.id
+    #     movie_rating = list(filter(lambda x: x[1]==movie_id, ratings))
+
+    #     num = 0
+    #     point = 0
+    #     for rating in movie_rating:
+    #         num = num + 1
+    #         point = point + rating[2]
+
+    #     movie.num_rating = num
+    #     movie.rating = point/num if num!=0 else 0
+
+    #     movie.save()
 
     movies = Movie.objects.all()
     for movie in movies:
-        movie_id = movie.id
-        movie_rating = list(filter(lambda x: x[1]==movie_id, ratings))
+        rating = movie.rating
 
-        num = 0
-        point = 0
-        for rating in movie_rating:
-            num = num + 1
-            point = point + rating[2]
+        if rating >= 4.6:
+            movie.num_save = (rating*101)/4.6
+            movie.deleted = False
+            movie.save()
+        else:
+            movie.num_save = 0
+            movie.save()
 
-        movie.num_rating = num
-        movie.rating = point/num if num!=0 else 0
 
-        movie.save()
+@api_view(['POST'])
+@json_response
+def get_statistic(request):
+    data = request.data.copy()
+
+    movie_id = data.get('movie_id', None)
+    if movie_id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    movie = Movie.objects.get(id=movie_id)
+
+    data = {}
+
+    data['rating'] = movie.rating
+    data['num_rating'] = movie.num_rating
+    data['num_save'] = movie.num_save
+    data['revenue'] = movie.revenue
+
+    num_showtime = Showtime.objects.filter(
+        movie=movie,
+    ).count()
+    data['num_showtime'] = num_showtime
+
+    _today = datetime.now().date()
+
+    return data

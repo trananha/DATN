@@ -127,23 +127,23 @@ WSGI_APPLICATION = 'cinema.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.mysql', 
-#         'NAME': 'bku-cinema',
-#         'USER': 'root',
-#         'PASSWORD': 'bkucinema123456',
-#         'HOST': '34.101.140.66',
-#         'PORT': '',
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
 #     }
 # }
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'dc4tm15bt0pdc1',
+        'USER': 'vclqjfesioienv',
+        'PASSWORD': 'e02c0d3580b78aa89ae09e0a140b9bf487a80a1169b4aac01b2fe6874affe51f',
+        'HOST': 'ec2-3-214-103-146.compute-1.amazonaws.com',
+        'PORT': '5432',
+    }
+}
 
 
 # Password validation
@@ -182,13 +182,13 @@ TIME_ZONE = 'Asia/Bangkok'
 
 # PROJECT_ROOT   =   os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_ROOT   =   os.path.join(os.path.abspath(__file__))
-STATIC_ROOT  =   os.path.join(PROJECT_ROOT, 'staticfiles')
+STATIC_ROOT  =   os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-STATICFILES_DIRS = (
-    os.path.join(PROJECT_ROOT, 'static'),
-)
+# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# STATICFILES_DIRS = (
+#     os.path.join(PROJECT_ROOT, 'static'),
+# )
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'static_cdn', 'media_root')
 
@@ -242,4 +242,7 @@ EMAIL_HOST_PASSWORD = 'wgzgaetbhfbdhagi'
 
 prod_db  =  dj_database_url.config(conn_max_age=500)
 DATABASES['default'].update(prod_db)
+
+DATABASE_URL = 'postgres://vclqjfesioienv:e02c0d3580b78aa89ae09e0a140b9bf487a80a1169b4aac01b2fe6874affe51f@ec2-3-214-103-146.compute-1.amazonaws.com:5432/dc4tm15bt0pdc1'
+
 django_heroku.settings(locals())

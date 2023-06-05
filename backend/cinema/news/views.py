@@ -1,14 +1,13 @@
 import datetime
 from rest_framework.decorators import api_view
-from django.db.models import Prefetch
 from django.forms import ValidationError
-from django.core.files.storage import FileSystemStorage
 
 from utils.api_decorator import json_response
 from utils.validate_input import validate_user
 from utils.messages import *
 from attachment.models import Attachment
 from utils.enums import Attachment_type
+from utils.services.firebase_image import upload_image
 
 from .models import News
 from .serializers import NewsSerializer
@@ -29,10 +28,13 @@ def create_news(request):
     """Create attachment for news image"""
     file = request.FILES.pop('file')[0]
 
-    file_storage = FileSystemStorage(location='../../frontend/public/image/')
-    fname = file_storage.save(file.name, file)
-    file_name = f"{file.name}{datetime.datetime.now()}"
-    
+    file_name = '{}.{}.{}'.format(file.name, datetime.now().date(), datetime.now().time())
+
+    url = upload_image(
+        file_name=file_name,
+        file=file,
+        poster=True,
+    )
 
     title = data.pop('title', None)[0]
     author = data.pop('author', None)[0]
@@ -49,13 +51,11 @@ def create_news(request):
     new_attachment = Attachment.objects.create(
         file_name=file_name,
         display_name=file.name,
-        file_path='{}{}'.format('/image', file_storage.url(fname)),
+        file_path=url,
         **data,
         user=user,
         type=Attachment_type.NEWS,
     )
-
-    
 
     if date != datetime.datetime.now():
         day, month, year = date.split('-')

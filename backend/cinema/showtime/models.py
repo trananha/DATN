@@ -60,3 +60,9 @@ class Showtime(models.Model):
         null=False,
         blank=False,
     )
+
+    num_seats_sold = models.IntegerField(
+        default=0,
+        null=True,
+        blank=True,
+    )
