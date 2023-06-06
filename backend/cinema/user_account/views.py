@@ -1,13 +1,11 @@
 from datetime import datetime
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound, ValidationError
-from django.core.files.storage import FileSystemStorage
 from django.conf import settings
 from django.template.loader import render_to_string
 import string
 import random
 from django.core.mail import send_mail
-import pyrebase
 
 from utils.api_decorator import json_response
 from utils.enums import Type
@@ -16,29 +14,11 @@ from utils.validate_input import (validate_email, validate_fullname,
                                   validate_nickname, validate_password,
                                   validate_phone_number, validate_user)
 from attachment.models import Attachment
+from utils.services.firebase_image import upload_image
+from utils.enums import Attachment_type
 
 from .models import User
 from .serializers import UserSerializer
-
-
-config = {
-    "apiKey": "AIzaSyD8mdCffdXxp5OQSUHgW2Algw-VUEcydd4",
-    "authDomain": "bkucinema-f5cc2.firebaseapp.com",
-    "projectId": "bkucinema-f5cc2",
-    "storageBucket": "bkucinema-f5cc2.appspot.com",
-    "messagingSenderId": "565569544019",
-    "appId": "1:565569544019:web:251899dae6ea9d09968ba6",
-    "measurementId": "G-718Z8612TJ",
-    "databaseURL": "https://console.firebase.google.com/project/bkucinema-f5cc2/storage/bkucinema-f5cc2.appspot.com/files"
-}
-
-firebase = pyrebase.initialize_app(config)
-storage = firebase.storage()
-
-auth = firebase.auth()
-email = 'bkucinema@gmail.com'
-password = 'bkucinema123456'
-firebase_user = auth.sign_in_with_email_and_password(email, password)
 
 
 def get_six_digit_code():
@@ -163,6 +143,9 @@ def edit_user_info(request):
     validate_fullname(full_name=fullname)
     validate_nickname(nick_name=nickname)
 
+    if phone is not None:
+        validate_phone_number(phone_number=phone)
+
     if birthday != exist_user.birthday:
         day, month, year = birthday.split('-')
         birthday = datetime.date(
@@ -193,9 +176,12 @@ def set_avatar(request):
     file = request.FILES.pop('file')[0]
 
     file_name = '{}.{}.{}'.format(file.name, datetime.now().date(), datetime.now().time())
-    storage.child("image/" + file_name).put(file)
 
-    url = storage.child('image/'+file_name).get_url(firebase_user['idToken'])
+    url = upload_image(
+        file_name=file_name,
+        file=file,
+        poster=False,
+    )
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,
@@ -203,6 +189,7 @@ def set_avatar(request):
         file_path=url,
         **data,
         user=user,
+        type=Attachment_type.AVATAR,
     )
 
     user.avatar = new_attachment
@@ -221,6 +208,8 @@ def activate(request):
     email = data.get('email', None)
     code = data.get('code', None)
     password = data.get('password', None)
+
+    validate_password(password=password)
 
     user = User.get_user(email=email)
 

@@ -1,12 +1,10 @@
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
-from django.shortcuts import render
 
 from showtime.models import Showtime
 from utils.api_decorator import json_response
 from utils.messages import *
 from utils.validate_input import validate_user
-from ticket.models import Ticket
 from room.models import Room
 from room.serializers import RoomSerializer
 
@@ -66,7 +64,7 @@ def get_seats_showtime(request):
 
     showtime_uid = data.get('showtime_uid', None)
     if showtime_uid is None:
-        raise ValidationError(UID_REQUIRED)
+        return ValidationError(UID_REQUIRED)
 
     showtime = Showtime.objects.get(uid=showtime_uid)
 
@@ -121,7 +119,7 @@ def edit_field_user_in_seat(request):
                 seat.user = user
                 seat.save()
             else:
-                raise ValidationError(SEAT_BOOKED)
+                return ValidationError(SEAT_BOOKED)
 
     for uid in past_seats:
         seat = Seat.objects.get(uid=uid)
@@ -177,7 +175,7 @@ def get_chairs_room(request):
 
     room_id = data.get('room_id', None)
     if room_id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
     room = Room.objects.get(id=room_id)
 
@@ -204,7 +202,7 @@ def edit_chair_info(request):
 
     chair_id = data.get('chair_id', None)
     if chair_id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
     chair = Chair.objects.get(id=chair_id)
 

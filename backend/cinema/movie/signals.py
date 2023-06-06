@@ -14,18 +14,18 @@ from .models import MovieUser, MovieRecommend, Movie
 )
 def update_recommended_movie(sender, instance, **kwargs):
     # Reading ratings file from MovieLens100k
-    r_cols = ['user_id', 'movie_id', 'rating', 'unix_timestamp']
+    # r_cols = ['user_id', 'movie_id', 'rating', 'unix_timestamp']
 
-    ratings_base = pd.read_csv(
-        'movie/ml-100k/ua.base',
-        sep='\t',
-        names=r_cols,
-        encoding='latin-1'
-    )
+    # ratings_base = pd.read_csv(
+    #     'movie/ml-100k/ua.base',
+    #     sep='\t',
+    #     names=r_cols,
+    #     encoding='latin-1'
+    # )
 
-    ratings = ratings_base.values.tolist()
-    ratings = [x[:-1] for x in ratings]
-    ratings = list(map(tuple, ratings))
+    # ratings = ratings_base.values.tolist()
+    # ratings = [x[:-1] for x in ratings]
+    # ratings = list(map(tuple, ratings))
 
     user = instance.user
 
@@ -36,7 +36,7 @@ def update_recommended_movie(sender, instance, **kwargs):
     )
 
     list_data = list(data)
-    list_data += ratings
+    # list_data += ratings
 
     Y_data = np.array(list_data)
 
