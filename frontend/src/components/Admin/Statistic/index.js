@@ -80,7 +80,7 @@ function Statistic () {
                             <div className="card-wrapper">
                                 <div className="content">
                                     <div className="label">Doanh thu</div>
-                                    <div className="value">999 $</div>
+                                    <div className="value">{data.revenue || ""} $</div>
                                 </div>
                                 <div className="icon">
                                     <MoneyCollectFilled

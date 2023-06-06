@@ -140,7 +140,7 @@ function MovieDetailComp() {
                                 :   <>
                                     <Rate
                                         disabled
-                                        count={10}
+                                        count={5}
                                         defaultValue={0}
                                     /> (Chưa có lượt đánh giá)
                                 </>

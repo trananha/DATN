@@ -132,7 +132,7 @@ function Scheduling() {
                     ]}
                 >
                     <Select
-                        options={movies.filter(item => item.num_save > 50).map(item => ({
+                        options={movies.filter(item => item.num_save >= 50).map(item => ({
                             value: item.id,
                             label: item.name
                         }))}
