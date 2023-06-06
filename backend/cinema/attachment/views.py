@@ -1,10 +1,7 @@
 from datetime import datetime
-from django.core.files.storage import FileSystemStorage
 from rest_framework.decorators import api_view
 from utils.api_decorator import json_response
-from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
-import pyrebase
 
 from utils.services.firebase_image import upload_image
 
@@ -46,8 +43,3 @@ def create_attachment(request):
     ).data
 
     return data
-        
-@api_view
-@json_response
-def get_attachment(request):
-    user = request.user

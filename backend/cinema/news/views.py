@@ -42,11 +42,11 @@ def create_news(request):
     date = data.pop('date', datetime.datetime.now())[0]
 
     if title is None:
-        raise ValidationError(NEWS_TITLE_IS_EMPTY)
+        return ValidationError(NEWS_TITLE_IS_EMPTY)
     if author is None:
-        raise ValidationError(NEWS_AUTHOR_IS_EMPTY)
+        return ValidationError(NEWS_AUTHOR_IS_EMPTY)
     if content is None:
-        raise ValidationError(NEWS_CONTENT_IS_EMPTY)
+        return ValidationError(NEWS_CONTENT_IS_EMPTY)
 
     new_attachment = Attachment.objects.create(
         file_name=file_name,
@@ -104,7 +104,7 @@ def edit_news(request):
 
     news_id = data.get('id', None)
     if news_id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
     news = News.objects.get(id=news_id)
 

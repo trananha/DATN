@@ -1,12 +1,9 @@
 from rest_framework.decorators import api_view
-from rest_framework.exceptions import ValidationError
+from django.forms import ValidationError
 from django.db.models import Prefetch
 
 from seat.models import Seat
-from seat.serializers import SeatSerializer
 from showtime.models import Showtime
-from showtime.serializers import ShowtimeSerializer
-from movie.models import Movie
 from utils.api_decorator import json_response
 from utils.messages import *
 from utils.validate_input import *
@@ -25,6 +22,9 @@ def create_ticket(request):
     data = request.data.copy()
 
     showtime_uid = data.pop('showtime_uid', None)
+    if showtime_uid is None:
+        raise ValidationError(UID_REQUIRED)
+
     seats_uid = data.pop('seat_uid', '')
 
     showtime = Showtime.objects.get(
@@ -84,6 +84,7 @@ def create_ticket(request):
 
         ticket = tickets.first()
         ticket.total = total
+        ticket.num_seats = num_seats
         ticket.save()
 
         return TicketSerializer(
@@ -162,13 +163,17 @@ def accept_ticket_payment(request):
     )
 
     ticket = tickets.first()
-    showtime = ticket.showtime
+
+    if ticket.paid:
+        raise ValidationError(TICKET_PAID)
 
     ticket_seat = TicketSeat.objects.filter(
         ticket=ticket,
     ).count()
 
-    showtime.num_seats_sold += ticket_seat 
+    showtime = ticket.showtime
+    showtime.num_seats_sold += ticket_seat
+    showtime.save()
 
     ticket.paid = True
     ticket.save()

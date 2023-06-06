@@ -1,6 +1,4 @@
 import pyrebase
-from datetime import datetime
-from drf_yasg import openapi
 
 
 config = {

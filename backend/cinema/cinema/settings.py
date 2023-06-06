@@ -127,23 +127,23 @@ WSGI_APPLICATION = 'cinema.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'dc4tm15bt0pdc1',
-        'USER': 'vclqjfesioienv',
-        'PASSWORD': 'e02c0d3580b78aa89ae09e0a140b9bf487a80a1169b4aac01b2fe6874affe51f',
-        'HOST': 'ec2-3-214-103-146.compute-1.amazonaws.com',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
+#         'NAME': 'dc4tm15bt0pdc1',
+#         'USER': 'vclqjfesioienv',
+#         'PASSWORD': 'e02c0d3580b78aa89ae09e0a140b9bf487a80a1169b4aac01b2fe6874affe51f',
+#         'HOST': 'ec2-3-214-103-146.compute-1.amazonaws.com',
+#         'PORT': '5432',
+#     }
+# }
 
 
 # Password validation
@@ -243,6 +243,6 @@ EMAIL_HOST_PASSWORD = 'wgzgaetbhfbdhagi'
 prod_db  =  dj_database_url.config(conn_max_age=500)
 DATABASES['default'].update(prod_db)
 
-DATABASE_URL = 'postgres://vclqjfesioienv:e02c0d3580b78aa89ae09e0a140b9bf487a80a1169b4aac01b2fe6874affe51f@ec2-3-214-103-146.compute-1.amazonaws.com:5432/dc4tm15bt0pdc1'
+# DATABASE_URL = 'postgres://vclqjfesioienv:e02c0d3580b78aa89ae09e0a140b9bf487a80a1169b4aac01b2fe6874affe51f@ec2-3-214-103-146.compute-1.amazonaws.com:5432/dc4tm15bt0pdc1'
 
 django_heroku.settings(locals())

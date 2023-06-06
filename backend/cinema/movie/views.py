@@ -1,6 +1,7 @@
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
+from django.http import JsonResponse
 
 from utils.api_decorator import json_response
 from utils.messages import *
@@ -49,11 +50,14 @@ def rate_movie(request):
     point = int(str_point)
 
     if point==0 or point>5:
-        raise ValidationError(
-            message='Rating point out of range'
+        return ValidationError(
+            message=RATING_POINT_OUT_OF_RANGE
         )
 
     movie_id = data.get('movie_id', None)
+    if movie_id is None:
+        return ValidationError(ID_REQUIRED)
+
     movie_id = int(movie_id)
 
     movie = Movie.objects.prefetch_related(
@@ -66,7 +70,7 @@ def rate_movie(request):
     )
 
     if not movie.exists():
-        raise ValidationError(
+        return ValidationError(
             message=MOVIE_NOT_EXIST
         )
 
@@ -140,6 +144,9 @@ def save_movie(request):
     data = request.data.copy()
 
     movie_id = data.get('movie_id', None)
+    if movie_id is None:
+        return ValidationError(ID_REQUIRED)
+
     movie_id = int(movie_id)
 
     movie = Movie.objects.prefetch_related(
@@ -152,7 +159,7 @@ def save_movie(request):
     )
 
     if not movie.exists():
-        raise ValidationError(
+        return ValidationError(
             message=MOVIE_NOT_EXIST
         )
 
@@ -205,6 +212,9 @@ def hide_movie(request):
     data = request.data.copy()
 
     movie_id = data.get('movie_id', None)
+    if movie_id is None:
+        return ValidationError(ID_REQUIRED)
+
     movie_id = int(movie_id)
 
     movie = Movie.objects.prefetch_related(
@@ -217,7 +227,7 @@ def hide_movie(request):
     )
 
     if not movie.exists():
-        raise ValidationError(
+        return ValidationError(
             message=MOVIE_NOT_EXIST
         )
 
@@ -340,7 +350,7 @@ def get_movies_by_tag(request):
 
     category = data.get('tag', None)
     if category is None:
-        raise ValidationError(TAG_NAME_REQUIRED)
+        return ValidationError(TAG_NAME_REQUIRED)
 
     tag = Category.objects.get(name=category)
 
@@ -383,8 +393,9 @@ def get_movies_similar_by_tags(request):
 
     movie_id = data.get('movie_id', None)
     if movie_id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
+    movie_id = int(movie_id)
     movie = Movie.objects.get(id=movie_id)
 
     tags = list(MovieCategory.objects.values_list(
@@ -438,7 +449,7 @@ def get_movies_showing_upcoming(request):
         is_published = True
     elif data_is_published == 'false':
         is_published = False
-    else: raise ValidationError(
+    else: return ValidationError(
         FIELD_INPUT_TRUE_FALSE
     )
 
@@ -475,7 +486,7 @@ def get_movies_sorted_by_type(request):
     sort_by = data.get('sort_by', None)
 
     if sort_by not in ['num_save', 'rating']:
-        raise ValidationError(
+        return ValidationError(
             'Field input must be num_save or rating'
         )
 
@@ -513,6 +524,9 @@ def get_detail_movie(request):
     data = request.data.copy()
 
     movie_id = data.get("movie_id", None)
+    if movie_id is None:
+        return ValidationError(ID_REQUIRED)
+
     movie_id = int(movie_id)
     
     movies = Movie.objects.prefetch_related(
@@ -525,9 +539,11 @@ def get_detail_movie(request):
     )
 
     if not movies.exists():
-        raise ValidationError(
-            message=MOVIE_NOT_EXIST
-        )
+        return ValidationError(MOVIE_NOT_EXIST)
+
+    movie = movies.first()
+    movie.num_save += 1
+    movie.save()
 
     movie_data = MovieSerializer(
         instance=movies,

@@ -1,10 +1,12 @@
-# UID field
+DELETED_SUCCESS = 'Deleted successfully'
+
+# ID_UID field
 UID_REQUIRED = 'UID is required'
 ID_REQUIRED = 'ID is required'
 
 # Field must be valid
 FIELD_MUST_BE_VALID_URL = 'Field {name} must be a valid url'
-FIELD_MUST_BE_VALID_EMAIL = 'Field {name} must be a valid email'
+FIELD_MUST_BE_VALID_EshowMAIL = 'Field {name} must be a valid email'
 
 # Pagination errors
 NEGATIVE_PAGE_SIZE = 'Page size must be integer'
@@ -79,6 +81,8 @@ CONTACT_REPLY_EMPTY = 'Contact reply is empty'
 # Showtime
 TIME_CODE_NOT_EXIST = 'Time code not found'
 SHOWTIME_HAD_TICKET_SOLD = 'This showtime has some tickets already sold'
+START_END_DATE = 'End date must be greater or equal to start date'
+DURATION_TOO_LONG = 'Days to create showtime must be lower or equal to 7 days'
 
 # News
 NEWS_TITLE_IS_EMPTY = "News's title is empty"
@@ -97,3 +101,6 @@ ACTIVATE_CODE_WRONG = 'Code for activate account is wrong'
 
 # Ticket
 TICKET_PAID = 'Ticket was paid'
+
+# Rating
+RATING_POINT_OUT_OF_RANGE = 'Rating point out of range'

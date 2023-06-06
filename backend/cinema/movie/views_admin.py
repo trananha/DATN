@@ -80,7 +80,7 @@ def edit_movie_info(request):
     movie_id = data.get("movie_id", None)
 
     if (movie_id is None):
-        raise ValidationError(
+        return ValidationError(
             message=ID_REQUIRED
         )
 
@@ -98,7 +98,7 @@ def edit_movie_info(request):
         deleted = True
     elif data_deleted == 'false':
         deleted = False
-    else: raise ValidationError(
+    else: return ValidationError(
         FIELD_INPUT_TRUE_FALSE
     )
 
@@ -357,7 +357,7 @@ def get_statistic(request):
 
     movie_id = data.get('movie_id', None)
     if movie_id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
     movie = Movie.objects.get(id=movie_id)
 

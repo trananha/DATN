@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from rest_framework.decorators import api_view
-from rest_framework.exceptions import ValidationError
+from django.forms import ValidationError
 
 from seat.views import create_chair
 from branch.models import Branch
@@ -36,7 +36,7 @@ def create_room(request):
         name=room_name,
         branch=branch,
     ).exists():
-        raise ValidationError(ROOM_NAME_EXISTED)
+        return ValidationError(ROOM_NAME_EXISTED)
     else:
         room = Room.objects.create(
             name=room_name,
@@ -121,7 +121,7 @@ def edit_room_info(request):
 
     id = data.get('room_id', None)
     if id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
     room = Room.objects.get(id=int(id))
 
