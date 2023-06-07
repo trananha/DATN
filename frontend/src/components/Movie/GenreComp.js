@@ -13,42 +13,7 @@ function GenreComp() {
     const tag = new URLSearchParams(tagURL).get("tag");
     const [movies, setMovies] = useState([
 
-        {
-            name: 'Tom & Jerry',
-            country: 'Mỹ',
-            duration: 120,
-            description: 'abc'
-        },
-        {
-            name: 'Tom & Jerry',
-            country: 'Mỹ',
-            duration: 120,
-            description: 'abc'
-        },
-        {
-            name: 'Tom & Jerry',
-            country: 'Mỹ',
-            duration: 120,
-            description: 'abc'
-        },
-        {
-            name: 'Tom & Jerry',
-            country: 'Mỹ',
-            duration: 120,
-            description: 'abc'
-        },
-        {
-            name: 'Tom & Jerry',
-            country: 'Mỹ',
-            duration: 120,
-            description: 'abc'
-        },
-        {
-            name: 'Tom & Jerry',
-            country: 'Mỹ',
-            duration: 120,
-            description: 'abc'
-        },
+      
     ]);
     const {user} = useContext(UserContext);
     const navigate = useNavigate();

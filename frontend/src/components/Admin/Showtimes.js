@@ -40,6 +40,12 @@ function Showtimes({data, nameBranch, filter}) {
             )
         },
         {
+            title: 'Số vé đã bán',
+            dataIndex: 'num_seats_sold',
+            key: 'num_seats_sold',
+           
+        },
+        {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',

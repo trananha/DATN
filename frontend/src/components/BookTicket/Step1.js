@@ -2,10 +2,15 @@ import React, {memo, useEffect, useState} from "react";
 import { DatePicker, Row, Col } from "antd";
 import { filterShowtimes} from "../../services/ShowtimeService";
 import { groupShowtimes } from "../../utils/function";
+import dayjs from 'dayjs';
 function Step1({data, chooseShowtime, movie}) {
     const link = movie && movie.attachment && movie.attachment.file_path;
     const [showtimes, setShowtimes] = useState([])
     const [date, setDate] = useState('');
+
+    const disabledDateStart = current => {
+        return current && current < dayjs().startOf('day');
+    }
     
     const handleFilterDate = (_, dateString) => {
 
@@ -59,6 +64,7 @@ function Step1({data, chooseShowtime, movie}) {
                         placeholder="Chọn ngày"
                         className="select-date"
                         onChange={handleFilterDate}
+                        disabledDate={disabledDateStart}
                         format="DD-MM-YYYY"
 
                     />
