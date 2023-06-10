@@ -137,3 +137,28 @@ def reply_contact(request):
         instance=contact,
         many=False
     ).data
+
+
+@api_view(['POST'])
+@json_response
+def delete_contact(request):
+    user = request.user
+
+    validate_user(
+        user=user,
+        admin_required=True,
+    )
+
+    data = request.data.copy()
+
+    contact_id = data.get('contact_id', None)
+    if contact_id is None:
+        raise ValidationError(ID_REQUIRED)
+
+    id_list = contact_id.split(',')
+
+    contact = Contact.objects.filter(
+        id__in=id_list,
+    ).delete()
+
+    return DELETED_SUCCESS
