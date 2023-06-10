@@ -1,7 +1,7 @@
 import React, {memo} from "react";
 import { Button, Form, Input, Modal, InputNumber, notification} from 'antd';
 import { create_room } from "../../services/RoomService";
-function AddRoom({isModalVisible, onClose, idBranch, type, room, getAllRooms}) {
+function AddRoom({isModalVisible, onClose, idBranch, type, room, getRooms}) {
     const onFinish = (values) => {
         const submitValues = {
             ...values,
@@ -13,7 +13,7 @@ function AddRoom({isModalVisible, onClose, idBranch, type, room, getAllRooms}) {
                     if (result.isSuccess) {
                         notification.success({message: "Thêm phòng chiếu thành công"})
                         onClose();
-                        getAllRooms();
+                        getRooms();
                     }
                 })
 

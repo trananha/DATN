@@ -89,11 +89,7 @@
                             border: 1px solid $color--button;
                             color: white;
                         }
-                        .seat-item.checked {
-                            background-color: $color--button;
-                            color: white;
-                            border: none;
-                        }
+                        
                         .seat-item.disabled {
                             background-color: red;
                             color: white;
@@ -106,6 +102,11 @@
                         }
                         .seat-item.booked {
                             background-color: $color--highlight;
+                            color: white;
+                            border: none;
+                        }
+                        .seat-item.checked {
+                            background-color: $color--button;
                             color: white;
                             border: none;
                         }
@@ -139,6 +140,9 @@
                             }
                             
                         }
+                        .VIP div{
+                            background-color: aqua;
+                        }
                         .vacance div {
                             background-color: $color--button;
                         }
@@ -148,9 +152,7 @@
                         .unable div{
                             background-color: red;
                         }
-                        .VIP div{
-                            background-color: aqua;
-                        }
+                        
 
                     }
                 }

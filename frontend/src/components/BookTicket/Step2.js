@@ -41,9 +41,13 @@ function Step2({data, seatChecked, setSeatChecked}) {
                                         <div className="seat-row" key={key}>
                                             {row.map((item, key) => 
                                                 <div 
-                                                    className={`seat-item ${item.chair.chair_type === "VIP"? 'VIP': ''} ${item.chair.status !== "Bình thường"? 'disabled': ''}  
+                                                    className={`seat-item   
+                                                    ${item.chair.chair_type === "VIP"? 'VIP': ''} ${item.chair.status !== "Bình thường"? 'disabled': ''}
                                                     ${item.user? 'booked': ''} ${(item.chair.status === 'Bình thường' && !item.user && !seatChecked.includes(item.uid))? 'empty': ''} 
-                                                    ${seatChecked.includes(item.uid)? 'checked': ''}`}
+                                                    ${seatChecked.includes(item.uid)? 'checked': ''}
+                                                    `
+                                                }
+                                                    
                                                     key={key}
                                                     onClick={() =>{
                                                         if (!item.user && item.chair.status === 'Bình thường') handleSelectSeat(item)

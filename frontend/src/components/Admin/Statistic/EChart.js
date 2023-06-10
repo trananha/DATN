@@ -1,12 +1,15 @@
 import React, {memo} from "react";
 import ReactApexChart from "react-apexcharts";
-function EChart() {
+function EChart({data}) {
+
+    const dateList = data && data.map(item => item.date);
+    const valueList = data && data.map(item => item.num_seats_sold)
 
     const eChart = {
         series: [
           {
             name: "Số vé",
-            data: [450, 200, 100, 220, 500, 100, 400],
+            data: (valueList && valueList.reverse()) || [],
             color: "#eaaf19",
           },
         ],
@@ -42,16 +45,7 @@ function EChart() {
             strokeDashArray: 2,
           },
           xaxis: {
-            categories: [
-              "Feb",
-              "Mar",
-              "Apr",
-              "May",
-              "Jun",
-              "Jul",
-              "Aug",
-              
-            ],
+            categories: (dateList && dateList.reverse()) || [],
             labels: {
               show: true,
               align: "right",

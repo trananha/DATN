@@ -294,7 +294,7 @@ export const addPicture = async (data) => {
     return res;
   };
   
-  export const editMovie = async (data) => {
+export const editMovie = async (data) => {
     const url = API_URL + 'movies/edit/';
     
     const token = JSON.parse(localStorage.getItem("token"));
@@ -328,3 +328,37 @@ export const addPicture = async (data) => {
         )
     return res;
 }
+
+  
+export const statistic = async (data) => {
+    const url = API_URL + 'movies/statistics/';
+    
+    const stringData = JSON.stringify(data)
+    let res
+    
+    await fetch(url, {
+        method: 'POST',
+        mode: 'cors',
+        body: stringData,
+        headers: {
+            'Content-Type': 'application/json',
+        },
+
+    })
+        .then(res => (res).json())
+        .then(
+            results => {
+                res = getResponse(results, results.error);
+                return res
+            }
+        )
+        .catch(
+            error => {
+                res = getResponse(null, error);
+                return res
+            }
+        )
+    return res;
+}
+
+

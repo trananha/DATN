@@ -11,6 +11,8 @@ function ManageMovie () {
     const navigate = useNavigate();
 
     const [data, setData] = useState([]);
+    
+    const [keyword, setKeyword] = useState('');
     const [movie, setMovie] = useState({});
 
     const [addMovieVisible, setAddMovieVisible] = useState(false);
@@ -53,6 +55,11 @@ function ManageMovie () {
             key: 'director',
         },
         {
+            title: 'Hãng sản xuất',
+            dataIndex: 'studio',
+            key: 'studio',
+        },
+        {
             title: 'Hành động',
             dataIndex: 'action',
             key: 'action',
@@ -91,6 +98,8 @@ function ManageMovie () {
                         allowClear
                         enterButton="Tìm kiếm"
                         style={{width: '240px'}}
+                        onSearch={word => setKeyword(word)}
+                        onPressEnter={e => setKeyword(e.target.value)}
                     />
                     <Button 
                         type="primary"
@@ -105,7 +114,7 @@ function ManageMovie () {
             
             <Table
                 columns={columns}
-                dataSource={data}
+                dataSource={data.filter(item => item.name.includes(keyword))}
                 clasName="table"
                 rowKey={setKey} 
             />

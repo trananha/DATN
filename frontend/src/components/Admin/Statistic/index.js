@@ -1,14 +1,13 @@
 import React, {memo, useState, useEffect} from "react";
 import { Row, Col, Card} from "antd";
-import { useNavigate } from "react-router-dom";
-import { getDetailMovie } from "../../../services/MoviesService";
+import { getDetailMovie, statistic } from "../../../services/MoviesService";
 import { useLocation } from "react-router-dom";
 import { StarFilled, HeartFilled, VideoCameraFilled, MoneyCollectFilled } from "@ant-design/icons";
 import EChart from "./EChart";
 
 function Statistic () {
-    const navigate = useNavigate();
     const [data, setData] = useState({});
+    const [dataStatistic, setDataStatistic] = useState();
     const movieID = useLocation().search;
     const id = new URLSearchParams(movieID).get("id_movie");
    
@@ -18,8 +17,12 @@ function Statistic () {
             .then(result => {
                 if (result.isSuccess) setData(result.data)
             })
-    }, [])
-    console.log(data)
+        statistic({movie_id: id})
+            .then(result => {
+                if (result.isSuccess) setDataStatistic(result.data)
+            })
+    }, [id])
+    console.log(dataStatistic)
     
     return (
         <div className="main-content statistic">
@@ -65,7 +68,7 @@ function Statistic () {
                             <div className="card-wrapper">
                                 <div className="content">
                                     <div className="label">Suất chiếu</div>
-                                    <div className="value">67</div>
+                                    <div className="value">{(dataStatistic && dataStatistic.num_showtime) || 0}</div>
                                 </div>
                                 <div className="icon">
                                     <VideoCameraFilled
@@ -80,7 +83,7 @@ function Statistic () {
                             <div className="card-wrapper">
                                 <div className="content">
                                     <div className="label">Doanh thu</div>
-                                    <div className="value">{data.revenue || ""} $</div>
+                                    <div className="value">{(dataStatistic && dataStatistic.revenue) || ""} $</div>
                                 </div>
                                 <div className="icon">
                                     <MoneyCollectFilled
@@ -94,7 +97,7 @@ function Statistic () {
                 </Row>
             </div>
             <div className="chart">
-                <EChart/>
+                <EChart data={(dataStatistic && dataStatistic.previous_week) }/>
                 
 
 
