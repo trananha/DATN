@@ -1,6 +1,5 @@
 from django.shortcuts import render
 from rest_framework.decorators import api_view
-from rest_framework.exceptions import ValidationError
 
 from utils.api_decorator import json_response
 from utils.validate_input import (

@@ -53,15 +53,17 @@ def create_showtime(request):
                 ).date()
 
     if end_date < start_date:
-        raise ValidationError(
-            'End date must be greater or equal to start date'
-        )
+        return ValidationError(START_END_DATE)
 
     num_days = end_date-start_date+timedelta(days=1)
+    days = num_days.days
+
+    if days > 7:
+        return ValidationError(DURATION_TOO_LONG)
 
     branch_id = data.get('branch_id', None)
     if branch_id is None:
-        raise ValidationError(ID_REQUIRED)
+        return ValidationError(ID_REQUIRED)
 
     data = scheduling(
         days=num_days.days,
@@ -101,7 +103,7 @@ def get_showtime_of_a_movie_today(request):
     movie_id = data.pop("movie_id", None)
 
     if (movie_id is None):
-        raise ValidationError(
+        return ValidationError(
             message=ID_REQUIRED
         )
 
@@ -128,7 +130,7 @@ def filter_showtime_of_a_movie(request):
     date = data.pop("date", None)
 
     if (movie_id is None):
-        raise ValidationError(
+        return ValidationError(
             message=ID_REQUIRED
         )
 
@@ -241,7 +243,8 @@ def edit_showtime(request):
 
     showtime_uid = data.get('uid', None)
     if showtime_uid is None:
-        raise ValidationError(UID_REQUIRED)
+        return ValidationError(UID_REQUIRED)
+
     showtime = Showtime.objects.get(uid=showtime_uid)
 
     movie_id = data.get('movie_id', None)
@@ -288,14 +291,14 @@ def delete_showtime(request):
 
     showtime_uid = data.get('uid', None)
     if showtime_uid is None:
-        raise ValidationError(UID_REQUIRED)
+        return ValidationError(UID_REQUIRED)
 
     showtime = Showtime.objects.get(uid=showtime_uid)
 
     if Ticket.objects.filter(
         showtime=showtime,
     ).exists():
-        raise ValidationError(SHOWTIME_HAD_TICKET_SOLD)
+        return ValidationError(SHOWTIME_HAD_TICKET_SOLD)
     else:
         showtime.delete()
-        return "Success"
+        return DELETED_SUCCESS
