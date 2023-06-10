@@ -1,7 +1,9 @@
 from datetime import datetime
+from datetime import timedelta
 from django.forms import ValidationError
 from rest_framework.decorators import api_view
 from django.db.models import Prefetch
+from django.db.models import Sum
 
 from utils.api_decorator import json_response
 from utils.messages import *
@@ -359,7 +361,7 @@ def get_statistic(request):
     if movie_id is None:
         return ValidationError(ID_REQUIRED)
 
-    movie = Movie.objects.get(id=movie_id)
+    movie = Movie.get_by_id(id=movie_id)
 
     data = {}
 
@@ -368,11 +370,30 @@ def get_statistic(request):
     data['num_save'] = movie.num_save
     data['revenue'] = movie.revenue
 
-    num_showtime = Showtime.objects.filter(
+    movie_showtime = Showtime.objects.filter(
         movie=movie,
-    ).count()
-    data['num_showtime'] = num_showtime
+    )
+    data['num_showtime'] = movie_showtime.count()
 
     _today = datetime.now().date()
+    data['previous_week'] = []
+
+    for day in range(1, 8):
+        past_day = _today - timedelta(days=day)
+        past_day_data = {
+            'date': '{}/{}/{}'.format(past_day.day, past_day.month, past_day.year),
+        }
+
+        showtime = movie_showtime.filter(
+            date=past_day,
+        )
+
+        if showtime.exists():
+            past_day_showtime = showtime.aggregate(Sum('num_seats_sold'))
+            past_day_data['num_seats_sold'] = past_day_showtime['num_seats_sold__sum']
+        else:
+            past_day_data['num_seats_sold'] = 0
+
+        data['previous_week'].append(past_day_data)
 
     return data
