@@ -387,6 +387,7 @@ def get_statistic(request):
         showtime = movie_showtime.filter(
             date=past_day,
         )
+
         if showtime.exists():
             past_day_showtime = showtime.aggregate(Sum('num_seats_sold'))
             past_day_data['num_seats_sold'] = past_day_showtime['num_seats_sold__sum']
