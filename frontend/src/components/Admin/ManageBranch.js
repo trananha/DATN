@@ -49,13 +49,17 @@ function ManageBranch () {
             dataIndex: 'action',
             key: 'action',
             render: (_, branch) => <Space size="middle">
-                <span onClick={() => navigate("/admin/" + routeConstants.ADMIN_ROOM_ROUTE + `?id_branch=${branch.id}`, {replace: false})}>Xem phòng chiếu</span>
-                <span
+                <Button 
+                    type="primary"
+                    onClick={() => navigate("/admin/" + routeConstants.ADMIN_ROOM_ROUTE + `?id_branch=${branch.id}`, {replace: false})}
+                >Xem phòng chiếu</Button>
+                <Button
+                    type="secondary"
                     onClick={() => {
                         setEditBranchVisible(true);
                         setBranch(branch)
                     }}
-                >Thông tin</span>
+                >Thông tin</Button>
                 {/* <span onClick={() => {
                     setNameBranch(branch.name)
                     setDeleteBranchVisible(true)

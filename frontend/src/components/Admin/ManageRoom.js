@@ -69,11 +69,12 @@ function ManageRoom () {
                         setRoom(room)
                     }}
                 >Thông tin</span> */}
-                <span
+                <Button
+                    type="secondary"
                     onClick={() => navigate("/admin/chairs?id_room=" + room.id, {replace: false})}
                 >
                     Quản lý ghế
-                </span>
+                </Button>
                 {/* <span onClick={() => {
                     setNameRoom(room.name)
                     setDeleteRoomVisible(true)

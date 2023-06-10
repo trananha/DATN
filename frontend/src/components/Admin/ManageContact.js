@@ -1,7 +1,7 @@
 import React, {memo, useState, useCallback, useEffect, useContext} from "react";
-import {Table, Button, Space, Input} from "antd";
+import {Table, Button, Space, Input, Tag, notification} from "antd";
 import ReplyContact from "../Modal/ReplyContact";
-import { getContacts } from "../../services/ContactService";
+import { getContacts, delete_contact } from "../../services/ContactService";
 import { UserContext } from "../UserProvider";
 const {Search} = Input
 
@@ -18,6 +18,21 @@ function ManageContact () {
         setReplyModalVisible(false);
     }, [])
 
+
+    const handleDelete = (contact) => {
+        const data = {
+            contact_id: contact && contact.id.toString()
+        }
+        delete_contact(data, token)
+            .then(result => {
+                console.log(result)
+                if (result.isSuccess) {
+                    notification.success({message: "Xoá liên hệ thành công!"})
+                    getAllContacts();
+                }
+            })
+    }
+
     const setKey = text => {
         return text.id
     }
@@ -27,6 +42,12 @@ function ManageContact () {
             title: 'Tên người gửi',
             dataIndex: 'name',
             key: 'name',
+        },
+        {
+            title: 'Ngày gửi',
+            dataIndex: 'date',
+            key: 'date',
+            render: (_, data) => <span>{(data.time && data.time.slice(0, 10)) || ""}</span>
         },
         {
             title: 'Chủ đề liên hệ',
@@ -40,8 +61,8 @@ function ManageContact () {
             key: 'status',
             render: (_, text) => <Space size="middle">
                 {
-                    text.is_replied? <span>Đã phản hồi</span>
-                    : <span> Chưa phản hồi</span>
+                    text.is_replied? <Tag color="#0b6e24">ĐÃ PHẢN HỒI</Tag>
+                    : <Tag color="#bf9e0b">CHƯA PHẢN HỒI</Tag>
                 }
                 {text.status}
             </Space>
@@ -60,8 +81,9 @@ function ManageContact () {
                     }}
                 >Trả lời</span>
                 }
-                
-                <span>Xoá</span>
+                {
+                    contact.is_replied? <span onClick={() => handleDelete(contact)}>Xoá</span>: <></>
+                }
             </Space>
         }
     ]

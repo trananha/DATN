@@ -1,4 +1,4 @@
-import React, {memo, useContext, useEffect, useState} from "react"
+import React, {memo, useCallback, useContext, useEffect, useState} from "react"
 import { getMoviesSimilar, getRecommendMovies, getSortedMovies } from "../../services/MoviesService";
 import Carousel from "react-multi-carousel"
 import "react-multi-carousel/lib/styles.css";
@@ -42,7 +42,7 @@ function MovieCarousel({type, id}) {
         },
     };
 
-    useEffect(() => {
+    const getMovies = useCallback(() => {
         if (type === "Phim tương tự") {
             getMoviesSimilar(id, user.token)
                 .then(result => {
@@ -66,8 +66,11 @@ function MovieCarousel({type, id}) {
                     if (result.isSuccess) setMovies(result.data);
                 })
         }
-    
     }, [id, type, user.token])
+
+    useEffect(() => {
+        getMovies()
+    }, [getMovies])
 
     return (
         <div>
@@ -99,6 +102,7 @@ function MovieCarousel({type, id}) {
                                     <MovieItem
                                         movie={item}
                                         key={key}
+                                        getMovies={getMovies}
                                     />
                                 )   
                             }

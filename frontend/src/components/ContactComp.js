@@ -59,6 +59,7 @@ function ContactComp() {
                         labelCol={{span: 6}}
                         className="form-contact form"
                         onFinish={handleSendContact}
+                        autoComplete="off"
                     >
                         <Form.Item
                             label="Họ và tên"

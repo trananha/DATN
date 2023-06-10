@@ -280,6 +280,10 @@ a:hover {
     color: white;
 }
 
+.ant-select-status-error.ant-select:not(.ant-select-disabled):not(.ant-select-customize-input):not(.ant-pagination-size-changer) .ant-select-selector {
+    background-color: $color--background-trans;
+}
+
 // date picker
 .ant-picker {
     background-color: $color--background-trans;

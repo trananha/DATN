@@ -28,7 +28,8 @@ function GenreComp() {
         if (user.token) {
             save(id)
                 .then(result => {
-                    if (result.isSuccess) getMovies();
+                    const data = tag? tag: tags[0]
+                    if (result.isSuccess) getMovies(data);
                 });
         }
         else notification.warning({
