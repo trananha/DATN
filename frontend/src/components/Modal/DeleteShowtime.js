@@ -7,13 +7,16 @@ function DeleteShowtime({uid, onClose, isModalVisible, filter}) {
             uid
         })
             .then(result => {
+                console.log(result)
                 if (result.isSuccess) {
-                    notification.success({message: 'Xoá suất chiếu thành công'})
-                    filter();
-                    onClose();
-                } else {
-                    notification.error({message: 'Không thể xoá suất chiếu do vé đã được bán ra'})
-                }
+                    if (result.data === "Deleted successfully") {
+                        notification.success({message: 'Xoá suất chiếu thành công'})
+                        filter();
+                        onClose();
+                    } else {
+                        notification.error({message: 'Không thể xoá suất chiếu do vé đã được bán ra'})
+                    }
+                } 
             })
     }
     return (

@@ -29,16 +29,36 @@ function Scheduling() {
         } else if (!compareDate(startDate, endDate)) {
             notification.error({message: 'Ngày không hợp lệ, vui lòng chọn lại'})
         } else {
-            const date = [startDate, endDate]
-            const submit = {
-                ...data,
-                branch_id: data.branch_id.join(','),
-                date: date && date.join(',')
+            const parts = endDate.split('-');
+            const formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+            const enddate = new Date(formattedDate);
+
+            const today = new Date();
+            const sevenDayFuture = new Date();
+            sevenDayFuture.setDate(today.getDate() + 7)
+
+            if (enddate > sevenDayFuture) {
+                notification.error({message: "Chỉ cho phép lập lịch trong vòng 7 ngày trở lại tính từ hôm nay"});
+            } else {
+                
+                const date = [startDate, endDate]
+                const submit = {
+                    ...data,
+                    branch_id: data.branch_id.join(','),
+                    date: date && date.join(',')
+                }
+                createShowtimes(submit, token)
+                    .then(result => {
+                        if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
+                    })
+                
             }
-            createShowtimes(submit, token)
-                .then(result => {
-                    if (result.isSuccess) notification.success({message: 'Lập lịch chiếu thành công!'})
-                })
+
+
+
+
+
+
         }
         
     }
