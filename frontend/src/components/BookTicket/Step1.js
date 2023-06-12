@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 function Step1({data, chooseShowtime, movie}) {
     const link = movie && movie.attachment && movie.attachment.file_path;
     const [showtimes, setShowtimes] = useState([])
+    const today = dayjs();
     const [date, setDate] = useState('');
     const disabledDateStart = current => {
         return current && current < dayjs().startOf('day');
@@ -34,22 +35,22 @@ function Step1({data, chooseShowtime, movie}) {
 
     }
     useEffect(() => {
-        if (data.date) {
-            const filterData = {
-                movie_id: data.id,
-                date: data.date
-            }
-            filterShowtimes(filterData)
-                .then(result => {
-                    if (result.isSuccess){
-                        setShowtimes(result.data.map(item => ({
-                            ...item,
-                            branch: item.room.branch.name
-                        })))
-                        
-                    }
-                })
+        
+        const filterData = {
+            movie_id: data.id,
+            date: dayjs().format("DD-MM-YYYY")
         }
+        filterShowtimes(filterData)
+            .then(result => {
+                if (result.isSuccess){
+                    setShowtimes(result.data.map(item => ({
+                        ...item,
+                        branch: item.room.branch.name
+                    })))
+                    
+                }
+            })
+        
     }, [data.date, data.id])
     return (
         <Row gutter={12} className="step-1">
@@ -60,6 +61,7 @@ function Step1({data, chooseShowtime, movie}) {
                 <div className="filter">
 
                     <DatePicker
+                        defaultValue={today}
                         placeholder="Chọn ngày"
                         className="select-date"
                         onChange={handleFilterDate}
