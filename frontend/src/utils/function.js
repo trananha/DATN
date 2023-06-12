@@ -15,11 +15,33 @@ export const groupShowtimes = showtimes => {
 }
 
 export const groupSeats = (seats, cols, rows) => {
-    const res = [];
+    
+
+    
+    let rowSeats = [];
+    console.log(rows, cols)
     for (let i = 0; i < rows; i++) {
-        res.push(seats.slice(i*rows, i*rows + cols))
+        rowSeats[i] = [];
     }
-    return res;
+    for (let i = 0; i < cols*rows; i++) {
+        const row = parseInt(seats[i].chair.name[0]);
+        rowSeats[row - 1].push(seats[i]);
+    }
+
+    for (let i = 0; i < rows; i++) {
+        rowSeats[i].sort((a, b) => {
+            const nameA = a.chair.name;
+            const nameB = b.chair.name;
+
+            if (nameA < nameB) return -1;
+            else if (nameA > nameB) return 1;
+            else return 0;
+        });
+    }
+    return rowSeats
+
+
+
 
 }
 

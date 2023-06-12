@@ -89,6 +89,7 @@ function MovieCarousel({type, id}) {
                                     <MovieItem2
                                         movie={item}
                                         key={key}
+                                        getMovies={getMovies}
                                     />
                                 )   
                             }
