@@ -1,0 +1,44 @@
+.ant-table-wrapper {
+    .ant-table {
+        
+        background-color: transparent;
+        color: white;
+        .ant-table-container {
+            background: transparent;
+            border: 1px solid $color--primary;
+        }
+        .ant-table-thead > tr > th {
+            color: $color--secondary;
+            background-color: transparent;
+            border-bottom: 1px solid $color--primary;
+            font-weight: bold;
+        }
+    
+        .ant-table-tbody > tr > td {
+            padding: 12px;
+            border-bottom: 1px solid $color--primary;
+        }
+        .ant-table-tbody > tr.ant-table-row:hover > td, .ant-table-tbody > tr > td.ant-table-cell-row-hover {
+            background-color: $color--background;
+        }
+    }
+
+    .ant-table-thead > tr > th:not(:last-child):not(.ant-table-selection-column):not(.ant-table-row-expand-icon-cell):not([colspan])::before {
+        background-color: $color--secondary;
+    }
+
+
+
+
+
+
+    .ant-table-tbody > tr.ant-table-placeholder:hover > td {
+        background: transparent;
+    }
+    .ant-empty-description {
+        color: $color--secondary
+    }
+    .ant-empty-img-simple-path, .ant-empty-img-simple-path {
+        fill: none;
+    }
+}

@@ -1,11 +1,11 @@
 import React, {memo} from "react";
-import HomeComponent from "../components/HomeComponent";
-import Layout from "./Layout";
+import HomeComp from "../components/HomeComp";
+import MainLayout from "./Layout";
 function Home() {
     return (
-        <Layout
-            active="0"
-            content={<HomeComponent/>}
+        <MainLayout
+            active="1"
+            content={<HomeComp/>}
         />
     )
 }

@@ -1,0 +1,134 @@
+.form {
+    .ant-modal-header {
+        background-color: $color--modal;
+        .ant-modal-title {
+            color:white;
+        }
+    }
+    .ant-modal-content {
+        background-color: $color--modal;
+    }
+    .ant-form-item {
+        display: flex;
+        flex-direction: column;
+        .ant-input-affix-wrapper, input {
+            background-color: $color--background;
+        }
+        .ant-input-affix-wrapper {
+            border: 1px solid $color--primary;
+        }
+        .ant-input-focused {
+            box-shadow: 0 0 0 2px $color--primary;
+        }
+        
+        .ant-input:focus {
+            box-shadow: 0 0 0 2px rgba($color--primary, 0.2);
+        }
+        .ant-input-status-error.ant-input, .ant-input-status-error.ant-input:hover {
+            background: transparent;
+        }
+        input, textarea {
+            color: $color--white;
+            //margin-left: 8px;
+            border: 1px solid $color--primary;
+            background-color: transparent;
+        }
+        .ant-picker-input input {
+            border: none;
+        }
+        label {
+            color: $color--secondary;
+        }
+
+
+        .ant-input-affix-wrapper-status-error.ant-input-affix-wrapper, 
+        .ant-input-affix-wrapper-status-error.ant-input-affix-wrapper:hover {
+            background-color: $color--background;
+        }
+
+
+
+        .ant-radio {
+            .ant-radio-inner {
+                border-color: $color--primary;
+            }
+            .ant-radio-inner::after {
+                background-color: $color--primary;
+            }
+        }
+    }
+    .ant-modal-close-x {
+        color: white;
+    }
+    .ant-modal-footer {
+        border-top: 1px solid $color--white;
+        
+    }
+
+
+}
+.confirm-modal {
+   
+    .ant-modal-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        span {
+            color: white;
+            font-size: 16px;
+            margin: 4px 0;
+        }
+    }
+   
+}
+
+.reply-contact {
+    color: white;
+    .contact-content {
+        .info {
+            font-size: 16px;
+            color: $color--secondary;
+            display: flex;
+            justify-content: space-between;
+            span {
+                color: white;
+            }
+        }
+        .date {
+            margin-top: 12px;
+            color: $color--secondary;
+            span {
+                color: white;
+            }
+        }
+        .content {
+            margin: 12px 0;
+            padding: 12px;
+        }
+    }
+}
+
+.add-image {
+    margin-bottom: 12px;;
+    input {
+        color: white;
+        border: none;
+        outline: none;
+    }
+}
+
+.dates {
+    background-color: $color--background;
+    color: white;
+    .date-item {
+        padding: 8px;
+        transition: all linear 0.3s;
+        cursor: pointer;
+        span {
+            margin-right: 8px;
+        }
+    }
+    .date-item:hover {
+        opacity: 0.7;
+    }
+}
