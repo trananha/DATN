@@ -1,0 +1,287 @@
+.book-ticket {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    .step-content {
+        flex: 1;
+        .step-1 {
+            display: flex;
+            img {
+                width: 100%;
+                border-radius: 12px;
+                margin-bottom: 12px;
+            }
+            .showtime {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                .filter {
+                    display: flex;
+                    align-items: center;
+                    .select-date {
+                        margin: 0 4px;
+                    }
+                }
+                .list-showtime {
+                    margin-top: 12px;
+                    background-color: $color--background-trans;
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 12px;
+                    color: white;
+                    
+                    span {
+                        color: white;
+                        font-size: 16px;
+                    }
+                    button {
+                        align-self: flex-end;
+                    }
+                }
+            }
+        }
+
+        .step-2 {
+            color: white;
+            .map {
+                width: 100%;
+                margin-bottom: 12px;
+                background-color: $color--background-trans;
+                .seat {
+                    flex: 1;
+                    font-size: 14px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    @include mobile-old {
+                        overflow-x: auto;
+                        display: block;
+                    }
+                    .seat-row {
+                        display: flex;
+                        flex-wrap: nowrap;
+                        .seat-item {
+                            padding: 4px 8px;
+                            border: 1px solid $color--primary;
+                            color: $color--secondary;
+                            transition: all 0.3s;
+                            display: inline-block;
+                            margin: 6px;
+                            min-width: 36px;
+                            cursor: pointer;
+                            text-align: center;
+                            @include mobile {
+                                font-size: 12px;
+                                min-width: 32px;
+                                margin: 4px;
+                            }
+                            @include mobile-old {
+                                font-size: 12px;
+                                min-width: 32px;
+                                margin: 4px;
+
+                            }
+                        }
+                        .seat-item.empty:hover{
+                            background-color: $color--button;
+                            border: 1px solid $color--button;
+                            color: white;
+                        }
+                        .seat-item.checked {
+                            background-color: $color--button;
+                            color: white;
+                            border: none;
+                        }
+                        .seat-item.disabled {
+                            background-color: red;
+                            color: white;
+                            border: none;
+                        }
+                        
+                        .seat-item.VIP {
+                            background-color: aqua;
+                            border: none;
+                        }
+                        .seat-item.booked {
+                            background-color: $color--highlight;
+                            color: white;
+                            border: none;
+                        }
+                    }
+                }
+                .screen {
+                    width: 100%;
+                    text-align: center;
+                    border-bottom: 2px solid $color--white;
+                    padding: 16px 0;
+                    margin-bottom: 12px;
+                }
+            }
+            .info {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                .explain {
+                    margin-bottom: 8px;
+                    .row {
+                        display: flex;
+                        padding: 12px;
+                        .item {
+                            flex: 1;
+                            display: flex;
+                            align-items: center;
+                            div {
+                                width: 30px;
+                                height: 15px;
+                                margin-right: 12px;
+                            }
+                            
+                        }
+                        .vacance div {
+                            background-color: $color--button;
+                        }
+                        .book div {
+                            background-color: $color--highlight;
+                        }
+                        .unable div{
+                            background-color: red;
+                        }
+                        .VIP div{
+                            background-color: aqua;
+                        }
+
+                    }
+                }
+                
+                button {
+                    align-self: flex-end;
+                }
+            }
+        }
+        .step-3 {
+            .info {
+                width: 100%;
+                img {
+                    width: 80px;
+                }
+            }
+            .info-showtime {
+                width: 100%;
+            }
+            
+        }
+    }
+
+    .ant-steps {
+        padding: 12px;
+        .ant-steps-item {
+
+            .ant-steps-item-title, .ant-steps-item-description {
+                color: white;
+            }
+          
+        }
+        .ant-steps-item-finish .ant-steps-item-icon {
+            background-color: $color--button;
+            border-color: $color--button;
+        }
+        .ant-steps-item-finish .ant-steps-item-icon > .ant-steps-icon {
+            color: white;
+        }
+        .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-icon {
+            background-color: $color--button;
+            border: none;
+        }
+
+
+        .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title,
+        .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+            color: $color--secondary;
+        }
+        .ant-steps-item-wait .ant-steps-item-icon {
+            background-color: transparent;
+            border-color: $color--secondary;
+        }
+        .ant-steps-item-wait .ant-steps-item-icon > .ant-steps-icon {
+            color: $color--secondary;
+        }
+    }
+    .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after {
+        background-color: white;
+    }
+    .switch-button{
+        margin: 12px;
+        align-self: flex-end;
+    }
+
+    .ticket {
+        background-color: $color--background-trans;
+        margin-bottom: 8px;
+        .poster {
+            width: 100%;
+            img {
+                width: 100%;
+            }
+        }
+    }
+}
+
+
+.bill-temp {
+    
+    padding: 12px;
+    @include mobile-old {
+        padding: 4px;
+    }
+    .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        img {
+            height: 40px;
+            width: 40px;
+        }
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+            color: $color--secondary;
+            @include mobile-old {
+                font-size: 14px;
+            }
+        }
+        
+    }
+    .content {
+        .content-item {
+            width: 100%;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            
+            
+        }
+        .list-seats {
+            margin: 0 -6px;
+            .seat {
+                border: 1px solid $color--primary;
+                padding: 6px;
+                margin-bottom: 2px;
+                background-color: $color--background;
+            }
+        }
+        span {
+            color: $color--secondary;
+        }
+        h4 {
+            color: white;
+            margin: 0;
+        }
+      
+        .total {
+            border-top: 1px solid white;
+            padding-top: 12px;
+        }
+    }
+}

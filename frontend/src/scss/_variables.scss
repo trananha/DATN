@@ -6,21 +6,37 @@ $fontDosis--Medium: "Dosis-Medium";
 $fontDosis--Regular: "Dosis-Regular";
 $fontDosis--SemiBold: "Dosis-SemiBold";
 
-$color--primary: #FFD66D;
-$color--primary__50: rgba($color--primary, 0.5);
-$color--secondary: #C49A68;
-$color--secondary-2: #746C6B;
 
-$color--background: #143A51;
-$color--background__50: rgba($color--background, 0.5);
 
-$color--background-2: #0B1F3A;
-$color--white: #fff;
+
+// $color--background: #F1F7FF;
+// $color--gray: #B7B7B7;
+// // $color--highlight: #0885d3;
+// $color--primary: #780470;
+
+// //$color--primary: #4F6B7D; 
+
+$color--highlight: #101a21;
+// $color--button: #9774ef;
+// $color--text: rgba($color--white, 0.5);
+
+
+
 $color--black: #000;
-$color--gray: #D9D9D9;
+$color--white: #fff;
+$color--gray: #ecebeb;
+
+$color--antd: #1890ff;
+
+$color--primary: #643d75;
+
+$color--secondary: #9d83b0;
+$color--button: #dd650f;
+$color--modal: #15011b;
+$color--highlight: #eaaf19;
 
 
+$color--background: rgba($color--black, 0.2);
+$color--background-trans: rgba($color--black, 0.7);
 
-$color--text: rgba($color--white, 0.5);
-
-
+$color--primary-trans: rgba($color--primary, 0.8);
