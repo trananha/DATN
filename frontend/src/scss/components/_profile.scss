@@ -1,0 +1,71 @@
+.ant-drawer-content {
+    background: $color--background-trans;
+    color: white;
+    .ant-drawer-header {
+        button {
+            color: white;
+        }
+        .ant-drawer-title {
+            color: white;
+        }
+    }
+    .ant-drawer-body {
+        color: white;
+
+    }
+}
+.profile{
+    display: flex;
+    color: $color--white;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    .avatar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        img {
+            border-radius: 50%;
+        }
+        button {
+            margin: 12px 0;
+        }
+        .name-user {
+            font-size: 32px;
+            letter-spacing: 1px;
+            color: $color--white
+        }
+       
+    
+    }
+    .info {
+        width: 100%;
+        .info-item {
+            span {
+                color: $color--secondary;
+                margin-bottom: 4px;
+            }
+        }
+    }
+    .select-avatar {
+        justify-self: flex-end;
+        margin: 24px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+  
+    .action {
+        margin-top: 20px;
+        display: flex;
+        button {
+            margin-right: 8px;
+        }
+    }
+    
+   
+    
+    
+
+    
+}

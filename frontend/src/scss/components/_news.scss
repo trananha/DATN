@@ -1,0 +1,91 @@
+.news {
+    color: white;
+    font-size: 14px;
+
+    .list-news {
+        .news-item {
+            border: 1px solid $color--primary;
+            margin-bottom: 12px;
+            background: $color--background-trans;
+            img {
+                width: 100%
+            }
+            .info {
+                
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                .main-info {
+                    .title {
+                        text-transform: uppercase;
+                        font-size: 18px;
+                        cursor: pointer;
+                        @include mobile-old {
+                            font-size: 14px;
+                        }
+                        transition: all linear 0.3s;
+                    }
+                    .title:hover {
+                        opacity: 0.7
+                    }
+                    .sub-title {
+                        text-align: justify;
+                    }
+                 
+
+                }
+                .source-link {
+                    justify-content: flex-end;
+                    color: $color--button;
+                    transition: all linear 0.3s;
+                    cursor: pointer;
+                }
+                .source-link:hover {
+                    opacity: 0.7;
+                }
+            }
+        }
+    }
+    .newest {
+        width: 100%;
+    }
+    .list-newest {
+        background-color: $color--background;
+        padding: 12px;
+        .news-item {
+            width: 100%;
+            .title {
+                font-size: 16px;
+                transition: all linear 0.3s;
+                @include mobile-old {
+                    font-size: 14px;
+                }
+            }
+            .title:hover {
+                opacity: 0.7;
+            }
+           
+            hr {
+                margin-left: 0;
+                width: 60%;
+                transition: width linear 0.3s;
+            }
+        }
+        .news-item:hover {
+            hr {
+                width: 100%;
+            }
+        }
+    }
+    .sub-info {
+        color: $color--secondary;
+        font-size: 14px;
+        @include mobile-old {
+            font-size: 12px;
+        }
+        .date::after {
+            content: '|';
+            padding: 0 8px;
+        }
+    }
+}

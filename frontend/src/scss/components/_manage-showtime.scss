@@ -1,0 +1,20 @@
+.manage-showtime {
+    .name-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .filter-item {
+            margin-right: 4px;
+            width: 140px;
+        }
+    }
+    .ant-table {
+        font-size: 18px;
+        .ant-table-row {
+            height: 80px;
+        }
+        button {
+            margin-right: 4px;
+        }
+    }
+}

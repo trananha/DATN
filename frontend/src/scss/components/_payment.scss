@@ -1,0 +1,42 @@
+.payment {
+    margin-top: 24px;
+    .handle-payment {
+        
+        width: 100%;
+        background-color: $color--background-trans;
+        display: flex;
+        flex-direction: column;
+        h1 {
+            color: white;
+            text-align: center;
+        }
+        .action {
+            button {
+                width: 100%;
+                margin-bottom: 12px;
+            }
+        }
+        .cancel {
+            margin: 10px auto;
+        }
+    }
+    .bill {
+        color: white;
+        width: 100%;
+        font-size: 18px;
+        .ant-descriptions-title {
+            color: $color--secondary;
+            font-size: 24px;
+        }
+        .ant-descriptions-bordered .ant-descriptions-item-label {
+            background-color: $color--background-trans;
+            color: white;
+            
+            font-size: 18px;
+        }
+        .ant-descriptions-bordered .ant-descriptions-item-label, .ant-descriptions-bordered .ant-descriptions-item-content {
+            color: white;
+            font-size: 18px;
+        }
+    }
+}

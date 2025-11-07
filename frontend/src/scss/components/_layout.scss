@@ -1,3 +1,169 @@
-.main-content {
+.main-layout {
     display: flex;
+}
+.ant-layout {
+    background: url("../purple-background.jpg") top center / cover repeat;
+    //background-attachment: fixed;
+    min-height: 100vh;
+    .ant-layout {
+        background: transparent;
+    }
+}
+.main-page {
+    .logo {
+        width: 40px;
+        height: 40px;
+        margin: 8px;
+    }
+
+.header-wrapper {
+    display: flex;
+    padding: 0 5%;
+    background-color: $color--background-trans;
+    @include mobile {
+        padding: 0 2%;
+    }
+    .header {
+        background-color: inherit;
+        padding: 0;
+        flex: 1;
+        img {
+            float: left;
+        }
+        .menu {
+            
+            background-color: $color--background-trans;
+            font-size: 16px;
+            //flex: 1;
+            .ant-menu-item:hover {
+                background-color: $color--button;
+            }
+        }
+        
+    }
+    .action {
+        display: flex;
+        align-items: center;
+        .user-wrapper {
+            display: flex;
+            align-items: center;
+        }
+        .ant-dropdown-trigger {
+            align-items: center;
+            
+        }
+       
+        .noti-icon {
+            margin-left: 20px;
+        }
+        span {
+            cursor: pointer;
+            color: white;
+            background-color: $color--button;
+        }
+        
+    }
+    
+
+    .icon {
+        background-color: $color--primary;
+        border-radius: 50%;
+        margin-left: 16px;
+        padding: 8px;
+        font-size: 20px;
+    }
+}
+    
+    
+    
+    .main-content {
+        margin-top: 10px;
+        margin: 10px auto;
+        max-width: 1200px;
+    }
+}
+.ant-dropdown {
+    .ant-dropdown-menu {
+        background: rgba($color--black, 0.7);
+        border: 1px solid $color--primary;
+        padding: 8px;
+        .ant-dropdown-menu-item {
+            height: 50px;
+            transition: all 0.3s;
+            width: 180px;
+            font-size: 16px;
+            
+            color:$color--white;
+            svg {
+                font-size: 18px;
+            }
+        }
+        .ant-dropdown-menu-item:hover {
+            background: $color--button;
+        }
+        
+     }
+}
+
+.footer {
+    background-color: $color--background-trans;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    .sign-up {
+        margin-left: 8px;
+    }
+    .social {
+        display: flex;
+        .social-item {
+            background-color: $color--button;
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 8px;
+        }
+        button {
+            margin-left: 12px;
+        }
+    }
+}
+
+.ant-menu.ant-menu-dark, .ant-menu-dark .ant-menu-sub, .ant-menu.ant-menu-dark .ant-menu-sub {
+    background-color: $color--background-trans;
+}
+
+
+.ant-layout-sider-children {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+}
+.layout-admin {
+    .ant-layout-header {
+        background: rgba(0, 0, 0, 0.7);
+        .ant-btn {
+            min-width: 50px;
+        }
+        .ant-btn:hover, .ant-btn:focus, .ant-btn:active {
+            background: transparent;
+        }
+        .ant-btn:hover, .ant-btn:focus {
+            color: $color--button;
+            border-color: $color--button;
+        }
+    }
+    img {
+        height: 40px;
+        margin: 12px 0;
+    }
+   
+}
+.ant-layout-sider-children .ant-menu.ant-menu-inline-collapsed {
+    width: 100%;
 }

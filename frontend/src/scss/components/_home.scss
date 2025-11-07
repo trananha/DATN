@@ -1,0 +1,24 @@
+.home {
+    .slide {
+        
+        img {
+            object-fit: cover;
+            
+            width: 100%;
+            height: auto;
+        }
+    }
+    .trend, .recommend {
+        .name-title {
+            width: auto;
+            margin: 12px auto;
+            display: inline-block
+        }
+        .show-more {
+            align-self: flex-end;
+        }
+      
+    }
+
+    
+}

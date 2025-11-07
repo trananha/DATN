@@ -1,100 +1,63 @@
 @import "../variables";
 @import "../common";
 .header-main {
-    height: 80px;
-    border-radius: 40px;
-    border: 1px solid $color--white;
+    height: 60px;
+    margin-left: 200px;
     width: auto;
-    margin: 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 40px;
-
-    .logo {
-        display: flex;
-        align-items: center;
-        img {
-            width: 58px;
-            height: 59px;
-            margin-right: 10px;
+    position: fixed;
+    z-index: 5;
+    right: 0;
+    left: 0;
+    color: $color--white;
+    background: rgba($color--black, 0.2);
+    border-bottom: 1px solid $color--primary;
+    .search-panel {
+        border-radius: 50%;
+        width: 40%;
+       .ant-input-affix-wrapper, input {
+            background-color: transparent;
         }
-        .title {
+        input {
             color: $color--white;
-            margin: auto;
-            @include font32-48;
         }
+    //     button {
+    //         span {
+    //             color: $color--white;
+    //         }
+    //     }
+        
     }
     .action {
         display: flex;
         align-items: center;
-        .search-panel {
-            margin-right: 10px;
-            border-radius: 4px;
-           .ant-input-affix-wrapper, input, button {
-                background-color: $color--background;
-            }
-            input {
-                color: $color--white;
-            }
-            button {
-                span {
-                    color: $color--white;
-                }
-            }
-            
+        .user-wrapper {
+            display: flex;
+            align-items: center;
         }
         .ant-dropdown-trigger {
             display: flex;
             align-items: center;
             
         }
-        .ant-dropdown-menu-item {
-            height: 50px;
-            font-size: 16px;
-        }
-        .user-icon {
-            color: $color--background;
-        }
+       
         .noti-icon {
-            margin-left: 10px;
+            margin-left: 20px;
+        }
+        span {
+            cursor: pointer;
+        }
+    }
 
-        }
+    .icon {
+        background-color: $color--primary;
+        border-radius: 50%;
+        margin-left: 16px;
+        padding: 8px;
+        font-size: 20px;
     }
 }
-.ant-dropdown {
-    .ant-dropdown-arrow::before {
-        background-color: $color--secondary;
-    }
-    .ant-dropdown-menu {
-        padding: 0;
-        background-color: $color--secondary;
-        .ant-dropdown-menu-item {
-            height: 50px;
-            font-size: 16px;
-            color: $color--white;
-            border-bottom: 1px solid $color--text;
-            transition: all 0.3s;
-        }
-        .ant-dropdown-menu-item:last-child {
-            border-bottom: none;
-            .ant-dropdown-menu-title-content {
-                display: flex;
-                justify-content: right;
-            }
-            .logout-button {
-                border: none;
-                color: $color--black;
-                background: linear-gradient($color--white, $color--primary);
-                margin-left: auto;
-                margin-right: 0;
-                font-size: 16px;
-            }
-        }
-        .ant-dropdown-menu-item:hover {
-            background: rgba($color--black, 0.1)
-        }
-        
-    
-    }
-}
+
