@@ -7,3 +7,6 @@ class Category(models.Model):
         blank=False,
         null=False,
     )
+
+    def __str__(self) -> str:
+        return f'{self.name}'
