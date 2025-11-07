@@ -1,0 +1,159 @@
+.movie-detail {
+    color: $color--white;
+    .main-info {
+        background-color: $color--background-trans;
+        .poster{
+            margin: 12px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            img {
+                width: 100%;
+                border-radius: 12px;
+            }
+            .action {
+                margin-top: 12px;
+                display: flex;
+                justify-content: center;
+                div {
+                    display: flex;
+                    justify-content: center;
+                    background-color: $color--primary;
+                    border-radius: 50%;
+                    margin-left: 16px;
+                    padding: 8px;
+                    font-size: 20px;
+                }
+            }
+        }
+        .desc {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 24px;
+            font-size: 18px;
+            @include mobile {
+                font-size: 16px;
+            }
+            @include mobile-old {
+                font-size: 14px;
+            }
+            .detail {
+                display: flex;
+                flex-direction: column;
+                .desc-item {
+                    margin-bottom: 4px;
+                    .tags {
+                        padding-right: 8px;
+                    }
+                }
+                .ant-rate {
+                    @include mobile {
+                        font-size: 14px;
+                    }
+                    @include mobile-old {
+                        font-size: 14px;
+                    }
+                }
+            }
+            .title {
+                .name {
+
+                    text-transform: uppercase;
+                    font-weight: 600;
+                    font-size: 28px;
+                    color: white;
+                    @include mobile-old {
+                        font-size: 20px;
+                    }
+                }
+                .sub-title {
+                    span {
+                        line-height: 14px;
+                        position: relative;
+                    }
+                    .country::after {
+                        content: '|';
+                        margin: 0 8px;
+
+                    }
+                    span:last-child {
+                        border: none;
+                    }
+                    
+                }
+            }
+            .detail {
+                color: $color--secondary;
+                .desc-item, .sub-desc {
+                    margin: 4px 0;
+                }
+                .sub-desc {
+                    display: flex;
+                    justify-content: space-around;
+                    div {
+                        flex: 1;
+                        display: flex;
+                        flex-direction: column;
+                    }
+                }
+                .value {
+                    color: $color--white;
+                }
+            }
+            .detail {
+                flex: 1;
+                
+            }
+            .story {
+                text-align: justify;
+            }
+
+            .title, .detail, .story {
+                padding-bottom: 16px;
+            }
+            .booking-number {
+                justify-self: flex-end;
+                width: 50%;
+                margin-top: 24px;
+                background-color: $color--white;
+                padding: 8px 16px;
+            }
+
+
+            .action-btn {
+                .rate-btn {
+                    margin-left: 16px;
+                }
+            }
+        }
+        
+    }
+}
+
+
+.rate-modal {
+    .ant-modal-body {
+        display: flex;
+        justify-content: center;
+        padding-top: 34px;
+    }
+}
+.hide-modal {
+    .ant-modal-body {
+        display: flex;
+        flex-direction: column;
+        .warning {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .note {
+            font-size: 14px;
+        }
+        span {
+            text-align: center;
+        }
+    }
+}

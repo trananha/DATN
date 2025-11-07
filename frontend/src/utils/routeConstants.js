@@ -2,25 +2,34 @@ const HOME_ROUTE = "/";
 const MOVIEDETAIL_ROUTE = "/moviedetail";
 const TODAY_ROUTE = "/today";
 const MOVIE_ROUTE = "/movie";
+const UPCOMING_ROUTE = "/movie-upcoming";
 const BRANCH_ROUTE = "/branch";
-const PROMOTION_ROUTE = "/promotion";
-const PROMOTIONDETAIL = "/promotiondetail";
 const CONTACT_ROUTE = "/contact";
 const ACCOUNT_ROUTE = "/account";
 const WISHLIST_ROUTE = "/wishlist";
 const SEARCH_ROUTE = "/search";
-const ADMIN_ROUTE = "/admin";
+const NEWS_ROUTE = "/news";
 const BOOKTICKET_ROUTE = "/bookticket";
-const BOOKINGHISTORY = "history";
+const BOOKINGHISTORY = "/history";
+const PAYMENT_ROUTE = "/payment";
+const GENRE_ROUTE = "/genre";
+
+const ADMIN_ROUTE = "/admin";
+const ADMIN_MOVIE_ROUTE = "/admin-movie";
+const ADMIN_BRANCH_ROUTE = "/admin-branch";
+const ADMIN_ROOM_ROUTE = "/admin-room";
+const ADMIN_CONTACT_ROUTE = "/admin-contact";
+const ADMIN_SHOWTIME_ROUTE = "/admin-showtime";
+const ADMIN_NEWS_ROUTE = "/admin-news";
+const ADMIN_SCHEDULING_ROUTE = "/admin-scheduling";
 
 const routeConstants = {
     HOME_ROUTE,
     MOVIEDETAIL_ROUTE,
     TODAY_ROUTE,
     MOVIE_ROUTE,
+    UPCOMING_ROUTE,
     BRANCH_ROUTE,
-    PROMOTION_ROUTE,
-    PROMOTIONDETAIL,
     CONTACT_ROUTE,
     ACCOUNT_ROUTE,
     WISHLIST_ROUTE,
@@ -28,6 +37,16 @@ const routeConstants = {
     ADMIN_ROUTE,
     BOOKTICKET_ROUTE,
     BOOKINGHISTORY,
+    PAYMENT_ROUTE,
+    NEWS_ROUTE,
+    GENRE_ROUTE,
+    ADMIN_MOVIE_ROUTE,
+    ADMIN_ROOM_ROUTE,
+    ADMIN_BRANCH_ROUTE,
+    ADMIN_CONTACT_ROUTE,
+    ADMIN_SHOWTIME_ROUTE,
+    ADMIN_NEWS_ROUTE,
+    ADMIN_SCHEDULING_ROUTE,
 };
 
 export default routeConstants;

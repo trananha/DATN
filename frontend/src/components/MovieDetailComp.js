@@ -1,0 +1,274 @@
+import {React, memo, useState, useCallback, useEffect} from "react";
+import RateModal from "./Modal/Rate";
+import HideModal from "./Modal/Hide";
+import MovieCarousel from "./Movie/MovieCarousel";
+import { useLocation } from "react-router-dom";
+import { getDetailMovie } from "../services/MoviesService";
+import { notification, Tag, Tooltip,Button, Rate, Row, Col, Divider } from "antd";
+import { save, hide } from "../services/ActionMovieService";
+import { useNavigate } from "react-router-dom";
+import routeConstants from "../utils/routeConstants";
+import MovieItem from "./Movie/MovieItem";
+import { HeartFilled, HeartOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
+
+function MovieDetailComp() {
+    const token = JSON.parse(localStorage.getItem("token"));
+    const navigate = useNavigate();
+
+
+    const fakeData= [
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+        {
+            name: 'Tom and Jerry',
+            rating: '9.8',
+            country: 'Mỹ',
+            director: 'ABC',
+            num_ticket: '12121',
+        },
+    
+    ]
+
+    const [movie, setMovie] = useState({});
+    const movieID = useLocation().search;
+    const id = new URLSearchParams(movieID).get("id");
+
+    const [isRateModalVisible, setIsRateModalVisible] = useState(false);
+    const handleRateClose = useCallback(() => {
+        setIsRateModalVisible(false);
+    }, [])
+
+    const [isHideModalVisible, setHideModalVisible] = useState(false);
+    const handleHideClose = useCallback(() => {
+        setHideModalVisible(false);
+    }, [])
+
+    const handleBookTicket = () => {
+        if (token) {
+            navigate(routeConstants.BOOKTICKET_ROUTE+ `?id=${id}`, {replace: false})
+        }
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để đặt vé',
+        })
+        
+    }
+    
+    const handleSave = () => {
+        if (token) {
+            save(id)
+                .then(result => {
+                    if (result.isSuccess) setMovie(result.data);
+                });
+        }
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để lưu phim',
+        })
+    }
+    const handleHide = () => {
+        if (token) {
+            if (movie.hidden) {
+                hide(id)
+                    .then(result => {
+                        if (result.isSuccess) setMovie(result.data)
+                        else notification.error({
+                            message: 'Bỏ ẩn phim thất bại'
+                        })
+                    })
+            }
+            else setHideModalVisible(true)
+        }
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để ẩn phim',
+        })
+    }
+
+    const handleRate = () => {
+        if (token) setIsRateModalVisible(true);
+        else notification.warning({
+            message: 'Vui lòng đăng nhập để đánh giá',
+        })
+
+    }
+
+    const getDetail = useCallback((id) => {
+        getDetailMovie(id)
+        .then(result => {
+            if (result.isSuccess) {
+                console.log(result.data);
+                setMovie(result.data);
+            }
+            else notification.error({
+                message: 'Lấy thông tin phim thất bại'
+            })
+        })
+    }, [])
+
+    useEffect(() => {
+        getDetail(id);
+    }, [id, getDetail])
+
+
+    return (
+        <div className="main-content movie-detail">
+            <Row gutter={24} className="main-info">
+                <Col 
+                    lg={10}
+                    xl={8}
+                    sm={12} 
+                    xs={24}
+                    className="poster">
+                    <img src={(movie && movie.attachment && `${movie.attachment.file_path}`) || "/poster.jpg"} alt="pic" className="box-shadow"/>
+                    <div className="action">
+                        <Tooltip title="Lưu phim vào danh sách quan tâm">
+                            <div 
+                                onClick={handleSave}
+                            >
+                                {movie.saved? <HeartFilled/> : <HeartOutlined/>}
+                            </div>
+
+                        </Tooltip>
+                        <Tooltip title="Ẩn phim">
+                            <div 
+                                className="hide-movie"
+                                onClick={handleHide}
+                            >
+                                {movie.hidden? <EyeInvisibleOutlined/> : <EyeOutlined/>}
+                            </div>
+
+                        </Tooltip>
+                        <HideModal
+                            onClose={handleHideClose}
+                            isModalVisible={isHideModalVisible}
+                            id={id}
+                            setMovie={setMovie}
+                        />
+                    </div>
+                </Col>
+                
+                <Col
+                    style={{padding: 24}} 
+                    lg={14}
+                    xl={16} 
+                    sm={12}
+                    xs={24}
+                    className="desc">
+                    
+                    <div className="detail">
+                        <div className="title">
+                            <div className="name">
+                                {movie.name || "No data"}
+                            </div>
+                            <div className="sub-title">
+                                <span className="country">{movie.country || ""}</span>
+                                <span>{movie.duration || ""} phút</span>
+                                
+                            </div>
+                            
+                        </div>
+                        <div className="desc-item">
+                            Đánh giá:   
+                           
+                            {
+                                movie.rating? <>
+                                    <Rate
+                                        disabled
+                                        count={10}
+                                        value={Math.round(movie.rating)}
+                                    /> ({movie.num_rating} lượt đánh giá)
+                                </>
+                                :   <>
+                                    <Rate
+                                        disabled
+                                        count={10}
+                                        defaultValue={0}
+                                    /> (Chưa có lượt đánh giá)
+                                </>
+                            }   
+                        </div>
+                       
+                        <div className="desc-item">
+                            <span className="tags">Tags:</span>  
+                            { movie.tags?
+                                movie.tags.map((item, key) => 
+                                    <Tag 
+                                        color='#eaaf19' 
+                                        key={key}
+                                        style={{cursor: "pointer"}}
+                                        onClick={() => navigate(routeConstants.GENRE_ROUTE+ `?tag=${item.tag.name}`, {replace: false})}
+                                    >
+                                            {item.tag.name.toUpperCase()}
+                                    </Tag>)
+                                : <></>
+                            }
+                        </div>
+                        {/* <div className="desc-item">
+                            Diễn viên: <span className="value">Vladilena Milize, Shinei Nouzen, Anju Emma</span>
+                        </div> */}
+                        <div className="sub-desc">
+                            <div className="desc-item">
+                                <span>Hãng sản xuất:</span>
+                                <span className="value">{movie.studio || "No data"}</span>
+                            </div>
+                            <div className="desc-item">
+                                <span>Đạo diễn</span>
+                                <span className="value">{movie.director || "No data"}</span>
+                            </div>
+
+                        </div>
+                        {(movie.user_rating && movie.user_rating > 0)? 
+                            <div className="desc-item">
+                                Điểm đánh giá của bạn: <span className="value">{movie.user_rating || "No data"}</span>
+                            </div>
+                        : <></>
+                        }
+                        <div className="desc-item">
+                            <div>Nội dung:</div>
+                            <span className="value story">{movie.description || "No data"}</span>
+                        </div>
+                    </div>
+                    <div className="action-btn">
+                        {
+                            movie.is_published? 
+                            <Button 
+                                onClick={handleBookTicket}
+                                type="primary">ĐẶT VÉ
+                            </Button>: <></>
+                        }
+                        
+                        <Button 
+                            type="secondary"
+                            className="rate-btn"
+                            onClick={handleRate}
+                        >
+                            ĐÁNH GIÁ
+                        </Button>
+                    </div>
+                        
+                        <RateModal
+                            onClose={handleRateClose}
+                            isModalVisible={isRateModalVisible}
+                            id={id}
+                            getDetail={getDetail}
+                        />
+                    
+
+                    
+                </Col>
+            </Row>
+            <MovieCarousel
+                type="Phim tương tự"
+                id={id}
+            />
+            
+
+
+        </div>
+    )
+}
+
+export default memo(MovieDetailComp);

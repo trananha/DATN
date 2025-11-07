@@ -1,0 +1,1 @@
+default_app_config = 'cinema.movies.apps.MovieConfig'
